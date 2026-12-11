@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<html class="dark light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="PT7RzaL9N2wESQb6k9dsgCSqTgmfPYb3nb7vze25j4o" />
+
+    
+
+    
+    
+    
+    <title>
+         Build Your Playlist
+        
+    </title>
+
+        
+            <meta property="og:title" content="Build Your Playlist" />
+        
+     
+
+     
+         
+             <meta property="og:description" content="Builds a Spotify playlist from a natural-language prompt, using semantic search over 18k artists" />
+         
+     
+
+     
+         
+             <meta name="description" content="Builds a Spotify playlist from a natural-language prompt, using semantic search over 18k artists" />
+         
+    
+
+    
+    
+        <link rel="icon" type="image/x-icon" href="https://rproskuryakov.github.io/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="https://rproskuryakov.github.io/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://rproskuryakov.github.io/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://rproskuryakov.github.io/favicon-16x16.png">
+        <link rel="manifest" href="/site.webmanifest">
+    
+
+    
+    
+        <link href=https://rproskuryakov.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+        <script src=https://rproskuryakov.github.io/js/codeblock.js></script>
+    
+
+    
+    
+        <script src=https://rproskuryakov.github.io/js/toc.js></script>
+    
+
+    
+    
+        <script src=https://rproskuryakov.github.io/js/note.js></script>
+    
+
+    
+        
+            <script>
+            MathJax = {
+              tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+              }
+            };
+            </script>
+        
+        <script type="text/javascript" id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+    
+
+    
+    
+
+    
+    <link rel="alternate" type="application/atom+xml" title="Rodion Proskuriakov" href="https://rproskuryakov.github.io/atom.xml">
+
+
+    
+    
+        <link rel="stylesheet" type="text/css" href=https://rproskuryakov.github.io/theme/light.css />
+    
+
+    <!-- Set the correct theme in the script -->
+    <script src=https://rproskuryakov.github.io/js/themetoggle.js></script>
+    
+        <script>setTheme("light");</script>
+    
+
+    <link rel="stylesheet" type="text/css" media="screen" href=https://rproskuryakov.github.io/main.css />
+
+    
+</head>
+
+
+<body>
+    <div class="content">
+        <header>
+    <div class="main">
+        <a href=https:&#x2F;&#x2F;rproskuryakov.github.io>Rodion Proskuriakov</a>
+
+        <div class="socials">
+            
+            <a rel="me" href="https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;r-proskuriakov" class="social">
+                <img alt=linkedin src=https://rproskuryakov.github.io/social_icons/linkedin.svg>
+            </a>
+            
+            <a rel="me" href="https:&#x2F;&#x2F;github.com&#x2F;rproskuryakov" class="social">
+                <img alt=github src=https://rproskuryakov.github.io/social_icons/github.svg>
+            </a>
+            
+        </div>
+    </div>
+
+    <nav>
+        
+        <a href=https://rproskuryakov.github.io/posts style="margin-left: 0.5em">&#x2F;posts</a>
+        
+        <a href=https://rproskuryakov.github.io/projects style="margin-left: 0.5em">&#x2F;projects</a>
+        
+        <a href=https://rproskuryakov.github.io/about style="margin-left: 0.5em">&#x2F;about</a>
+        
+        <a href=https://rproskuryakov.github.io/tags style="margin-left: 0.5em">&#x2F;tags</a>
+        
+
+        
+    </nav>
+</header>
+
+
+        
+        
+    
+<main>
+    <article>
+        <div class="title">
+            
+            
+    <div class="page-header">
+        Build Your Playlist<span class="primary-color" style="font-size: 1.6em">.</span>
+    </div>
+
+
+                <div class="meta">
+                    
+
+                    
+
+                    
+
+                    
+                    
+
+                    
+                    
+
+                    
+
+                </div>
+        </div>
+
+        
+
+        
+        
+        
+            <div class="toc-container">
+                <h1 class="toc-title">Table of Contents</h1>
+                <ul class="toc-list">
+                    
+                        <li>
+                            <a href="https://rproskuryakov.github.io/projects/build-your-playlist/#data-pipeline">Data pipeline</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="https://rproskuryakov.github.io/projects/build-your-playlist/#stack">Stack</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+        
+        
+
+        <section class="body">
+            <p>A small website that turns a prompt such as "calm focus music for coding" into a playlist. Gemini parses the prompt into genres, mood and a caption of the sound. Candidate artists are found by semantic search over LLM-written artist descriptions, and their tracks are reranked by audio embeddings. Playlists can be saved to Spotify.</p>
+<h2 id="data-pipeline">Data pipeline</h2>
+<ul>
+<li>A Scrapy crawler collects genre and artist pages from the Wayback Machine into R2</li>
+<li>ETL loads about 2.1M tracks from 18.4k artist profiles into Postgres</li>
+<li>Million Song Dataset tags and Essentia audio features (mood, danceability, embeddings) enrich the catalog</li>
+<li>An evaluation harness scores playlists on 42 prompts with an LLM judge</li>
+</ul>
+<h2 id="stack">Stack</h2>
+<p>Astro and React on Cloudflare Workers, FastAPI, Postgres with pgvector.</p>
+
+        </section>
+    </article>
+</main>
+
+
+
+        
+
+    </div>
+</body>
+
+</html>
