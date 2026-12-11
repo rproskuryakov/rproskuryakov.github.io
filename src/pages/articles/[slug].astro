@@ -3,6 +3,8 @@ import { getCollection, render } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Column from "@/components/Column.astro";
 import Mermaid from "@/components/Mermaid.astro";
+import { PROFILE } from "@/lib/profile";
+import { SITE_URL } from "@/lib/site-index";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", (p) => !p.data.draft);
@@ -12,9 +14,44 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const fmt = new Intl.DateTimeFormat("en", { year: "numeric", month: "long", day: "numeric" });
+const url = `${SITE_URL}/articles/${post.id}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    description: post.data.description || undefined,
+    datePublished: post.data.pubDatetime.toISOString(),
+    dateModified: post.data.pubDatetime.toISOString(),
+    keywords: post.data.tags.join(", "),
+    inLanguage: "en",
+    url,
+    mainEntityOfPage: url,
+    image: `${SITE_URL}${post.data.image ?? "/og-default.png"}`,
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: PROFILE.name, url: `${SITE_URL}/` },
+    publisher: { "@id": `${SITE_URL}/#person` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Posts", item: `${SITE_URL}/articles` },
+      { "@type": "ListItem", position: 3, name: post.data.title, item: url },
+    ],
+  },
+];
 ---
 
-<Base title={post.data.title} description={post.data.description}>
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  ogImage={post.data.image}
+  publishedTime={post.data.pubDatetime}
+  tags={post.data.tags}
+  jsonLd={jsonLd}
+>
   <div id="progress" class="fixed top-0 left-0 z-50 h-0.5 w-full origin-left scale-x-0 bg-brand-fill motion-reduce:hidden"></div>
   <Column>
     <header class="p-4 rule-b">
