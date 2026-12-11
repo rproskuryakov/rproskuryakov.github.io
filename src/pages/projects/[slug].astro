@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Column from "@/components/Column.astro";
+import { PROFILE } from "@/lib/profile";
+import { SITE_URL } from "@/lib/site-index";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -14,9 +16,32 @@ const sections = [
   { label: "what I worked on", items: d.workedOn },
   { label: "what I learned", items: d.learned },
 ];
+const url = `${SITE_URL}/projects/${project.id}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": d.sourceCode ? "SoftwareSourceCode" : "CreativeWork",
+    name: d.name,
+    description: d.description,
+    url,
+    keywords: d.technologies.join(", "),
+    codeRepository: d.sourceCode,
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: PROFILE.name, url: `${SITE_URL}/` },
+    sameAs: d.preview,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/projects` },
+      { "@type": "ListItem", position: 3, name: d.name, item: url },
+    ],
+  },
+];
 ---
 
-<Base title={d.name} description={d.description}>
+<Base title={d.name} description={d.description} ogImage={d.image} jsonLd={jsonLd}>
   <Column>
     <section class="p-4 rule-b">
       <p class="label"><a href="/projects" class="hover:underline">projects</a></p>

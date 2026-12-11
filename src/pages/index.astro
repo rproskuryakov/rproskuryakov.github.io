@@ -8,9 +8,38 @@ import About from "@/components/About.astro";
 import Projects from "@/components/Projects.astro";
 import Contact from "@/components/Contact.astro";
 import SectionRail from "@/components/SectionRail.astro";
+import { PROFILE, SKILLS } from "@/lib/profile";
+import { SITE } from "@/lib/config";
+import { SITE_URL } from "@/lib/site-index";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
+    name: PROFILE.name,
+    url: `${SITE_URL}/`,
+    jobTitle: PROFILE.role,
+    description: SITE.description,
+    worksFor: { "@type": "Organization", name: "X5" },
+    homeLocation: { "@type": "Place", name: "Tbilisi, Georgia" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Novosibirsk State University" },
+    knowsAbout: SKILLS,
+    sameAs: PROFILE.links.filter((l) => l.href.startsWith("http")).map((l) => l.href),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: PROFILE.name,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#person` },
+  },
+];
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <SectionRail />
   <Column>
     <Banner />
