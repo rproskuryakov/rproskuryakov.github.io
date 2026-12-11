@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en" class="bg-background"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deploying a Sentence Transformer with Triton Inference Server | Rodion Proskuriakov</title><meta name="description" content="This post will guide you through optimizing a retrieval model using Triton Inference Server, covering model deployment, ONNX conversion, and TensorRT acceleration for improved performance and efficiency."><link rel="canonical" href="https://rproskuryakov.github.io/articles/triton-sentence-transformer"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:title" content="Deploying a Sentence Transformer with Triton Inference Server | Rodion Proskuriakov"><meta property="og:description" content="This post will guide you through optimizing a retrieval model using Triton Inference Server, covering model deployment, ONNX conversion, and TensorRT acceleration for improved performance and efficiency."><meta property="og:url" content="https://rproskuryakov.github.io/articles/triton-sentence-transformer"><meta property="og:type" content="website"><script>
+      (function () {
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem("site-prefs") || "{}"); } catch (e) {}
+        var r = document.documentElement;
+        var dark = p.theme === "dark" || ((p.theme || "auto") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+        r.classList.toggle("dark", dark);
+        r.dataset.accent = p.accent || "amber";
+        r.dataset.corners = p.corners || "sharp";
+        r.dataset.lines = p.lines || "dashed";
+      })();
+    </script><script>
+      document.addEventListener("astro:after-swap", function () {
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem("site-prefs") || "{}"); } catch (e) {}
+        var r = document.documentElement;
+        var dark = p.theme === "dark" || ((p.theme || "auto") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+        r.classList.toggle("dark", dark);
+        r.dataset.accent = p.accent || "amber";
+        r.dataset.corners = p.corners || "sharp";
+        r.dataset.lines = p.lines || "dashed";
+      });
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DehKszfB.js"></script><link rel="stylesheet" href="/_astro/Column.DyQWyDs5.css"></head><body class="min-h-screen flex flex-col antialiased"><header class="sticky top-0 z-40 bg-background/90 backdrop-blur rule-b"><div class="mx-auto max-w-3xl md:rule-x flex items-center justify-between gap-2 px-4 h-14"><nav aria-label="Main" class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs sm:text-sm"><a href="/" class="py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8">Home</a><a href="/#projects" class="py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8">Projects</a><a href="/articles" aria-current="page" class="py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8">Posts</a><a href="/experience" class="py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8">Experience</a><a href="/#contact" class="py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8">Contact</a></nav><div class="relative" data-customize><button type="button" aria-expanded="false" aria-controls="customize-panel" class="font-mono text-xs px-2 py-1 rounded-md border hover:bg-muted" data-customize-toggle>customize</button><div id="customize-panel" hidden class="absolute right-0 top-full mt-2 w-64 p-3 bg-background border rounded-lg z-50 space-y-3"><div><p class="label mb-1">theme</p><div class="flex flex-wrap gap-1"><button type="button" data-pref="theme" data-value="light" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">light</button><button type="button" data-pref="theme" data-value="dark" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">dark</button><button type="button" data-pref="theme" data-value="auto" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">auto</button></div></div><div><p class="label mb-1">accent</p><div class="flex flex-wrap gap-1"><button type="button" data-pref="accent" data-value="amber" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">amber</button><button type="button" data-pref="accent" data-value="emerald" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">emerald</button><button type="button" data-pref="accent" data-value="blue" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">blue</button><button type="button" data-pref="accent" data-value="violet" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">violet</button><button type="button" data-pref="accent" data-value="rose" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">rose</button></div></div><div><p class="label mb-1">corners</p><div class="flex flex-wrap gap-1"><button type="button" data-pref="corners" data-value="sharp" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">sharp</button><button type="button" data-pref="corners" data-value="soft" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">soft</button></div></div><div><p class="label mb-1">lines</p><div class="flex flex-wrap gap-1"><button type="button" data-pref="lines" data-value="dashed" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">dashed</button><button type="button" data-pref="lines" data-value="solid" aria-pressed="false" class="font-mono text-xs px-2 py-1 rounded-md border aria-pressed:bg-primary aria-pressed:text-primary-foreground">solid</button></div></div></div></div><script type="module">var e=`site-prefs`,t={theme:`auto`,accent:`amber`,corners:`sharp`,lines:`dashed`};function n(){try{return{...t,...JSON.parse(localStorage.getItem(e)??`{}`)}}catch{return t}}function r(t){localStorage.setItem(e,JSON.stringify(t))}function i(){let e=n(),t=document.documentElement,r=e.theme===`dark`||e.theme===`auto`&&matchMedia(`(prefers-color-scheme: dark)`).matches;t.classList.toggle(`dark`,r),t.dataset.accent=e.accent,t.dataset.corners=e.corners,t.dataset.lines=e.lines}var a;document.addEventListener(`astro:page-load`,()=>{a?.();let e=document.querySelector(`[data-customize]`);if(!e)return;let t=e.querySelector(`[data-customize-toggle]`),o=e.querySelector(`#customize-panel`),s=e.querySelectorAll(`[data-pref]`),c=()=>{let e=n();s.forEach(t=>t.setAttribute(`aria-pressed`,String(e[t.dataset.pref]===t.dataset.value)))},l=e=>{o.hidden=!e,t.setAttribute(`aria-expanded`,String(e))},u=()=>l(o.hasAttribute(`hidden`)),d=e=>{let t=e.currentTarget;r({...n(),[t.dataset.pref]:t.dataset.value}),i(),c()},f=t=>{e.contains(t.target)||l(!1)},p=e=>{e.key===`Escape`&&l(!1)};t.addEventListener(`click`,u),s.forEach(e=>e.addEventListener(`click`,d)),document.addEventListener(`click`,f),document.addEventListener(`keydown`,p),c(),a=()=>{document.removeEventListener(`click`,f),document.removeEventListener(`keydown`,p)}});</script></div></header><main class="flex-1"><div id="progress" class="fixed top-0 left-0 z-50 h-0.5 w-full origin-left scale-x-0 bg-brand-fill motion-reduce:hidden"></div><div class="mx-auto max-w-3xl md:rule-x min-h-[calc(100vh-3.5rem)]"><header class="p-4 rule-b"><p class="label"><a href="/articles" class="hover:underline">posts</a></p><h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Deploying a Sentence Transformer with Triton Inference Server</h1><p class="mt-2 font-mono text-xs text-muted-foreground"><time datetime="2025-06-30T00:00:00.000Z">June 30, 2025</time>· triton, inference, transformers, onnxruntime, tensorrt</p><nav aria-label="Table of contents" class="mt-4"><p class="label mb-1">contents</p><ol class="space-y-0.5 text-sm"><li><a class="hover:text-brand" href="#introduction">Introduction</a></li><li><a class="hover:text-brand" href="#overview">Overview</a></li><li><a class="hover:text-brand" href="#lets-speed-up-the-model">Let’s speed up the model</a></li><li><a class="hover:text-brand" href="#benchmarking">Benchmarking</a></li><li><a class="hover:text-brand" href="#whats-next">What’s next?</a></li><li><a class="hover:text-brand" href="#bonus-production-considerations">Bonus: production considerations</a></li><li><a class="hover:text-brand" href="#resources">Resources</a></li></ol></nav></header><article class="p-4 prose dark:prose-invert max-w-none prose-headings:scroll-mt-20"><h2 id="introduction">Introduction</h2>
+<p>I was recently tasked with updating a fine-tuned retrieval model deployed on the Triton Inference Server.
+The model was underperforming, and the customer needed lower latency and a higher requests-per-second (RPS) rate.
+Since the deployment was written in pure PyTorch, which isn’t the most efficient solution for production, optimization was necessary.
+The process turned out to be quite an interesting journey, so I wanted to share my experience.</p>
+<p>You might wonder why we use a specialized inference server instead of simply deploying the model in a FastAPI service.
+There are several reasons for this.</p>
+<p>First, FastAPI is not designed specifically for deploying machine learning models;
+its strength lies in handling high-load backend services with varying levels of business logic complexity.</p>
+<p>Second, FastAPI lacks resource management features like GPU utilization, which is crucial for the performance of ML models.
+Additionally, advanced optimizations such as dynamic batching, caching, and I/O binding would need to be implemented manually in FastAPI.
+In contrast, Triton Inference Server is built specifically for these tasks, providing efficient use of computational resources and fine-grained control over your infrastructure.</p>
+<h2 id="overview">Overview</h2>
+<p>In this tutorial, I will walk you through deploying the <code>intfloat/multilingual-e5-large</code> model using the Triton Inference Server.
+We’ll also explore how to convert the model to the ONNX format and optimise it with the TensorRT Execution Provider for ONNX Runtime.
+The code is executed on the following server configuration: AMD EPYC with Nvidia Ampere A100, 1GPU, 28vCPU, 119Gb RAM.
+All the code is available in <a href="https://github.com/rproskuryakov/triton-sentence-transformer-tutorial">this repository</a>.
+So, let’s get started!</p>
+<h2 id="lets-speed-up-the-model">Let’s speed up the model</h2>
+<h3 id="baseline-python-backend">Baseline: Python Backend</h3>
+<p>Triton Inference Server supports multiple backends, enabling the deployment of a wide range of models,
+from boosting models to large language models (LLMs).</p>
+<p>The easiest way to deploy a model with Triton is to use the Python backend,
+allowing computations to be performed via the <a href="https://huggingface.co/docs/transformers/v4.44.0/en/main_classes/pipelines">Hugging Face pipeline</a>.</p>
+<p>For the Python backend, the model’s implementation needs to be placed in
+the <code>&lt;model_name&gt;/1/model.py</code> file.
+The standard directory structure for deploying a model on Triton
+can be found in the <a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_repository.html#repository-layout">official documentation</a>.</p>
+<p>To get started, define a class named <code>TritonPythonModel</code> and implement the <code>execute</code> method.
+Optionally, you can also implement the <code>initialize</code> and <code>finalize</code> methods
+if the model requires resource loading before execution or clean-up tasks before shutting down.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> transformers </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pipeline  </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> triton_python_backend_utils </span><span style="color:#D73A49;--shiki-dark:#F97583">as</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pb_utils  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TritonPythonModel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:  </span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">    &quot;&quot;&quot;</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">    Your Python model must use the same class name.</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">    Every Python model that is created must have &quot;TritonPythonModel&quot; </span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">    as the class name. </span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">    &quot;&quot;&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> initialize</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self, args):  </span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">._pipeline </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pipeline(  </span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">            &quot;feature-extraction&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            model</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&quot;intfloat/multilingual-e5-large&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        )  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> execute</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self, requests):  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        responses </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> []  </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> request </span><span style="color:#D73A49;--shiki-dark:#F97583">in</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> requests: </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            input_ </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pb_utils.get_input_tensor_by_name(request, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">&quot;text&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            input_string </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> input_.as_numpy()  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            requests_texts </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [i[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">].decode(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&quot;utf-8&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">in</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> input_string]  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            batch </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.tokenizer(  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                requests_texts,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">                max_length</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">512</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">                padding</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">True</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">                truncation</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">True</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">                return_tensors</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&quot;np&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            ) </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            responses.append(  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                pb_utils.InferenceResponse(  </span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">                    output_tensors</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                        pb_utils.Tensor(  </span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">                            &quot;output_input_ids&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                            batch[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&quot;input_ids&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                        ), pb_utils.Tensor(  </span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">                            &quot;output_attention_mask&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                            batch[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&quot;attention_mask&quot;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                        )</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                    ]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                )</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            )  </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> responses  </span></span></code></pre>
+<p>In the model configuration file, you must define a model name and choose a backend.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>name: &quot;multilingual-e5-large&quot;  </span></span>
+<span class="line"><span>backend: &quot;python&quot;  </span></span></code></pre>
+<p>You also need to define inputs and outputs of the model which include names, data types and dimensions.<br/>
+The string type always has a size of one dimension.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>input [  </span></span>
+<span class="line"><span> { </span></span>
+<span class="line"><span>   name: &quot;text&quot;</span></span>
+<span class="line"><span>   data_type: TYPE_STRING</span></span>
+<span class="line"><span>   dims: [ 1 ]</span></span>
+<span class="line"><span> }</span></span>
+<span class="line"><span>]  </span></span>
+<span class="line"><span>output [  </span></span>
+<span class="line"><span> { </span></span>
+<span class="line"><span>   name: &quot;output_vector&quot;</span></span>
+<span class="line"><span>   data_type: TYPE_FP32</span></span>
+<span class="line"><span>   dims: [ 1024 ]</span></span>
+<span class="line"><span> }</span></span>
+<span class="line"><span>]  </span></span></code></pre>
+<h3 id="what-is-onnx">What is ONNX</h3>
+<p>ONNX is an open-source, hardware-agnostic format for storing and optimizing machine learning models.
+It supports a wide range of neural network architectures as well as some classical models.
+One of its key advantages is the availability of a dedicated ONNX runtime,
+which can be used for efficient inference across various environments.</p>
+<p>There are multiple ways to convert a transformer model to the ONNX format.
+A high-level approach involves using the <code>optimum-cli</code> tool, an extension of the Transformers library.
+This tool is specifically designed to convert transformer models into various formats,
+including ONNX, and optimize them for faster inference.
+You can find the complete list of supported architectures <a href="https://huggingface.co/docs/optimum/exporters/onnx/overview">here</a>.
+For this post you should install optimum via pip or poetry with the proper dependencies. For example, installation with pip looks like:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">pip</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> optimum[exporters,onnxruntime]</span></span></code></pre>
+<p>For a more low-level conversion method,
+you can refer to the <a href="https://pytorch.org/docs/stable/onnx.html">official PyTorch documentation</a>.
+Additionally, if you want to perform a quality check during conversion with Optimum,
+you will need to install the <code>accelerate</code> package.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">optimum-cli</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> export</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> onnx</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --model</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> intfloat/multilingual-e5-large</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">--task </span><span style="color:#032F62;--shiki-dark:#9ECBFF">feature-extraction</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  --library-name</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> sentence_transformers</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  --framework</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> pt</span><span style="color:#032F62;--shiki-dark:#9ECBFF">  models/v2/multilingual-e5-large-onnx/1/</span></span></code></pre>
+<p>Optimum-CLI requires only one argument: the model name or the path to the model. Optionally, you can include a task flag from a predefined list. If this parameter is not provided, Optimum will attempt to infer it automatically from the model. We will also specify the library name and the original framework of the model.<br/>
+You can view the complete list of accepted parameters <a href="https://huggingface.co/docs/optimum/en/exporters/onnx/usage_guides/export_a_model#exporting-a-model-to-onnx-using-the-cli">here</a>.</p>
+<p>Let’s verify that the output of the converted model matches the output of the original model.<br/>
+We’ll use absolute and relative error to assess numerical stability following the conversion.</p>
+<h3 id="connecting-parts-of-the-pipeline">Connecting parts of the pipeline</h3>
+<p>Triton doesn’t automatically handle preprocessing and postprocessing steps,
+so you’ll need to implement these yourself.
+Thankfully, this is straightforward, and I use the same approach as with the baseline deployment.</p>
+<p>Now that our entire pipeline is deployed, do we need to call each part manually from the client?
+Not at all – Triton provides solutions for this.
+There are two options: Model Ensemble and Business Logic Scripting (BLS).
+Model Ensemble is ideal for pipelines that can be represented as directed acyclic graphs (DAGs),
+meaning they have no loops or conditional flows, which works perfectly for our pipeline.</p>
+<h3 id="tensorrt-acceleration">TensorRT Acceleration</h3>
+<p>It’s widely known that models using FP32 weights can be accelerated by converting them to FP16.
+ONNX Runtime offers a TensorRT Execution Provider,
+which improves the performance of ONNX models with just-in-time optimization for specific hardware,
+including converting them to FP16.
+While this conversion can significantly boost inference speed,
+it’s important to ensure that the converted model produces results similar to the original.</p>
+<p>For example, the <code>intfloat/multilingual-e5-large</code> model, based on the XLMRoberta architecture,
+includes LayerNorm layers,
+which are known to cause issues when converted to FP16.
+As a result, it’s often better to use mixed precision,
+converting most layers to FP16 while keeping LayerNorm layers in FP32.</p>
+<p>A basic configuration of TensorRT acceleration in a model’s proto-config looks like this:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>optimization {</span></span>
+<span class="line"><span>  execution_accelerators { </span></span>
+<span class="line"><span>    gpu_execution_accelerator : [</span></span>
+<span class="line"><span>      { </span></span>
+<span class="line"><span>        name : &quot;tensorrt&quot;</span></span>
+<span class="line"><span>        parameters { key: &quot;precision_mode&quot; value: &quot;FP16&quot; }</span></span>
+<span class="line"><span>        parameters { key: &quot;trt_layer_norm_fp32_fallback&quot; value: &quot;true&quot;}</span></span>
+<span class="line"><span>        parameters { key: &quot;max_workspace_size_bytes&quot; value: &quot;4294967296&quot; }</span></span>
+<span class="line"><span>      }</span></span>
+<span class="line"><span>    ]</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}  </span></span></code></pre>
+<p>According to the <a href="https://github.com/triton-inference-server/onnxruntime_backend">Triton ONNX Runtime Backend docs</a>:</p>
+<ul>
+<li>precision_mode: The precision used for optimization. Allowed values are “FP32”, “FP16” and “INT8”. The default value is “FP32”.</li>
+<li>max_workspace_size_bytes: The maximum GPU memory the model can use temporarily during execution. The default value is 1GB.</li>
+<li><a href="https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html#trt_layer_norm_fp32_fallback">trt_layer_norm_fp32_fallback</a>: force Pow + Reduce ops in layer norm to FP32. Allowed values are “true” and “false”.</li>
+</ul>
+<p>How does the TensorRT Execution Provider optimize a model during runtime?</p>
+<p>First, it attempts to fuse layers wherever possible,
+allowing the provider to replace them with high-performance implementations
+optimized for the specific hardware used during runtime.</p>
+<p>However, building an engine from scratch is a resource-intensive process.
+After layer fusion, the provider runs timing tests to determine the fastest implementations for the target GPU.
+These tests require several inputs, so the model may initially perform slowly right after deployment.
+Fortunately, this warm-up phase can be completed before the model starts handling requests,
+and Triton’s model definition includes a dedicated section for configuring this.</p>
+<p>To achieve optimal performance, it’s recommended to experiment with the <code>max_workspace_size_bytes</code> parameter.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>model_warmup [  </span></span>
+<span class="line"><span> { </span></span>
+<span class="line"><span>   name: &quot;onnx_ort_warmup_min&quot;</span></span>
+<span class="line"><span>   batch_size: 1</span></span>
+<span class="line"><span>   inputs: {</span></span>
+<span class="line"><span>     key: &quot;attention_mask&quot;</span></span>
+<span class="line"><span>     value: { </span></span>
+<span class="line"><span>       data_type: TYPE_INT64</span></span>
+<span class="line"><span>       dims: [ 7 ]</span></span>
+<span class="line"><span>       input_data_file: &quot;raw_attention_mask&quot;</span></span>
+<span class="line"><span>     } </span></span>
+<span class="line"><span>   } </span></span>
+<span class="line"><span>   inputs: {</span></span>
+<span class="line"><span>     key: &quot;input_ids&quot;</span></span>
+<span class="line"><span>     value: {</span></span>
+<span class="line"><span>       data_type: TYPE_INT64</span></span>
+<span class="line"><span>       dims: [ 7 ]</span></span>
+<span class="line"><span>       input_data_file: &quot;raw_input_ids&quot;</span></span>
+<span class="line"><span>     } </span></span>
+<span class="line"><span>   } </span></span>
+<span class="line"><span> }</span></span>
+<span class="line"><span>]  </span></span></code></pre>
+<p>Since our model requires two inputs, we need to define both, specifying their data types, dimensions, and corresponding data files.
+You can find the script for preparing these data files <a href="https://github.com/rproskuryakov/triton-sentence-transformer-tutorial/blob/main/scripts/serialize_data_for_warmup.py">here</a>.</p>
+<p>It’s important to note that the TensorRT provider can <a href="https://huggingface.co/docs/optimum/en/onnxruntime/usage_guides/gpu#tensorrt-engine-build-and-warmup">rebuild the model on the fly</a>
+if it receives a request with dimensions that differ from those previously encountered.
+To account for this, we need to include a warm-up phase.</p>
+<p>Our model will infer with a maximum batch size of 256,
+and we know the maximum number of input tokens for the <code>multilingual-e5-large</code> model is 512.
+Therefore, we will prepare two sets of warm-up files: one with a batch size of 1 and 4 tokens,
+assuming most inputs will include more tokens, and another with a batch size of 256 and 512 tokens per sample.</p>
+<p>So the final configuration for a warmup will be like this:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>model_warmup [</span></span>
+<span class="line"><span>  { </span></span>
+<span class="line"><span>    name: &quot;onnx_ort_warmup_min&quot;</span></span>
+<span class="line"><span>    batch_size: 256</span></span>
+<span class="line"><span>    inputs: { </span></span>
+<span class="line"><span>      key: &quot;attention_mask&quot;</span></span>
+<span class="line"><span>      value: { </span></span>
+<span class="line"><span>        data_type: TYPE_INT64</span></span>
+<span class="line"><span>        dims: [ 7 ]</span></span>
+<span class="line"><span>        input_data_file: &quot;raw_attention_mask&quot; </span></span>
+<span class="line"><span>      } </span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>    inputs: { </span></span>
+<span class="line"><span>      key: &quot;input_ids&quot;</span></span>
+<span class="line"><span>      value: { </span></span>
+<span class="line"><span>        data_type: TYPE_INT64</span></span>
+<span class="line"><span>        dims: [ 7 ]</span></span>
+<span class="line"><span>        input_data_file: &quot;raw_input_ids&quot; </span></span>
+<span class="line"><span>      } </span></span>
+<span class="line"><span>    } </span></span>
+<span class="line"><span>  }, </span></span>
+<span class="line"><span>  { </span></span>
+<span class="line"><span>    name: &quot;onnx_ort_warmup_max&quot; </span></span>
+<span class="line"><span>    batch_size: 256 </span></span>
+<span class="line"><span>    inputs: { </span></span>
+<span class="line"><span>      key: &quot;attention_mask&quot;</span></span>
+<span class="line"><span>      value: { </span></span>
+<span class="line"><span>        data_type: TYPE_INT64</span></span>
+<span class="line"><span>        dims: [ 512 ]</span></span>
+<span class="line"><span>        input_data_file: &quot;256/raw_attention_mask&quot;</span></span>
+<span class="line"><span>      } </span></span>
+<span class="line"><span>    } </span></span>
+<span class="line"><span>    inputs: { </span></span>
+<span class="line"><span>      key: &quot;input_ids&quot; </span></span>
+<span class="line"><span>      value: { </span></span>
+<span class="line"><span>        data_type: TYPE_INT64</span></span>
+<span class="line"><span>        dims: [ 512 ] </span></span>
+<span class="line"><span>        input_data_file: &quot;256/raw_input_ids&quot; </span></span>
+<span class="line"><span>      } </span></span>
+<span class="line"><span>    } </span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>]  </span></span></code></pre>
+<h2 id="benchmarking">Benchmarking</h2>
+<p>There are many tools available for load testing, with some of the most well-known being the
+<a href="https://httpd.apache.org/docs/2.4/programs/ab.html">Apache HTTP benchmarking tool (ab)</a>,
+<a href="https://jmeter.apache.org/">JMeter</a>, and <a href="https://locust.io/">Locust</a>.</p>
+<p>Yet, Triton has its own benchmarking tool named
+<a href="https://docs.nvidia.com/deeplearning/triton-inference-server/archives/triton-inference-server-2280/user-guide/docs/user_guide/perf_analyzer.html">perf_analyzer</a>.
+It measures latency and throughput sending requests to the server. It’s optimized for Triton and gives the closest results you can get
+to performance while using official clients. Besides other features, perf_analyzer allows collecting GPU utilization metrics which
+are crucial to model inference.</p>
+<p>For this particular comparison it was run using virtual machine with the following configuration:
+AMD EPYC with Nvidia Ampere A100, 1GPU, 28vCPU, 119Gb RAM. Performance analyzer was run with 1 concurrent request without dynamic batching enabled.</p>
+<table><thead><tr><th>Triton Backend Type</th><th>Throughput, infer/sec</th><th>Avg Latency, ms</th><th>Latency p50, ms</th><th>Latency p90, ms</th><th>Latency p99, ms</th></tr></thead><tbody><tr><td>Python + Transformers</td><td>4.9</td><td>202.9</td><td>154.9</td><td>385.7</td><td>405.7</td></tr><tr><td>ONNX</td><td>137.3</td><td>7.27</td><td>7.13</td><td>8.75</td><td>9.09</td></tr><tr><td>ONNX + TensorRT</td><td>150.2</td><td>6.65</td><td>6.96</td><td>7.34</td><td>7.68</td></tr></tbody></table>
+<p>The drastic difference can be seen between Python and ONNX backends with ONNX having almost 28x throughput and having 28x less avg latency.
+The difference between ONNX and ONNX with TensorRT acceleration enabled is more subtle. TensorRT gives ~10% of improvement in throughput and avg latency being ~10% lower.</p>
+<h2 id="whats-next">What’s next?</h2>
+<p>This post, of course, cannot cover every aspect of deploying a model with Triton Inference Server.
+However, I’d like to suggest some steps you can take if the results don’t meet your expectations
+or if you need improved performance.</p>
+<h3 id="enhancing-performance">Enhancing Performance</h3>
+<p>First, to boost performance, consider using the <code>instance_groups</code> section of the model configuration
+to launch multiple instances of your model.
+More details on this can be found <a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html#instance-groups">here</a>.
+While this approach may enhance performance for some models, it could have the opposite effect for others,
+so it’s advisable to experiment with your model to find the optimal configuration.</p>
+<p>Be aware that compatibility issues may arise between certain versions of the CUDA driver and ONNX Runtime.
+These issues can lead to failures when starting the model with <code>instance_groups[].count</code> set to more than one,
+particularly when TensorRT acceleration is enabled.</p>
+<h3 id="model-quantization">Model Quantization</h3>
+<p>Another effective strategy is to quantize your model to int8, int4, or even a two-bit format.
+For int8 quantization, <a href="https://github.com/microsoft/Olive">Olive</a> is a recommended tool for optimizing ONNX models
+for specific hardware.</p>
+<p>Alternatively, you can use TensorRT just-in-time conversion and utilize Triton for inference
+through the <a href="https://github.com/triton-inference-server/tensorrt_backend">Triton TensorRT backend</a>.</p>
+<h3 id="tuning-triton-parameters">Tuning Triton Parameters</h3>
+<p>To fine-tune Triton parameters for inference, you can use the <a href="https://github.com/triton-inference-server/model_analyzer">model_analyzer</a>.
+This tool allows you to do an optimization process of configuration parameters via different algorithms such as bayesian optimization.</p>
+<p><a href="https://github.com/NVIDIA/TensorRT/tree/main/tools/Polygraphy">Polygraphy</a> is another valuable tool
+for analyzing model behavior, especially if your model performs differently on TensorRT.
+It enables you to compare the inputs and outputs of an ONNX model against the corresponding TensorRT model, layer by layer.</p>
+<h3 id="custom-triton-backend">Custom Triton Backend</h3>
+<p>If you’ve optimized your model as much as possible and still need better performance, consider speeding up preprocessing by developing a custom backend, perhaps in Rust.
+This approach can provide a performance boost since the underlying implementation of transformer tokenizers is in Rust.
+When executing in Python, there is some overhead associated with transferring data between the Python interpreter and Rust.</p>
+<p>You can also enhance post-processing through batching and offloading calculations to a GPU or by rewriting the code in Rust.
+You can find high-level requirements for implementing a custom Triton backend <a href="https://docs.nvidia.com/deeplearning/triton-inference-server/archives/triton_inference_server_220/user-guide/docs/backend.html#backend-shared-library">here</a>.</p>
+<h2 id="bonus-production-considerations">Bonus: production considerations</h2>
+<p>In a real production environment, reliability and observability are crucial.
+This includes effective monitoring and scalability.
+To monitor machine learning models, OpenTelemetry, an open-source framework for collecting,
+exporting, and generating metrics, logs, and traces, can be used.
+Triton <a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/trace.html">supports</a>
+OpenTelemetry, enabling the generation of traces for inference requests.</p>
+<p>Most companies rely on Prometheus as a metrics database,
+along with Grafana for visual dashboards and alerts.
+Triton also <a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/metrics.html">supports</a>
+Prometheus metrics, including GPU performance data and request statistics, making it easier to monitor and optimize models in production.</p>
+<p>Scalability is another key concern in production environments.
+Tools like <a href="https://github.com/SeldonIO/seldon-core">Seldon-Core</a> are designed to address this challenge.
+Seldon-Core facilitates the deployment of machine learning models on Kubernetes,
+introducing the concept of a “server” that acts as the backend for a model.
+It supports popular frameworks like scikit-learn, XGBoost, and Triton.
+With Seldon, you can run Triton instances while benefiting from built-in features such as automatic scaling,
+A/B testing, Canary deployments, and more.</p>
+<p>You might also explore KServe,
+which offers the helpful feature of scaling deployments down to zero when there is no incoming traffic.</p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html">Triton Inference Server</a></li>
+<li><a href="https://github.com/triton-inference-server/onnxruntime_backend">Triton Backend for the ONNX Runtime</a></li>
+<li><a href="https://github.com/triton-inference-server/tensorrt_backend">Triton Backend for TensorRT</a></li>
+<li><a href="https://huggingface.co/docs/optimum/en/index">Optimum: Transformers Extension</a></li>
+<li><a href="https://github.com/NVIDIA/TensorRT/tree/main/tools/Polygraphy">Polygraphy: A Deep Learning Inference Prototyping and Debugging Toolkit</a></li>
+<li><a href="https://github.com/microsoft/Olive">Olive: Hardware-aware Model Optimization Tool</a></li>
+<li><a href="https://github.com/SeldonIO/seldon-core">Seldon Core: Tool to deploy ML Models with Kubernetes at Scale.</a></li>
+</ul></article></div><script type="module" src="/_astro/Mermaid.astro_astro_type_script_index_0_lang.BOuSghtx.js"></script></main><footer class="rule-t"><div class="mx-auto max-w-3xl md:rule-x px-4 py-6 flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground"><span>© 2026 Rodion Proskuriakov</span><span>Tbilisi, Georgia</span></div></footer></body></html><script type="module">document.addEventListener(`astro:page-load`,()=>{let e=document.getElementById(`progress`);if(!e)return;let t=()=>{let t=document.documentElement.scrollHeight-innerHeight;e.style.transform=`scaleX(${t>0?Math.min(1,scrollY/t):0})`};addEventListener(`scroll`,t,{passive:!0}),t(),document.addEventListener(`astro:before-swap`,()=>removeEventListener(`scroll`,t),{once:!0})});</script>
