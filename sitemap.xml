@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rproskuryakov.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/experience</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/projects</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/articles</loc>
+    <lastmod>2026-09-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/projects/build-your-playlist</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/projects/fomocinema</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/projects/kartuli-dzeba</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/projects/sue-them</loc>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/articles/interleaving-evaluation-tool-nobody-talks-about</loc>
+    <lastmod>2026-09-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rproskuryakov.github.io/articles/triton-sentence-transformer</loc>
+    <lastmod>2025-06-30</lastmod>
+  </url>
+</urlset>
