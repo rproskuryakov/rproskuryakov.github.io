@@ -1,0 +1,51 @@
+---
+import Base from "@/layouts/Base.astro";
+import Column from "@/components/Column.astro";
+import { EXPERIENCE, SKILLS, EDUCATION } from "@/lib/profile";
+---
+
+<Base title="Experience" description="Experience, skills and education of Rodion Proskuriakov.">
+  <Column>
+    <section class="p-4 rule-b">
+      <h1 class="text-2xl font-semibold tracking-tight">Experience</h1>
+    </section>
+    <section class="p-4 rule-b">
+      <h2 class="label mb-4">work</h2>
+      <ol class="space-y-6">
+        {
+          EXPERIENCE.map((e) => (
+            <li class="reveal">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-semibold">{e.company} <span class="font-normal text-muted-foreground">· {e.detail}</span></h3>
+                <p class="font-mono text-xs text-muted-foreground">{e.period}</p>
+              </div>
+              <p class="text-muted-foreground">{e.role}</p>
+              {e.points.length > 0 && (
+                <ul class="mt-2 space-y-1">
+                  {e.points.map((p) => (
+                    <li class="flex gap-2"><span class="text-brand font-mono" aria-hidden="true">›</span>{p}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <section class="p-4 rule-b">
+      <h2 class="label mb-3">skills</h2>
+      <ul class="flex flex-wrap gap-2">
+        {SKILLS.map((s) => <li class="font-mono text-xs border rounded-sm px-2 py-1">{s}</li>)}
+      </ul>
+    </section>
+    <section class="p-4">
+      <h2 class="label mb-3">education</h2>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 class="font-semibold">{EDUCATION.school}</h3>
+        <p class="font-mono text-xs text-muted-foreground">{EDUCATION.period}</p>
+      </div>
+      <p class="text-muted-foreground">{EDUCATION.degree}</p>
+      <p class="mt-2 max-w-prose text-sm">{EDUCATION.note}</p>
+    </section>
+  </Column>
+</Base>

@@ -1,0 +1,19 @@
+---
+name: "Sue Them"
+description: "Legal-tech demo for California employment law. Workers build an evidence-backed case file, and attorneys receive anonymized leads."
+kind: personal
+role: "Co-developer, full stack"
+period: "2026"
+technologies: ["React Router v7", "React 19", "Tailwind CSS", "Cloudflare Workers", "FastAPI", "Postgres", "Flyway"]
+points:
+  - "Worker flow from guided chat intake to extracted facts, timeline, evidence, claims and estimated compensation."
+  - "Attorney leads stay anonymized until an attorney unlocks them, and only then is the worker's identity released."
+workedOn:
+  - "FastAPI backend with a WebSocket intake chat, either scripted or backed by Gemini."
+  - "Postgres schema with Flyway migrations, running locally in Docker or on Neon."
+  - "SSR frontend deployed as a Cloudflare Worker."
+learned:
+  - "The frontend is still a demo on scripted data in the browser, and only the intake chat talks to the backend so far."
+  - "Keeping personal data encrypted at rest forces key management into the design from the start."
+type: core
+---

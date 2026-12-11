@@ -1,0 +1,26 @@
+---
+import { NAV_LINKS } from "@/lib/config";
+import Customize from "./Customize.astro";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : !href.includes("#") && path.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 bg-background/90 backdrop-blur rule-b">
+  <div class="mx-auto max-w-3xl md:rule-x flex items-center justify-between gap-2 px-4 h-14">
+    <nav aria-label="Main" class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs sm:text-sm">
+      {
+        NAV_LINKS.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href) ? "page" : undefined}
+            class="py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8"
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <Customize />
+  </div>
+</header>

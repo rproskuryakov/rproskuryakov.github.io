@@ -1,0 +1,21 @@
+---
+name: "Kartuli Dzeba"
+description: "Events listing for Tbilisi with a search bar that understands phrases like \"jazz tonight in Vera\"."
+kind: personal
+role: "Author"
+period: "2026"
+technologies: ["Astro", "TypeScript", "Python", "Scrapy", "Postgres", "Cloudflare Workers"]
+points:
+  - "Rule-based natural-language search with no AI service in the browser."
+  - "Search works across scripts, so \"hamleti\" finds ჰამლეტი and \"балет\" finds Ballet."
+workedOn:
+  - "Query parser for dates, times of day, prices, districts and categories, shown as removable chips."
+  - "Typo-tolerant matching of the leftover words, with suggestions as you type."
+  - "Add-to-calendar links, .ics files and booking links for every event."
+  - "Scrapy crawlers that collect events from Georgian ticketing sites into Postgres."
+learned:
+  - "A parser that explains itself as chips is easier to trust and debug than an opaque ranker."
+  - "Georgian, Latin and Cyrillic titles need transliteration-aware matching, not just fuzzy matching."
+type: core
+sourceCode: "https://github.com/rproskuryakov/kartuli-dzeba"
+---

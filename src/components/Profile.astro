@@ -1,0 +1,17 @@
+---
+import { PROFILE } from "@/lib/profile";
+---
+
+<section class="p-4 rule-b reveal flex items-center gap-4">
+  <div
+    class="size-16 shrink-0 rounded-full border bg-muted grid place-items-center font-mono text-lg"
+    aria-hidden="true"
+  >
+    {PROFILE.initials}
+  </div>
+  <div>
+    <p class="label">{PROFILE.slogan}</p>
+    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">{PROFILE.name}</h1>
+    <p class="text-muted-foreground">{PROFILE.role} · {PROFILE.location}</p>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --border: #d4d4d8;
+  --primary: #0a0a0a;
+  --primary-foreground: #fafafa;
+  --brand: #995a00;
+  --brand-fill: #ffb547;
+  --radius: 0.5rem;
+}
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #3f3f46;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --brand: #ffb547;
+  --brand-fill: #ffb547;
+}
+html[data-accent="emerald"] { --brand: #047857; --brand-fill: #34d399; }
+html[data-accent="blue"] { --brand: #1d4ed8; --brand-fill: #60a5fa; }
+html[data-accent="violet"] { --brand: #6d28d9; --brand-fill: #a78bfa; }
+html[data-accent="rose"] { --brand: #be123c; --brand-fill: #fb7185; }
+.dark[data-accent="emerald"] { --brand: #34d399; }
+.dark[data-accent="blue"] { --brand: #60a5fa; }
+.dark[data-accent="violet"] { --brand: #a78bfa; }
+.dark[data-accent="rose"] { --brand: #fb7185; }
+html[data-corners="sharp"] { --radius: 0px; }
+html[data-lines="solid"] { --line-style: solid; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-fill: var(--brand-fill);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-round: 9999px;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  * { border-color: var(--border); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  [id] { scroll-margin-top: 5rem; }
+}
+
+/* Dashed separators; solid when the visitor chooses so. */
+.rule-b { border-bottom: 1px var(--line-style, dashed) var(--border); }
+.rule-t { border-top: 1px var(--line-style, dashed) var(--border); }
+.rule-x { border-left: 1px var(--line-style, dashed) var(--border); border-right: 1px var(--line-style, dashed) var(--border); }
+
+.label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); }
+.label::before { content: "// "; color: var(--brand); }
+
+/* Slide in on scroll, CSS only. */
+@keyframes reveal { from { transform: translateY(1rem); } to { transform: none; } }
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+
+@keyframes blink { 50% { opacity: 0; } }
+.cursor { display: inline-block; width: 0.6ch; height: 1em; background: var(--brand-fill); vertical-align: -0.125em; animation: blink 1s steps(1) infinite; }
+@keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-fill) 60%, transparent); } 50% { box-shadow: 0 0 0 5px transparent; } }
+.dot-pulse { animation: pulse-dot 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cursor, .dot-pulse { animation: none; } }
+
+.prose pre { border: 1px solid var(--border); }
+.dark .astro-code, .dark .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+.prose :where(code):not(pre code)::before, .prose :where(code):not(pre code)::after { content: none; }
+.prose :where(code):not(pre code) { background: var(--muted); padding: 0.1rem 0.3rem; border-radius: var(--radius-sm); font-weight: 500; }
+.prose pre.mermaid, .prose pre:has(code.language-mermaid) { background: transparent; border: 0; text-align: center; }
+.prose a { color: var(--foreground); text-decoration-color: var(--brand); }
+.prose { --tw-prose-body: var(--foreground); --tw-prose-headings: var(--foreground); --tw-prose-bold: var(--foreground); --tw-prose-quotes: var(--foreground); --tw-prose-counters: var(--muted-foreground); --tw-prose-bullets: var(--muted-foreground); --tw-prose-hr: var(--border); --tw-prose-th-borders: var(--border); --tw-prose-td-borders: var(--border); --tw-prose-captions: var(--muted-foreground); --tw-prose-quote-borders: var(--brand); }
+.prose table { display: block; overflow-x: auto; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; }

@@ -1,0 +1,20 @@
+---
+import { HOME_SECTIONS } from "@/lib/config";
+---
+
+<nav
+  aria-label="Sections"
+  class="hidden xl:block fixed left-8 top-1/2 -translate-y-1/2 font-mono text-xs"
+>
+  <ul class="space-y-2">
+    {
+      HOME_SECTIONS.map((s) => (
+        <li>
+          <a href={`/#${s.id}`} class="text-muted-foreground hover:text-brand">
+            {s.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

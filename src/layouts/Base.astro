@@ -1,0 +1,66 @@
+---
+import "@/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/lib/config";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="bg-background">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      (function () {
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem("site-prefs") || "{}"); } catch (e) {}
+        var r = document.documentElement;
+        var dark = p.theme === "dark" || ((p.theme || "auto") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+        r.classList.toggle("dark", dark);
+        r.dataset.accent = p.accent || "amber";
+        r.dataset.corners = p.corners || "sharp";
+        r.dataset.lines = p.lines || "dashed";
+      })();
+    </script>
+    <script is:inline>
+      document.addEventListener("astro:after-swap", function () {
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem("site-prefs") || "{}"); } catch (e) {}
+        var r = document.documentElement;
+        var dark = p.theme === "dark" || ((p.theme || "auto") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+        r.classList.toggle("dark", dark);
+        r.dataset.accent = p.accent || "amber";
+        r.dataset.corners = p.corners || "sharp";
+        r.dataset.lines = p.lines || "dashed";
+      });
+    </script>
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen flex flex-col antialiased">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
