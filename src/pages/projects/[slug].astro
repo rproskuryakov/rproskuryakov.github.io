@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Column from "@/components/Column.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const sections = [
+  { label: "highlights", items: d.points },
+  { label: "what I worked on", items: d.workedOn },
+  { label: "what I learned", items: d.learned },
+];
+---
+
+<Base title={d.name} description={d.description}>
+  <Column>
+    <section class="p-4 rule-b">
+      <p class="label"><a href="/projects" class="hover:underline">projects</a></p>
+      <h1 class="text-2xl font-semibold tracking-tight">{d.name}</h1>
+      <p class="mt-1 text-muted-foreground max-w-prose">{d.description}</p>
+      <p class="mt-3 font-mono text-xs text-muted-foreground">{d.role} · {d.period} · {d.kind}</p>
+      <ul class="mt-3 flex flex-wrap gap-1">
+        {d.technologies.map((t) => <li class="font-mono text-xs border rounded-sm px-1.5 py-0.5">{t}</li>)}
+      </ul>
+      <p class="mt-4 flex gap-4 font-mono text-sm">
+        {d.sourceCode && <a class="underline decoration-brand" href={d.sourceCode} rel="noopener">source ↗</a>}
+        {d.preview && <a class="underline decoration-brand" href={d.preview} rel="noopener">live ↗</a>}
+      </p>
+    </section>
+    {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
+    {
+      sections.map((s) => (
+        <section class="p-4 rule-b">
+          <h2 class="label mb-2">{s.label}</h2>
+          <ul class="space-y-1">
+            {s.items.map((i) => (
+              <li class="flex gap-2"><span class="text-brand font-mono" aria-hidden="true">›</span>{i}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </Column>
+</Base>

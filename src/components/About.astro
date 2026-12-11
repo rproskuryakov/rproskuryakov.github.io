@@ -1,0 +1,21 @@
+---
+import { PROFILE } from "@/lib/profile";
+---
+
+<section id="about" class="p-4 rule-b reveal">
+  <h2 class="label mb-3">about</h2>
+  <div class="space-y-3 max-w-prose">
+    {PROFILE.about.map((p) => <p>{p}</p>)}
+  </div>
+  <p class="label mt-5 mb-2">currently</p>
+  <ul class="space-y-1">
+    {
+      PROFILE.currently.map((c) => (
+        <li class="flex gap-2">
+          <span class="text-brand font-mono" aria-hidden="true">›</span>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</section>

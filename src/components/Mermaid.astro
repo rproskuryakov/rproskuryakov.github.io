@@ -1,0 +1,23 @@
+---
+---
+
+<script>
+  document.addEventListener("astro:page-load", async () => {
+    const blocks = document.querySelectorAll<HTMLElement>("code.language-mermaid");
+    if (!blocks.length) return;
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: document.documentElement.classList.contains("dark") ? "dark" : "default",
+    });
+    let i = 0;
+    for (const code of blocks) {
+      const pre = code.closest("pre") ?? code;
+      const { svg } = await mermaid.render(`mermaid-${i++}`, code.textContent ?? "");
+      const wrap = document.createElement("div");
+      wrap.className = "my-6 overflow-x-auto flex justify-center";
+      wrap.innerHTML = svg;
+      pre.replaceWith(wrap);
+    }
+  });
+</script>

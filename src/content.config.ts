@@ -1,0 +1,38 @@
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/blog" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().default(""),
+    pubDatetime: z.coerce.date(),
+    category: z.string().default("notes"),
+    tags: z.array(z.string()).default(["others"]),
+    series: z.string().optional(),
+    image: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/data/projects" }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+    kind: z.enum(["work", "personal"]),
+    role: z.string(),
+    period: z.string(),
+    technologies: z.array(z.string()),
+    points: z.array(z.string()).min(1),
+    workedOn: z.array(z.string()).min(1),
+    learned: z.array(z.string()).min(1),
+    type: z.enum(["core", "side"]),
+    image: z.string().optional(),
+    sourceCode: z.string().url().optional(),
+    preview: z.string().url().optional(),
+  }),
+});
+
+export const collections = { blog, projects };

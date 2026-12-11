@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Column from "@/components/Column.astro";
+
+const posts = (await getCollection("blog", (p) => !p.data.draft)).sort(
+  (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime(),
+);
+const fmt = new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day: "numeric" });
+---
+
+<Base title="Posts" description="Notes on ranking evaluation, search and model serving.">
+  <Column>
+    <section class="p-4 rule-b"><h1 class="text-2xl font-semibold tracking-tight">Posts</h1></section>
+    <ul>
+      {
+        posts.map((p) => (
+          <li class="rule-b">
+            <a href={`/articles/${p.id}`} class="block p-4 hover:bg-muted">
+              <p class="font-mono text-xs text-muted-foreground">
+                <time datetime={p.data.pubDatetime.toISOString()}>{fmt.format(p.data.pubDatetime)}</time>
+              </p>
+              <h2 class="font-semibold">{p.data.title}</h2>
+              <p class="mt-1 text-sm text-muted-foreground">{p.data.description}</p>
+              <ul class="mt-2 flex flex-wrap gap-1">
+                {p.data.tags.map((t) => <li class="font-mono text-xs border rounded-sm px-1.5 py-0.5">{t}</li>)}
+              </ul>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Column>
+</Base>
