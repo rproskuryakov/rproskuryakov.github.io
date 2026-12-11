@@ -8,7 +8,7 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/#projects" },
   { label: "Posts", href: "/articles" },
-  { label: "CV", href: "/cv" },
+  { label: "Experience", href: "/experience" },
   { label: "Contact", href: "/#contact" },
 ];
 

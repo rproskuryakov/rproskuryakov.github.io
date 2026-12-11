@@ -16,7 +16,8 @@ export default defineConfig({
       "/articles/interleaving-evaluation-tool-nobody-talks-about",
     "/posts/triton-sentence-transformer":
       "/articles/triton-sentence-transformer",
-    "/about": "/cv",
+    "/about": "/experience",
+    "/cv": "/experience",
   },
   markdown: {
     remarkPlugins: [remarkMath],
