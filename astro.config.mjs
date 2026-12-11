@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -8,7 +7,7 @@ import rehypeKatex from "rehype-katex";
 export default defineConfig({
   site: "https://rproskuryakov.github.io",
   trailingSlash: "never",
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx()],
   vite: { plugins: [tailwindcss()] },
   redirects: {
     "/posts": "/articles",
