@@ -11,7 +11,10 @@ const fmt = new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day
 
 <Base title="Posts" description="Notes on ranking evaluation, search and model serving.">
   <Column>
-    <section class="p-4 rule-b"><h1 class="text-2xl font-semibold tracking-tight">Posts</h1></section>
+    <section class="p-4 rule-b flex items-baseline justify-between gap-4">
+      <h1 class="text-2xl font-semibold tracking-tight">Posts</h1>
+      <a href="/rss.xml" class="font-mono text-sm hover:text-brand underline decoration-brand">rss</a>
+    </section>
     <ul>
       {
         posts.map((p) => (
