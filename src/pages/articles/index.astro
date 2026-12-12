@@ -13,14 +13,14 @@ const fmt = new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day
   <Column>
     <section class="p-4 rule-b flex items-baseline justify-between gap-4">
       <h1 class="text-2xl font-semibold tracking-tight">Posts</h1>
-      <a href="/rss.xml" class="font-mono text-sm hover:text-brand underline decoration-brand">rss</a>
+      <a href="/rss.xml" class="font-mono text-[15px] hover:text-brand underline decoration-brand">rss</a>
     </section>
     <ul>
       {
         posts.map((p) => (
           <li class="rule-b">
             <a href={`/articles/${p.id}`} class="block p-4 hover:bg-muted">
-              <p class="font-mono text-sm text-muted-foreground">
+              <p class="font-mono text-[15px] text-muted-foreground">
                 <time datetime={p.data.pubDatetime.toISOString()}>{fmt.format(p.data.pubDatetime)}</time>
               </p>
               <h2 class="font-semibold">{p.data.title}</h2>

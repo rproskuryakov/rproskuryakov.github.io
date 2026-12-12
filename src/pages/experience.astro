@@ -17,7 +17,7 @@ import { EXPERIENCE, SKILL_GROUPS, LANGUAGES, EDUCATION } from "@/lib/profile";
             <li class="reveal">
               <div class="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 class="font-semibold">{e.company} <span class="font-normal text-muted-foreground">· {e.detail}</span></h3>
-                <p class="font-mono text-sm text-muted-foreground">{e.period}</p>
+                <p class="font-mono text-[15px] text-muted-foreground">{e.period}</p>
               </div>
               <p class="text-muted-foreground">{e.role}</p>
               {e.points.length > 0 && (
@@ -38,7 +38,7 @@ import { EXPERIENCE, SKILL_GROUPS, LANGUAGES, EDUCATION } from "@/lib/profile";
         {
           SKILL_GROUPS.map((g) => (
             <div>
-              <dt class="font-mono text-sm text-muted-foreground mb-1">{g.label}</dt>
+              <dt class="font-mono text-[15px] text-muted-foreground mb-1">{g.label}</dt>
               <dd>
                 <ul class="flex flex-wrap gap-2">
                   {g.items.map((s) => <li class="tag">{s}</li>)}
@@ -55,7 +55,7 @@ import { EXPERIENCE, SKILL_GROUPS, LANGUAGES, EDUCATION } from "@/lib/profile";
       <h2 class="label mb-3">education</h2>
       <div class="flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 class="font-semibold">{EDUCATION.school}</h3>
-        <p class="font-mono text-sm text-muted-foreground">{EDUCATION.period}</p>
+        <p class="font-mono text-[15px] text-muted-foreground">{EDUCATION.period}</p>
       </div>
       <p class="text-muted-foreground">{EDUCATION.degree}</p>
       <p class="mt-2 max-w-prose text-base">{EDUCATION.note}</p>

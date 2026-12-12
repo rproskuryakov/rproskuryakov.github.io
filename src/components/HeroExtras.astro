@@ -4,13 +4,13 @@ import { PROFILE } from "@/lib/profile";
 
 <section class="rule-b reveal">
   <div class="p-4 flex flex-wrap items-center gap-4 rule-b">
-    <p class="inline-flex items-center gap-2 border rounded-round px-3 py-1 font-mono text-sm">
+    <p class="inline-flex items-center gap-2 border rounded-round px-3 py-1 font-mono text-[15px]">
       <span class="dot-pulse size-2 rounded-full bg-brand-fill"></span>
       {PROFILE.availability}
     </p>
     <a
       href="/#contact"
-      class="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90"
+      class="bg-primary text-primary-foreground rounded-md px-5 py-2.5 text-base font-medium hover:opacity-90"
     >
       Get in touch
     </a>
@@ -20,7 +20,7 @@ import { PROFILE } from "@/lib/profile";
       PROFILE.stats.map((s) => (
         <div class="p-4 border-b sm:border-b-0 sm:border-r last:border-r-0 [&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:border-r">
           <dd class="text-2xl font-semibold tracking-tight">{s.value}</dd>
-          <dt class="font-mono text-sm text-muted-foreground">{s.label}</dt>
+          <dt class="font-mono text-[15px] text-muted-foreground">{s.label}</dt>
         </div>
       ))
     }
