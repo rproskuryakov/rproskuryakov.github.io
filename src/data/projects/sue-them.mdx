@@ -2,20 +2,23 @@
 name: "Sue Them"
 description: "Legal-tech app for Australian employment law. Workers build an evidence-backed case file, and lawyers receive anonymized leads."
 kind: personal
-role: "Co-developer, full stack"
+role: "Co-developer, AI integration and legal data"
 period: "2026"
-technologies: ["React Router v7", "React 19", "Tailwind CSS", "Cloudflare Workers", "FastAPI", "Postgres", "Flyway"]
+technologies: ["React Router v7", "React 19", "Tailwind CSS", "Cloudflare Workers", "FastAPI", "Postgres", "Flyway", "Gemini", "RAG"]
 points:
   - "Worker flow from guided chat intake to extracted facts, timeline, evidence, claims and estimated compensation."
   - "Lawyer leads stay anonymized until a lawyer unlocks them, and only then is the worker's identity released."
   - "Claims are assessed against Australian dismissal rules and cite the law's own text, with the Fair Work Act and other Commonwealth instruments loaded from the Federal Register of Legislation."
 workedOn:
+  - "Built the whole AI integration: the intake chat's structured output, which extracts facts and timeline events from what the worker says."
+  - "Timeline matching, which places uploaded documents on the events they prove or creates an event of their own."
+  - "OCR integration that reads each uploaded document and extracts its kind, date, summary and tags."
+  - "Ingestion of the Fair Work Act and other Australian legislation, and the RAG pipeline over it that lets claims quote the statutes they rest on."
   - "FastAPI backend with a WebSocket intake chat, either scripted or backed by Gemini."
   - "Postgres schema with Flyway migrations, running locally in Docker or on Neon."
   - "SSR frontend deployed as a Cloudflare Worker."
-  - "ETL that lands legal sources into a retrieval index with embeddings, so claims can quote the statutes they rest on."
 learned:
-  - "The frontend is still a demo on scripted data in the browser, and only the intake chat talks to the backend so far."
+  - "The case file, claim review and dispatch run on the backend, while the lawyer flow is still demo data."
   - "Keeping personal data encrypted at rest forces key management into the design from the start."
 type: core
 preview: "https://suethem.app"
