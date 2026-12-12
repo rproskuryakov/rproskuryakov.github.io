@@ -5,7 +5,7 @@ import { PROFILE } from "@/lib/profile";
 <div class="p-4 rule-b font-mono text-[15px] text-muted-foreground" aria-hidden="true">
   {
     PROFILE.terminal.map((cmd) => (
-      <p>
+      <p class="hidden sm:block">
         <span class="text-brand">~/rodion $</span> {cmd}
       </p>
     ))

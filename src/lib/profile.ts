@@ -8,7 +8,7 @@ export const PROFILE = {
   availability: "Open to part-time and project work",
   terminal: ["whoami", "rodion --role mlops", "ls projects/"],
   about: [
-    "I'm a senior MLOps engineer with seven years of experience across NLP, search and recommender systems, LLM applications and GPU inference. I have worked at Constructor.io, X5 Tech, GlowByte Consulting, Zvuk and LC Group.",
+    "I'm a senior MLOps engineer with seven years of experience across NLP, search and recommender systems, LLM applications and GPU inference.",
     "I write about ranking evaluation and model serving, and build small products on the side.",
   ],
   currently: [

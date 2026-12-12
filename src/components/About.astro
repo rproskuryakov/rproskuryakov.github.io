@@ -1,5 +1,6 @@
 ---
-import { PROFILE } from "@/lib/profile";
+import { PROFILE, EXPERIENCE } from "@/lib/profile";
+const employers = [...new Set(EXPERIENCE.map((e) => e.company))];
 ---
 
 <section id="about" class="p-4 rule-b reveal">
@@ -17,5 +18,9 @@ import { PROFILE } from "@/lib/profile";
         </li>
       ))
     }
+  </ul>
+  <p class="label mt-5 mb-2">worked at</p>
+  <ul class="flex flex-wrap gap-1">
+    {employers.map((c) => <li class="tag">{c}</li>)}
   </ul>
 </section>
