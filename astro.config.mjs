@@ -17,6 +17,7 @@ export default defineConfig({
       "/articles/triton-sentence-transformer",
     "/about": "/experience",
     "/cv": "/experience",
+    "/projects/kartuli-dzeba": "/projects/kartuli-dzieba",
   },
   markdown: {
     remarkPlugins: [remarkMath],
