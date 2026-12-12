@@ -48,6 +48,17 @@ const jsonLd = [
       <h1 class="text-2xl font-semibold tracking-tight">{d.name}</h1>
       <p class="mt-1 text-muted-foreground max-w-prose">{d.description}</p>
       <p class="mt-3 font-mono text-[15px] text-muted-foreground">{d.role} · {d.period} · {d.kind}</p>
+      {d.collaborators.length > 0 && (
+        <p class="mt-1 font-mono text-[15px] text-muted-foreground">
+          with{" "}
+          {d.collaborators.map((c, i) => (
+            <Fragment>
+              {i > 0 && ", "}
+              <a class="underline decoration-brand" href={c.url} rel="noopener">{c.name} ↗</a>
+            </Fragment>
+          ))}
+        </p>
+      )}
       <ul class="mt-3 flex flex-wrap gap-1">
         {d.technologies.map((t) => <li class="tag">{t}</li>)}
       </ul>
