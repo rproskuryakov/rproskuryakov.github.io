@@ -55,6 +55,7 @@ const jsonLd = [
             <Fragment>
               {i > 0 && ", "}
               <a class="underline decoration-brand" href={c.url} rel="noopener">{c.name} ↗</a>
+              {c.role && ` (${c.role})`}
             </Fragment>
           ))}
         </p>

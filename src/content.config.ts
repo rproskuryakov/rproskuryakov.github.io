@@ -24,7 +24,7 @@ const projects = defineCollection({
     kind: z.enum(["work", "personal"]),
     role: z.string(),
     period: z.string(),
-    collaborators: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
+    collaborators: z.array(z.object({ name: z.string(), url: z.string().url(), role: z.string().optional() })).default([]),
     technologies: z.array(z.string()),
     points: z.array(z.string()).min(1),
     workedOn: z.array(z.string()).min(1),
