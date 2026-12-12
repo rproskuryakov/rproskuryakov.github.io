@@ -82,6 +82,19 @@ html[data-lines="solid"] { --line-style: solid; }
 .label { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted-foreground); }
 .label::before { content: "// "; color: var(--brand); }
 
+/* Filled chip for tags, distinct from the outlined cards. */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  border-radius: var(--radius-sm);
+}
+.dark .tag { background: color-mix(in srgb, var(--foreground) 14%, transparent); }
+
 /* Slide in on scroll, CSS only. */
 @keyframes reveal { from { transform: translateY(1rem); } to { transform: none; } }
 @supports (animation-timeline: view()) {
