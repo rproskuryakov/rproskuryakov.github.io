@@ -18,10 +18,10 @@ Personal portfolio and technical blog. Open to part-time and project work.
 
 ## Projects
 
-- [Build Your Playlist](https://rproskuryakov.github.io/projects/build-your-playlist): Builds a Spotify playlist from a natural-language prompt using semantic search over about 18k artists.
 - [FOMO Cinema](https://rproskuryakov.github.io/projects/fomocinema): Website for FOMO open-air cinema in Tbilisi, with a live programme from Fienta.
-- [Kartuli Dzeba](https://rproskuryakov.github.io/projects/kartuli-dzeba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
-- [Sue Them](https://rproskuryakov.github.io/projects/sue-them): Legal-tech demo for California employment law. Workers build an evidence-backed case file, and attorneys receive anonymized leads.
+- [Kartuli Dzieba](https://rproskuryakov.github.io/projects/kartuli-dzieba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
+- [Sue Them](https://rproskuryakov.github.io/projects/sue-them): Legal-tech app for Australian employment law. Workers build an evidence-backed case file, and lawyers receive anonymized leads.
+- [Untitled Tape](https://rproskuryakov.github.io/projects/build-your-playlist): Builds a Spotify playlist from a natural-language prompt using semantic search over about 18k artists.
 
 ## Contact
 
