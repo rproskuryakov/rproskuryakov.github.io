@@ -24,6 +24,7 @@ export const PROFILE = {
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/r-proskuriakov" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/~010ef7ca980bcbe427" },
     { label: "Experience", href: "/experience" },
   ],
 };
