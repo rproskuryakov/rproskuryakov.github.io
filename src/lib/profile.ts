@@ -19,7 +19,7 @@ export const PROFILE = {
   stats: [
     { value: "7", label: "yrs in ML / MLOps" },
     { value: "4×", label: "faster BERT inference (ONNX)" },
-    { value: "~100B", label: "embeddings, vector-search study" },
+    { value: "~100B", label: "embeddings, search study" },
     { value: "1 mo → days", label: "customer time to market" },
   ],
   links: [

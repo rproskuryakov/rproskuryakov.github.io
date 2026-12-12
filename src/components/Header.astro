@@ -6,7 +6,7 @@ const isActive = (href: string) =>
   href === "/" ? path === "/" : !href.includes("#") && path.startsWith(href);
 ---
 
-<header class="sticky top-0 z-40 bg-background/90 backdrop-blur rule-b">
+<header class="sticky top-0 z-40 bg-background backdrop-blur rule-b">
   <div class="mx-auto max-w-3xl md:rule-x flex items-center justify-between gap-2 px-4 min-h-14 py-1">
     <nav aria-label="Main" class="flex flex-wrap gap-x-3 sm:gap-x-4 font-mono text-[15px]">
       {
