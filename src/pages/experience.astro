@@ -1,7 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import Column from "@/components/Column.astro";
-import { EXPERIENCE, SKILLS, EDUCATION } from "@/lib/profile";
+import { EXPERIENCE, SKILL_GROUPS, LANGUAGES, EDUCATION } from "@/lib/profile";
 ---
 
 <Base title="Experience" description="Experience, skills and education of Rodion Proskuriakov.">
@@ -34,9 +34,22 @@ import { EXPERIENCE, SKILLS, EDUCATION } from "@/lib/profile";
     </section>
     <section class="p-4 rule-b">
       <h2 class="label mb-3">skills</h2>
-      <ul class="flex flex-wrap gap-2">
-        {SKILLS.map((s) => <li class="font-mono text-xs border rounded-sm px-2 py-1">{s}</li>)}
-      </ul>
+      <dl class="space-y-3">
+        {
+          SKILL_GROUPS.map((g) => (
+            <div>
+              <dt class="font-mono text-xs text-muted-foreground mb-1">{g.label}</dt>
+              <dd>
+                <ul class="flex flex-wrap gap-2">
+                  {g.items.map((s) => <li class="font-mono text-xs border rounded-sm px-2 py-1">{s}</li>)}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <h2 class="label mt-5 mb-2">languages</h2>
+      <p>{LANGUAGES.join(" · ")}</p>
     </section>
     <section class="p-4">
       <h2 class="label mb-3">education</h2>
