@@ -7,16 +7,16 @@ export const PROFILE = {
   availability: "Open to part-time and project work",
   terminal: ["whoami", "rodion --role mlops", "ls projects/"],
   about: [
-    "I'm an MLOps engineer with over five years of experience in NLP, machine learning engineering and consulting. I currently work on search and recommender systems at X5, the largest retailer in Russia.",
+    "I'm a senior MLOps engineer with seven years of experience across NLP, search and recommender systems, LLM applications and GPU inference. I have worked at Constructor.io, X5 Tech, GlowByte Consulting, Zvuk and LC Group.",
     "I write about ranking evaluation and model serving, and build small products on the side.",
   ],
   currently: [
-    "MLOps Engineer at X5, grocery e-commerce",
+    "Looking for part-time and project work in MLOps and search",
     "Building search and playlist tools in Tbilisi",
     "Writing about interleaving and online evaluation",
   ],
   stats: [
-    { value: "5+", label: "yrs in ML / MLOps" },
+    { value: "7", label: "yrs in ML / MLOps" },
     { value: "4×", label: "BERT inference speed-up with ONNX" },
     { value: "~100B", label: "embeddings in a vector-search study" },
     { value: "1 mo → days", label: "customer time to market" },
@@ -30,74 +30,92 @@ export const PROFILE = {
 
 export const EXPERIENCE = [
   {
-    company: "X5",
-    detail: "Grocery e-commerce",
-    role: "MLOps Engineer",
-    period: "2025 – present",
-    points: [],
-  },
-  {
-    company: "Wildberries",
-    detail: "E-commerce",
-    role: "MLOps Engineer",
-    period: "2024",
+    company: "Constructor.io",
+    detail: "E-commerce search and discovery platform",
+    role: "Senior MLOps Engineer",
+    period: "Jun 2026 – Aug 2026",
     points: [
-      "Documented all business processes of the MLOps team with BPMN diagrams.",
+      "Migrated AWS service infrastructure from custom AMIs to Amazon-provided base AMIs, aligning it with the rest of the company's services.",
+      "Cut deployment time from 2 hours to 30 minutes.",
+      "Improved the reliability of service deployments.",
     ],
   },
   {
-    company: "Zvuk",
-    detail: "Audio streaming service",
-    role: "ML Engineer, RecSys team",
-    period: "2022 – 2023",
+    company: "X5 Tech",
+    detail: "E-commerce",
+    role: "Senior MLOps Engineer",
+    period: "Jan 2025 – Apr 2026",
     points: [
-      "Crawled external metadata on artists, songs and releases and enriched the internal database.",
-      "Optimized several backend recommender services and drastically reduced latency.",
-      "Applied best practices to ETL pipelines in Airflow.",
+      "Trained a GBDT model for personalized search and deployed it with Triton Inference Server. A one-month A/B test (users with at least 5 purchases in the prior two weeks) showed a 1% increase in average order value.",
+      "Gathered requirements with stakeholders, built the data model and the training and test data pipeline (Airflow, Spark), and fixed many mobile app event-tracking inconsistencies. Also worked on category item ranking.",
+      "Set up ML infrastructure on NVIDIA V100 GPUs with MIG partitioning, and served LLM, recsys and search models in production with vLLM, TensorRT, ONNX and Triton on Kubernetes.",
+      "Built GPU observability with DCGM exporter and Grafana.",
+      "Built and ran RAG systems with Haystack and LlamaIndex, using Langfuse for LLM tracing to evaluate and iterate on quality.",
     ],
   },
   {
     company: "GlowByte Consulting",
     detail: "BI and big data consulting",
     role: "Senior MLOps Engineer",
-    period: "2020 – 2022",
+    period: "Sep 2023 – Dec 2024",
     points: [
-      "Researched moving vector search from a GPU cluster to Spark for about 100 billion embeddings.",
-      "Built a Python package for configuring and running text-classification experiments with neural networks.",
-      "Improved results on the Dialog 2015 aspect-based sentiment analysis task as part of a research project.",
-      "Wrote a Kubernetes operator in Go for an AutoML project.",
+      "Researched moving vector search from a GPU cluster to distributed computation on Spark using LSH, targeting roughly 100 billion embeddings.",
+      "Cut dependence on GPU hardware with the distributed Spark-based design.",
+      "Built LLM-based applications.",
+      "Carried out market research on feature stores.",
+    ],
+  },
+  {
+    company: "Zvuk",
+    detail: "Audio streaming service",
+    role: "ML Engineer, RecSys team",
+    period: "Sep 2022 – Sep 2023",
+    points: [
+      "Optimized the high-load recommender radio service and cut p90 response time from 100 ms to 50 ms.",
+      "Built a crawler that collects Spotify metadata (artists, songs, releases) from everynoise.com to enrich the internal database.",
+      "Introduced best practices for ETL pipelines in Airflow.",
+    ],
+  },
+  {
+    company: "GlowByte Consulting",
+    detail: "BI and big data consulting",
+    role: "Senior MLOps Engineer",
+    period: "Dec 2020 – Jul 2022",
+    points: [
+      "Developed a Kubernetes operator in Go for an NLP AutoML system, orchestrating model training and validation.",
+      "Cut customer time to market from 1 month to a few days by deploying an MLOps system covering the full ML lifecycle.",
       "Sped up BERT inference 4× with ONNX and heuristics.",
-      "Cut a customer's time to market from one month to a few days by deploying an MLOps system for the full ML lifecycle.",
+      "Built a Python package for configurable, reproducible text-classification experiments with neural networks.",
+      "Significantly improved results on the Dialog 2015 aspect-based sentiment analysis competition as part of a research task.",
     ],
   },
   {
     company: "LC Group",
     detail: "FinTech",
     role: "Data Scientist, R&D",
-    period: "2019 – 2020",
+    period: "Jul 2019 – Sep 2020",
     points: [
-      "Improved an intent classification model's score by 8% by fine-tuning BERT.",
-      "Applied semi-supervised intent mining to unstructured text.",
-      "Cut deployment time from 1 hour to 3 minutes with GitLab CI/CD.",
-      "Deployed MinIO for model storage and MLflow for experiment tracking, and automated the experiment pipeline for reproducibility.",
-      "Ran Label Studio and doccano for data assessment and set tasks for assessors.",
+      "Improved the intent classification score by 8% by fine-tuning BERT, and applied semi-supervised intent mining to unstructured text.",
+      "Cut deployment time from 1 hour (manual) to 3 minutes with GitLab CI/CD.",
+      "Deployed MinIO as model storage and MLflow as experiment tracker, and automated the experiment pipeline for reproducibility.",
+      "Deployed and maintained data-labeling platforms (Label Studio, doccano) and defined tasks for annotators.",
     ],
   },
 ];
 
-export const SKILLS = [
-  "Python",
-  "SQL",
-  "FastAPI",
-  "Triton Inference Server",
-  "ONNX",
-  "Airflow",
-  "CI/CD",
-  "Docker",
-  "Kubernetes",
-  "RecSys",
-  "Business process analysis",
+export const SKILL_GROUPS = [
+  { label: "Languages", items: ["Python", "Go", "SQL", "Bash"] },
+  { label: "LLM & NLP", items: ["LLM apps", "RAG", "Haystack", "LlamaIndex", "Langfuse", "NLP", "Feature stores"] },
+  { label: "ML & inference", items: ["PyTorch", "scikit-learn", "ONNX", "Triton", "vLLM", "TensorRT", "NVIDIA MIG", "RecSys", "Qdrant", "Vector search", "A/B testing"] },
+  { label: "MLOps & data", items: ["MLflow", "DVC", "Airflow", "Spark", "DCGM", "Grafana", "MinIO", "Label Studio"] },
+  { label: "Backend", items: ["FastAPI", "REST APIs", "Event-driven", "High-load", "DB design"] },
+  { label: "DevOps & cloud", items: ["Kubernetes", "K8s operators", "Helm", "Docker", "CI/CD", "GitLab CI", "AWS", "Linux"] },
+  { label: "Databases", items: ["PostgreSQL", "MongoDB", "Redis"] },
 ];
+
+export const SKILLS = SKILL_GROUPS.flatMap((g) => g.items);
+
+export const LANGUAGES = ["English (C1)", "Russian (native)"];
 
 export const EDUCATION = {
   school: "Novosibirsk State University",
