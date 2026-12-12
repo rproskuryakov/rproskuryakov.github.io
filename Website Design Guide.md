@@ -82,7 +82,7 @@ shadcn-style HSL tokens (`--background`, `--foreground`, `--muted`, `--muted-for
 - `brand`: for text, borders, focus rings. Amber `#995A00` in light mode, `#FFB547` in dark mode. Chosen so small text keeps WCAG AA contrast; do not lighten it.
 - `brand-fill`: `#FFB547` in both themes, for filled shapes only (banner cursor, "current" dot, progress bar). Never put text on it.
 
-The accent can be changed per visitor (amber, emerald, blue, violet, rose) by `html[data-accent]` overrides of `--brand` and `--brand-fill`. To set a permanent site accent, change the default values in `:root` and `.dark`.
+The accent is rose (`--brand` / `--brand-fill` in `:root` and `.dark`). There is no visitor-facing customisation.
 
 Always use theme tokens (`bg-background`, `text-muted-foreground`, `border`), never hard-coded colours.
 
@@ -101,8 +101,8 @@ Always use theme tokens (`bg-background`, `text-muted-foreground`, `border`), ne
 
 ### 4.5 Dark mode and visitor settings
 
-- Dark mode is the `.dark` class on `<html>`, set before paint from `localStorage` key `site-prefs`.
-- A "Customize" panel (palette icon in the header) lets visitors choose theme (light / dark / auto), accent colour, sharp or soft corners, and dashed or solid lines.
+- Dark mode is the `.dark` class on `<html>`, set before paint from `prefers-color-scheme` (always auto).
+- Corners are soft (`--radius: 0.5rem`) and separator lines are dashed; both are fixed.
 - Theme switch uses a circle-reveal view transition; with reduced motion it switches instantly.
 
 ### 4.6 Motion
@@ -173,7 +173,7 @@ Banner: `PROFILE_INFO.terminal` is a list of commands typed out in the banner. T
 2. **Replace all placeholders:** name, role, slogan, about text, "currently" lines, banner commands, email, social links, employer link, avatar, stat numbers, availability text, experience, tech stack, projects.
 3. **Project thumbnails** still show the original author's screenshots. Replace them, or run `pnpm screenshots` against the owner's real project URLs.
 4. **Project card links** point to `/projects/<slug>`; the three placeholder project slugs still carry the original file names (`activepieces`, `hyko-ai-automation`, `louai-website`). Rename the files and update any references.
-5. **Not yet checked:** project detail pages, the Posts page and article layout, search, the Customize panel, phone widths, and the contact copy-email button after the move.
+5. **Not yet checked:** project detail pages, the Posts page and article layout, search, phone widths, and the contact copy-email button after the move.
 6. **Footer** still reads "Built by Louai.b" with a source link; replace or keep attribution according to the licence outcome.
 7. **Deployment** target is undecided in this session (the owner has used Cloudflare Pages in a related project); static output works on any static host.
 8. **Optional later:** a real activity heatmap (needs a build-time GitHub data fetch), per-post type tags (note / decision / post-mortem) if the owner wants Structural's typed docs list.

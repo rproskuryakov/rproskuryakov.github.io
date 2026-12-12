@@ -1,6 +1,5 @@
 ---
 import { NAV_LINKS } from "@/lib/config";
-import Customize from "./Customize.astro";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) =>
   href === "/" ? path === "/" : !href.includes("#") && path.startsWith(href);
@@ -21,6 +20,5 @@ const isActive = (href: string) =>
         ))
       }
     </nav>
-    <Customize />
   </div>
 </header>

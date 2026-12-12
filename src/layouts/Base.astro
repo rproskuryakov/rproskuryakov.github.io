@@ -65,27 +65,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {jsonLd.map((o) => <script type="application/ld+json" set:html={ldJson(o)} />)}
     <script is:inline>
       (function () {
-        var p = {};
-        try { p = JSON.parse(localStorage.getItem("site-prefs") || "{}"); } catch (e) {}
-        var r = document.documentElement;
-        var dark = p.theme === "dark" || ((p.theme || "auto") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-        r.classList.toggle("dark", dark);
-        r.dataset.accent = p.accent || "amber";
-        r.dataset.corners = p.corners || "sharp";
-        r.dataset.lines = p.lines || "dashed";
+        var mq = matchMedia("(prefers-color-scheme: dark)");
+        var apply = function () { document.documentElement.classList.toggle("dark", mq.matches); };
+        apply();
+        mq.addEventListener("change", apply);
+        document.addEventListener("astro:after-swap", apply);
       })();
-    </script>
-    <script is:inline>
-      document.addEventListener("astro:after-swap", function () {
-        var p = {};
-        try { p = JSON.parse(localStorage.getItem("site-prefs") || "{}"); } catch (e) {}
-        var r = document.documentElement;
-        var dark = p.theme === "dark" || ((p.theme || "auto") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-        r.classList.toggle("dark", dark);
-        r.dataset.accent = p.accent || "amber";
-        r.dataset.corners = p.corners || "sharp";
-        r.dataset.lines = p.lines || "dashed";
-      });
     </script>
     <ClientRouter />
   </head>
