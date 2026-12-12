@@ -10,6 +10,7 @@ Personal portfolio and technical blog. Open to part-time and project work.
 - [Experience](https://rproskuryakov.github.io/experience): work history, skills and education
 - [Projects](https://rproskuryakov.github.io/projects): all projects
 - [Posts](https://rproskuryakov.github.io/articles): all blog posts
+- [RSS feed](https://rproskuryakov.github.io/rss.xml): the latest posts
 
 ## Posts
 
