@@ -1,8 +1,6 @@
 ---
-import { getCollection } from "astro:content";
-const projects = (await getCollection("projects")).sort((a, b) =>
-  a.data.type === b.data.type ? a.data.name.localeCompare(b.data.name) : a.data.type === "core" ? -1 : 1,
-);
+import { getProjects } from "@/lib/site-index";
+const projects = await getProjects();
 ---
 
 <section id="projects" class="p-4 rule-b">

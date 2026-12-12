@@ -4,7 +4,7 @@ import { PROFILE } from "@/lib/profile";
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
-  const projects = (await getProjects()).sort((a, b) => a.data.name.localeCompare(b.data.name));
+  const projects = await getProjects();
   const lines = [
     `# ${PROFILE.name}`,
     "",

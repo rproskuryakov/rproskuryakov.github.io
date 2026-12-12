@@ -9,6 +9,6 @@ export async function getPosts() {
   );
 }
 export async function getProjects() {
-  return getCollection("projects");
+  return (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 }
 export { PROFILE };
