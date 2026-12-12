@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
     `- [Experience](${SITE_URL}/experience): work history, skills and education`,
     `- [Projects](${SITE_URL}/projects): all projects`,
     `- [Posts](${SITE_URL}/articles): all blog posts`,
+    `- [RSS feed](${SITE_URL}/rss.xml): the latest posts`,
     "",
     "## Posts",
     "",
