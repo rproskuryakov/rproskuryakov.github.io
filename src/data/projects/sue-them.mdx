@@ -1,17 +1,19 @@
 ---
 name: "Sue Them"
-description: "Legal-tech demo for California employment law. Workers build an evidence-backed case file, and attorneys receive anonymized leads."
+description: "Legal-tech app for Australian employment law. Workers build an evidence-backed case file, and lawyers receive anonymized leads."
 kind: personal
 role: "Co-developer, full stack"
 period: "2026"
 technologies: ["React Router v7", "React 19", "Tailwind CSS", "Cloudflare Workers", "FastAPI", "Postgres", "Flyway"]
 points:
   - "Worker flow from guided chat intake to extracted facts, timeline, evidence, claims and estimated compensation."
-  - "Attorney leads stay anonymized until an attorney unlocks them, and only then is the worker's identity released."
+  - "Lawyer leads stay anonymized until a lawyer unlocks them, and only then is the worker's identity released."
+  - "Claims are assessed against Australian dismissal rules and cite the law's own text, with the Fair Work Act and other Commonwealth instruments loaded from the Federal Register of Legislation."
 workedOn:
   - "FastAPI backend with a WebSocket intake chat, either scripted or backed by Gemini."
   - "Postgres schema with Flyway migrations, running locally in Docker or on Neon."
   - "SSR frontend deployed as a Cloudflare Worker."
+  - "ETL that lands legal sources into a retrieval index with embeddings, so claims can quote the statutes they rest on."
 learned:
   - "The frontend is still a demo on scripted data in the browser, and only the intake chat talks to the backend so far."
   - "Keeping personal data encrypted at rest forces key management into the design from the start."
