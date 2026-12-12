@@ -11,14 +11,14 @@ import { PROFILE } from "@/lib/profile";
     <li class="sm:col-span-2 flex border rounded-md">
       <a
         href={`mailto:${PROFILE.email}`}
-        class="flex-1 px-3 py-2 font-mono text-[15px] hover:bg-muted hover:text-brand"
+        class="flex-1 px-3 py-3 sm:py-2 font-mono text-[15px] hover:bg-muted hover:text-brand"
       >
         {PROFILE.email}
       </a>
       <button
         type="button"
         data-copy-email={PROFILE.email}
-        class="border-l px-3 font-mono text-[15px] hover:bg-muted"
+        class="border-l px-3 py-3 sm:py-0 font-mono text-[15px] hover:bg-muted"
       >
         copy
       </button>
@@ -29,7 +29,7 @@ import { PROFILE } from "@/lib/profile";
           <a
             href={l.href}
             rel={l.href.startsWith("http") ? "noopener" : undefined}
-            class="flex items-center justify-between border rounded-md px-3 py-2 font-mono text-[15px] hover:bg-muted hover:text-brand"
+            class="flex items-center justify-between border rounded-md px-3 py-3 sm:py-2 font-mono text-[15px] hover:bg-muted hover:text-brand"
           >
             {l.label}<span aria-hidden="true">↗</span>
           </a>

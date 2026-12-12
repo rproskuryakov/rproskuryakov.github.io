@@ -65,6 +65,7 @@ html[data-lines="solid"] { --line-style: solid; }
     color: var(--foreground);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
