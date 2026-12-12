@@ -4,11 +4,12 @@ description: "Events listing for Tbilisi with a search bar that understands phra
 kind: personal
 role: "Author"
 period: "2026"
-technologies: ["Astro", "TypeScript", "Python", "Scrapy", "Postgres", "Cloudflare Workers"]
+technologies: ["Rule-based NLP", "Gemini", "Fuzzy matching", "Scrapy", "Playwright", "Postgres", "Python", "Astro", "TypeScript", "Cloudflare Workers"]
 points:
   - "Rule-based natural-language search with no AI service in the browser."
   - "Search works across scripts, so \"hamleti\" finds ჰამლეტი and \"балет\" finds Ballet."
 workedOn:
+  - "A Cloudflare Search Worker that can turn a query into structured filters with Gemini, behind the same chips as the rule-based parser."
   - "Query parser for dates, times of day, prices, districts and categories, shown as removable chips."
   - "Typo-tolerant matching of the leftover words, with suggestions as you type."
   - "Add-to-calendar links, .ics files and booking links for every event."

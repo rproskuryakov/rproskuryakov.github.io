@@ -21,7 +21,7 @@ const projects = (await getCollection("projects")).sort((a, b) =>
             <h3 class="font-semibold group-hover:text-brand">{p.data.name}</h3>
             <p class="mt-1 text-base text-muted-foreground">{p.data.description}</p>
             <ul class="mt-3 flex flex-wrap gap-1 pt-1">
-              {p.data.technologies.slice(0, 5).map((t) => (
+              {p.data.technologies.slice(0, 6).map((t) => (
                 <li class="tag">{t}</li>
               ))}
             </ul>

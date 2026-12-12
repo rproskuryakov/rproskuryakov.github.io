@@ -4,14 +4,16 @@ description: "Builds a Spotify playlist from a natural-language prompt using sem
 kind: personal
 role: "Author"
 period: "2026"
-technologies: ["Astro", "FastAPI", "Postgres", "Gemini", "Scrapy", "Essentia", "Cloudflare Workers"]
+technologies: ["Gemini", "Semantic search", "pgvector", "HNSW", "TTMR++", "PyTorch", "Transformers", "Essentia", "LLM-as-judge", "Scrapy", "MongoDB", "Postgres", "FastAPI", "Astro", "Cloudflare Workers"]
 points:
   - "Gemini parses a prompt into genres, mood and a caption of the sound, then semantic search finds artists."
   - "Tracks are reranked by audio embeddings, which raised a listening judge's mean playlist rating from 1.13 to 1.37 out of 2 on 42 evaluation prompts."
 workedOn:
+  - "Vector search over Gemini embeddings of LLM-written artist descriptions, stored in Postgres with pgvector and an HNSW index."
   - "Scrapy crawler that copies genre and artist pages from the Wayback Machine into R2."
   - "ETL of about 2.1M tracks from 18.4k artist profiles into Postgres, enriched with Million Song Dataset tags and Essentia audio features."
   - "Evaluation harness that scores playlists on genre fit, artist recall and an LLM judge's rating."
+  - "Track reranking with TTMR++ text-audio embeddings, fused with the artist rank by reciprocal rank fusion."
   - "Rate limiting at the Cloudflare Worker and in the backend."
 learned:
   - "Embedding 1.17M tracks from title, artist and genres took hours and gave a model little to use, so the index moved to artist descriptions."

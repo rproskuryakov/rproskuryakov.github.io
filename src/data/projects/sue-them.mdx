@@ -4,7 +4,7 @@ description: "Legal-tech app for Australian employment law. Workers build an evi
 kind: personal
 role: "Co-developer, AI integration and legal data"
 period: "2026"
-technologies: ["React Router v7", "React 19", "Tailwind CSS", "Cloudflare Workers", "FastAPI", "Postgres", "Flyway", "Gemini", "RAG"]
+technologies: ["Gemini", "RAG", "HyDE", "pgvector", "HNSW", "Cross-encoder reranking", "Tesseract OCR", "PII redaction", "Dramatiq", "Redis", "Scrapy", "Postgres", "FastAPI", "React Router v7", "Cloudflare Workers"]
 points:
   - "Worker flow from guided chat intake to extracted facts, timeline, evidence, claims and estimated compensation."
   - "Lawyer leads stay anonymized until a lawyer unlocks them, and only then is the worker's identity released."
@@ -14,6 +14,8 @@ workedOn:
   - "Timeline matching, which places uploaded documents on the events they prove or creates an event of their own."
   - "OCR integration that reads each uploaded document and extracts its kind, date, summary and tags."
   - "Ingestion of the Fair Work Act and other Australian legislation, and the RAG pipeline over it that lets claims quote the statutes they rest on."
+  - "Retrieval experiments on the legal index: HyDE queries, hybrid full-text fusion and cross-encoder reranking with bge-reranker, measured by hit@k and MRR on a labelled question set."
+  - "Redaction that replaces identifying values with Presidio-style placeholders before a case reaches lawyers."
   - "FastAPI backend with a WebSocket intake chat, either scripted or backed by Gemini."
   - "Postgres schema with Flyway migrations, running locally in Docker or on Neon."
   - "SSR frontend deployed as a Cloudflare Worker."
