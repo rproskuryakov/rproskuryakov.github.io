@@ -5,9 +5,24 @@ import { PROFILE } from "@/lib/profile";
 <section id="contact" class="p-4 reveal">
   <h2 class="label mb-3">contact</h2>
   <p class="mb-4 max-w-prose text-muted-foreground">
-    For part-time and project work, message me on Upwork or LinkedIn, or open an issue on GitHub.
+    For part-time and project work, email me, message me on Upwork or LinkedIn, or open an issue on GitHub.
   </p>
   <ul class="grid gap-2 sm:grid-cols-2">
+    <li class="sm:col-span-2 flex border rounded-md">
+      <a
+        href={`mailto:${PROFILE.email}`}
+        class="flex-1 px-3 py-2 font-mono text-sm hover:bg-muted hover:text-brand"
+      >
+        {PROFILE.email}
+      </a>
+      <button
+        type="button"
+        data-copy-email={PROFILE.email}
+        class="border-l px-3 font-mono text-xs hover:bg-muted"
+      >
+        copy
+      </button>
+    </li>
     {
       PROFILE.links.map((l) => (
         <li>
@@ -23,3 +38,19 @@ import { PROFILE } from "@/lib/profile";
     }
   </ul>
 </section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(b.dataset.copyEmail ?? "");
+          b.textContent = "copied";
+        } catch {
+          b.textContent = "press ⌘C";
+        }
+        setTimeout(() => (b.textContent = "copy"), 1500);
+      });
+    });
+  });
+</script>

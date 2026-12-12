@@ -1,4 +1,5 @@
 export const PROFILE = {
+  email: "noisyrave@gmail.com",
   name: "Rodion Proskuriakov",
   initials: "RP",
   role: "MLOps / ML Engineer",
