@@ -57,7 +57,7 @@ const jsonLd = [
     <header class="p-4 rule-b">
       <p class="label"><a href="/articles" class="hover:underline">posts</a></p>
       <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">{post.data.title}</h1>
-      <p class="mt-2 font-mono text-xs text-muted-foreground">
+      <p class="mt-2 font-mono text-sm text-muted-foreground">
         <time datetime={post.data.pubDatetime.toISOString()}>{fmt.format(post.data.pubDatetime)}</time>
         · {post.data.tags.join(", ")}
       </p>

@@ -79,7 +79,7 @@ html[data-lines="solid"] { --line-style: solid; }
 .rule-t { border-top: 1px var(--line-style, dashed) var(--border); }
 .rule-x { border-left: 1px var(--line-style, dashed) var(--border); border-right: 1px var(--line-style, dashed) var(--border); }
 
-.label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); }
+.label { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted-foreground); }
 .label::before { content: "// "; color: var(--brand); }
 
 /* Slide in on scroll, CSS only. */

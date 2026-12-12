@@ -17,13 +17,13 @@ const fmt = new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day
         posts.map((p) => (
           <li class="rule-b">
             <a href={`/articles/${p.id}`} class="block p-4 hover:bg-muted">
-              <p class="font-mono text-xs text-muted-foreground">
+              <p class="font-mono text-sm text-muted-foreground">
                 <time datetime={p.data.pubDatetime.toISOString()}>{fmt.format(p.data.pubDatetime)}</time>
               </p>
               <h2 class="font-semibold">{p.data.title}</h2>
-              <p class="mt-1 text-sm text-muted-foreground">{p.data.description}</p>
+              <p class="mt-1 text-base text-muted-foreground">{p.data.description}</p>
               <ul class="mt-2 flex flex-wrap gap-1">
-                {p.data.tags.map((t) => <li class="font-mono text-xs border rounded-sm px-1.5 py-0.5">{t}</li>)}
+                {p.data.tags.map((t) => <li class="font-mono text-sm border rounded-sm px-1.5 py-0.5">{t}</li>)}
               </ul>
             </a>
           </li>
