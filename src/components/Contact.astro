@@ -37,19 +37,29 @@ import { PROFILE } from "@/lib/profile";
       ))
     }
   </ul>
+  <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 </section>
 
 <script>
   document.addEventListener("astro:page-load", () => {
+    const status = (m: string) => {
+      const el = document.querySelector("[data-copy-status]");
+      if (el) el.textContent = m;
+    };
     document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((b) => {
       b.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(b.dataset.copyEmail ?? "");
           b.textContent = "copied";
+          status("Email address copied");
         } catch {
           b.textContent = "press ⌘C";
+          status("Copy failed, press Command C");
         }
-        setTimeout(() => (b.textContent = "copy"), 1500);
+        setTimeout(() => {
+          b.textContent = "copy";
+          status("");
+        }, 1500);
       });
     });
   });
