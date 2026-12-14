@@ -5,22 +5,9 @@ export const PROFILE = {
   slogan: "Search, recommenders and the infrastructure under them.",
   location: "Tbilisi, Georgia",
   availability: "Open to part-time and project work",
-  about: [
-    "I'm a senior MLOps engineer with seven years of experience across NLP, search and recommender systems, LLM applications and GPU inference.",
-    "I write about ranking evaluation and model serving, and build small products on the side.",
-  ],
-  currently: [
-    "Looking for part-time and project work in MLOps and search",
-    "Building search and playlist tools in Tbilisi",
-    "Writing about interleaving and online evaluation",
-  ],
+  intro:
+    "MLOps / ML engineer with seven years of experience building search, recommendation and GPU inference systems. Based in Tbilisi.",
   stack: ["Python", "Triton", "ONNX", "Kubernetes", "Qdrant", "MLflow"],
-  stats: [
-    { value: "7", label: "yrs in ML / MLOps", href: "/experience" },
-    { value: "28×", label: "throughput, ONNX vs Python on Triton", href: "/articles/triton-sentence-transformer" },
-    { value: "94%", label: "of artist and venue searches found", href: "/projects/kartuli-dzieba" },
-    { value: "2.1M", label: "tracks in a playlist catalog", href: "/projects/untitled-tape" },
-  ],
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/r-proskuriakov" },

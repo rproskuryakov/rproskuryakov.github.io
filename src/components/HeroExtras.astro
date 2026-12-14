@@ -3,7 +3,7 @@ import { PROFILE } from "@/lib/profile";
 ---
 
 <section class="rule-b reveal">
-  <div class="p-4 flex flex-wrap items-center gap-4 rule-b">
+  <div class="p-4 flex flex-wrap items-center gap-4">
     <p class="inline-flex items-center gap-2 border rounded-round px-3 py-1 font-mono text-[13px] min-[381px]:text-[15px]">
       <span class="dot-pulse size-2 rounded-full bg-brand-fill"></span>
       {PROFILE.availability}
@@ -15,18 +15,4 @@ import { PROFILE } from "@/lib/profile";
       Get in touch
     </a>
   </div>
-  <dl class="grid grid-cols-2 sm:grid-cols-4">
-    {
-      PROFILE.stats.map((s) => (
-        <div class="relative p-4 border-b sm:border-b-0 sm:border-r last:border-r-0 [&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:border-r hover:bg-muted">
-          <dd class="text-2xl font-semibold tracking-tight">{s.value}</dd>
-          <dt class="font-mono text-[15px] text-muted-foreground">
-            <a href={s.href} class="underline decoration-brand underline-offset-4 after:absolute after:inset-0">
-              {s.label}
-            </a>
-          </dt>
-        </div>
-      ))
-    }
-  </dl>
 </section>
