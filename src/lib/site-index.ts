@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import { PROFILE } from "@/lib/profile";
 
-export const SITE_URL = "https://rproskuryakov.github.io";
+export const SITE_URL = "https://rhodey.dev";
 
 export async function getPosts() {
   return (await getCollection("blog", (p) => !p.data.draft)).sort(

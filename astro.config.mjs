@@ -5,7 +5,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
-  site: "https://rproskuryakov.github.io",
+  site: "https://rhodey.dev",
   trailingSlash: "never",
   integrations: [mdx()],
   vite: { plugins: [tailwindcss()] },
