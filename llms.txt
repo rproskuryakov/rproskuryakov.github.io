@@ -6,23 +6,23 @@ Personal portfolio and technical blog. Open to part-time and project work.
 
 ## Pages
 
-- [Home](https://rproskuryakov.github.io/): about, latest posts, projects and contact links
-- [Experience](https://rproskuryakov.github.io/experience): work history, skills and education
-- [Projects](https://rproskuryakov.github.io/projects): all projects
-- [Posts](https://rproskuryakov.github.io/articles): all blog posts
-- [RSS feed](https://rproskuryakov.github.io/rss.xml): the latest posts
+- [Home](https://rhodey.dev/): about, latest posts, projects and contact links
+- [Experience](https://rhodey.dev/experience): work history, skills and education
+- [Projects](https://rhodey.dev/projects): all projects
+- [Posts](https://rhodey.dev/articles): all blog posts
+- [RSS feed](https://rhodey.dev/rss.xml): the latest posts
 
 ## Posts
 
-- [Interleaving, a Retrieval Online Evaluation Method Nobody Talks About. Part 1](https://rproskuryakov.github.io/articles/interleaving-evaluation-tool-nobody-talks-about): Why A/B-tests struggle to evaluate ranking models, and how interleaving, starting with balanced interleaving, detects the better ranker with far less traffic.
-- [Deploying a Sentence Transformer with Triton Inference Server](https://rproskuryakov.github.io/articles/triton-sentence-transformer): This post will guide you through optimizing a retrieval model using Triton Inference Server, covering model deployment, ONNX conversion, and TensorRT acceleration for improved performance and efficiency.
+- [Interleaving, a Retrieval Online Evaluation Method Nobody Talks About. Part 1](https://rhodey.dev/articles/interleaving-evaluation-tool-nobody-talks-about): Why A/B-tests struggle to evaluate ranking models, and how interleaving, starting with balanced interleaving, detects the better ranker with far less traffic.
+- [Deploying a Sentence Transformer with Triton Inference Server](https://rhodey.dev/articles/triton-sentence-transformer): This post will guide you through optimizing a retrieval model using Triton Inference Server, covering model deployment, ONNX conversion, and TensorRT acceleration for improved performance and efficiency.
 
 ## Projects
 
-- [Sue Them](https://rproskuryakov.github.io/projects/sue-them): Legal-tech app for Australian employment law. Workers build an evidence-backed case file, and lawyers receive anonymized leads.
-- [Untitled Tape](https://rproskuryakov.github.io/projects/build-your-playlist): Builds a playlist from a natural-language prompt using semantic search over about 18k artists.
-- [Kartuli Dzieba](https://rproskuryakov.github.io/projects/kartuli-dzieba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
-- [FOMO Cinema](https://rproskuryakov.github.io/projects/fomocinema): Website for FOMO open-air cinema in Tbilisi, with a live programme from Fienta.
+- [Sue Them](https://rhodey.dev/projects/sue-them): Legal-tech app for Australian employment law. Workers build an evidence-backed case file, and lawyers receive anonymized leads.
+- [Untitled Tape](https://rhodey.dev/projects/build-your-playlist): Builds a playlist from a natural-language prompt using semantic search over about 18k artists.
+- [Kartuli Dzieba](https://rhodey.dev/projects/kartuli-dzieba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
+- [FOMO Cinema](https://rhodey.dev/projects/fomocinema): Website for FOMO open-air cinema in Tbilisi, with a live programme from Fienta.
 
 ## Contact
 

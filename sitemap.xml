@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rproskuryakov.github.io/</loc>
+    <loc>https://rhodey.dev/</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/experience</loc>
+    <loc>https://rhodey.dev/experience</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/projects</loc>
+    <loc>https://rhodey.dev/projects</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/articles</loc>
+    <loc>https://rhodey.dev/articles</loc>
     <lastmod>2026-09-29</lastmod>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/projects/sue-them</loc>
+    <loc>https://rhodey.dev/projects/sue-them</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/projects/build-your-playlist</loc>
+    <loc>https://rhodey.dev/projects/build-your-playlist</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/projects/kartuli-dzieba</loc>
+    <loc>https://rhodey.dev/projects/kartuli-dzieba</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/projects/fomocinema</loc>
+    <loc>https://rhodey.dev/projects/fomocinema</loc>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/articles/interleaving-evaluation-tool-nobody-talks-about</loc>
+    <loc>https://rhodey.dev/articles/interleaving-evaluation-tool-nobody-talks-about</loc>
     <lastmod>2026-09-29</lastmod>
   </url>
   <url>
-    <loc>https://rproskuryakov.github.io/articles/triton-sentence-transformer</loc>
+    <loc>https://rhodey.dev/articles/triton-sentence-transformer</loc>
     <lastmod>2025-06-30</lastmod>
   </url>
 </urlset>
