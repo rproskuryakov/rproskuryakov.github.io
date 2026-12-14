@@ -1,0 +1,26 @@
+---
+import { getPosts } from "@/lib/site-index";
+const posts = (await getPosts()).slice(0, 3);
+const fmt = new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day: "numeric" });
+---
+
+<section id="posts" class="rule-b reveal">
+  <div class="p-4 pb-1 flex items-baseline justify-between gap-4">
+    <h2 class="label">latest posts</h2>
+    <a href="/articles" class="font-mono text-[15px] hover:text-brand underline decoration-brand">all posts</a>
+  </div>
+  <ul>
+    {
+      posts.map((p) => (
+        <li>
+          <a href={`/articles/${p.id}`} class="group block px-4 py-3 hover:bg-muted">
+            <time class="font-mono text-[15px] text-muted-foreground" datetime={p.data.pubDatetime.toISOString()}>
+              {fmt.format(p.data.pubDatetime)}
+            </time>
+            <h3 class="font-semibold group-hover:text-brand">{p.data.title}</h3>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

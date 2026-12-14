@@ -2,7 +2,11 @@
 import { NAV_LINKS } from "@/lib/config";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) =>
-  href === "/" ? path === "/" : !href.includes("#") && path.startsWith(href);
+  href === "/"
+    ? path === "/"
+    : href === "/#projects"
+      ? path.startsWith("/projects")
+      : !href.includes("#") && path.startsWith(href);
 ---
 
 <header class="sticky top-0 z-40 bg-background backdrop-blur rule-b">

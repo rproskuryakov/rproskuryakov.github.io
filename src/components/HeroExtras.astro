@@ -18,9 +18,13 @@ import { PROFILE } from "@/lib/profile";
   <dl class="grid grid-cols-2 sm:grid-cols-4">
     {
       PROFILE.stats.map((s) => (
-        <div class="p-4 border-b sm:border-b-0 sm:border-r last:border-r-0 [&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:border-r">
+        <div class="relative p-4 border-b sm:border-b-0 sm:border-r last:border-r-0 [&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:border-r hover:bg-muted">
           <dd class="text-2xl font-semibold tracking-tight">{s.value}</dd>
-          <dt class="font-mono text-[15px] text-muted-foreground">{s.label}</dt>
+          <dt class="font-mono text-[15px] text-muted-foreground">
+            <a href={s.href} class="underline decoration-brand underline-offset-4 after:absolute after:inset-0">
+              {s.label}
+            </a>
+          </dt>
         </div>
       ))
     }

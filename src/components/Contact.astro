@@ -31,7 +31,7 @@ import { PROFILE } from "@/lib/profile";
             rel={l.href.startsWith("http") ? "noopener" : undefined}
             class="flex items-center justify-between border rounded-md px-3 py-3 sm:py-2 font-mono text-[15px] hover:bg-muted hover:text-brand"
           >
-            {l.label}<span aria-hidden="true">↗</span>
+            {l.label}<span aria-hidden="true">{l.href.startsWith("http") ? "↗" : "→"}</span>
           </a>
         </li>
       ))

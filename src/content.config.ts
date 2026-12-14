@@ -21,6 +21,7 @@ const projects = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string(),
+    outcome: z.string().optional(),
     kind: z.enum(["work", "personal"]),
     role: z.string(),
     period: z.string(),

@@ -1,12 +1,10 @@
 export const PROFILE = {
   email: "noisyrave@gmail.com",
   name: "Rodion Proskuriakov",
-  initials: "RP",
   role: "MLOps / ML Engineer",
   slogan: "Search, recommenders and the infrastructure under them.",
   location: "Tbilisi, Georgia",
   availability: "Open to part-time and project work",
-  terminal: ["whoami", "rodion --role mlops", "ls projects/"],
   about: [
     "I'm a senior MLOps engineer with seven years of experience across NLP, search and recommender systems, LLM applications and GPU inference.",
     "I write about ranking evaluation and model serving, and build small products on the side.",
@@ -16,11 +14,12 @@ export const PROFILE = {
     "Building search and playlist tools in Tbilisi",
     "Writing about interleaving and online evaluation",
   ],
+  stack: ["Python", "Triton", "ONNX", "Kubernetes", "Qdrant", "MLflow"],
   stats: [
-    { value: "7", label: "yrs in ML / MLOps" },
-    { value: "4×", label: "faster BERT inference (ONNX)" },
-    { value: "~100B", label: "embeddings, search study" },
-    { value: "1 mo → days", label: "customer time to market" },
+    { value: "7", label: "yrs in ML / MLOps", href: "/experience" },
+    { value: "28×", label: "throughput, ONNX vs Python on Triton", href: "/articles/triton-sentence-transformer" },
+    { value: "94%", label: "of artist and venue searches found", href: "/projects/kartuli-dzieba" },
+    { value: "2.1M", label: "tracks in a playlist catalog", href: "/projects/build-your-playlist" },
   ],
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
