@@ -69,6 +69,17 @@ const jsonLd = [
       </p>
     </section>
     {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
+    {d.youtubeId && (
+      <iframe
+        class="w-full aspect-[16/10] rule-b"
+        src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
+        title={`${d.name} demo video`}
+        loading="lazy"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      />
+    )}
     {
       sections.map((s) => (
         <section class="p-4 rule-b">

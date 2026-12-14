@@ -32,6 +32,7 @@ const projects = defineCollection({
     type: z.enum(["core", "side"]),
     order: z.number(),
     image: z.string().optional(),
+    youtubeId: z.string().optional(),
     sourceCode: z.string().url().optional(),
     preview: z.string().url().optional(),
   }),
