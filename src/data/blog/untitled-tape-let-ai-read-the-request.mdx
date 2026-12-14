@@ -1,0 +1,89 @@
+---
+title: "Let the AI Read the Request. Let Your Own Data Answer It"
+description: "How I built a mood-to-playlist search over 2 million tracks, and what it suggests for any business whose customers describe what they want in their own words."
+pubDatetime: 2026-12-15
+draft: true
+tags: ["search", "llm", "product"]
+---
+
+People don't search the way catalogs are organised. They don't type `genre = ambient AND tempo < 90`. They type "rainy Sunday, slow acoustic mornings".
+
+Most businesses with a catalog have this gap, whether they sell products, rent flats or publish articles. The customer describes a situation. The database knows attributes. Keyword search fails in between, and the obvious fix today is to hand the whole question to a language model.
+
+I built [Untitled Tape](https://untitledtape.com) to try a narrower fix. You describe a mood, and it gives you a playlist.
+
+<iframe
+  class="aspect-video w-full"
+  src="https://www.youtube-nocookie.com/embed/Qg8MoOFiSfo"
+  title="Untitled Tape demo"
+  loading="lazy"
+  allowfullscreen
+></iframe>
+
+## What I did
+
+Here is the whole app in one picture:
+
+```mermaid
+flowchart TD
+    A["You describe what you want to hear"] --> B["AI works out what you mean"]
+    B --> C["Search my own music catalog"]
+    C --> D["Your playlist"]
+    A -.->|"backup"| E["Plain word search"]
+    E -.-> D
+```
+
+The dotted line is the backup, for when the AI is unavailable or finds too few songs.
+
+On the real catalog, I started with plain word search: find the tracks that contain the words you typed. It is easy to overlook now that everything is "AI search", but it needed no model and no hours of preparation, and it worked on the tracks as soon as they were loaded. It is a good first version and a yardstick for anything smarter.
+
+Its limit is that it matches words, not meaning. A request like "music for focus" describes a situation, and the right tracks rarely have those words in their titles.
+
+So I added a language model, but it doesn't get the last word on what's in the playlist. It does one job first: it reads the request and turns it into genres, artists and moods. Then those are matched against a catalog of about 18,000 artists and 2 million tracks in my own database.
+
+If you name a film or a songwriter, the model also suggests songs, but only the ones found in the catalog make it onto the tape.
+
+This split gives a business three things.
+
+- **No invented inventory.** A chatbot can recommend a song, or a product, that doesn't exist. A search over your own catalog can only return what you have.
+- **A fallback.** Word search didn't go away. If the model is unavailable, or too few tracks match, it fills the playlist. The result is usually worse, but the page still works.
+- **A bounded bill.** The model reads a short description, not millions of rows. At list prices I estimate that each new playlist costs about $0.0007 in model calls, or 70 cents per thousand. The server runs on a free tier and the database is a fixed bill, so the model is the part that grows with use. Repeated requests are cached, and there is a daily limit of 3,000 playlists.
+
+Swap artists for flats or products and the design is the same: the model reads the request, and your listings answer it.
+
+## The number
+
+Matching genres was not enough either. "Music for focus" is not a genre, and two artists with the same genre label can sound nothing alike.
+
+My first attempt to fix this was to make tracks searchable by meaning, using their title, artist and genres. The catalog then held 1.17 million of them. It took hours to process and gave the search very little, because those three fields don't say how a song sounds.
+
+The second attempt was smaller. I had a model write a description of each of the 18,000 artists (mood, instruments, vocals, tempo, when you would listen to them) and searched over those descriptions.
+
+On 42 test prompts, the average rating went from **1.36 to 1.59 out of 2**, about 17% higher.
+
+The rating comes from an AI judge (Gemini 3.5 Flash-Lite), not from users. I haven't measured how much it varies between runs, or how often it agrees with my own ears. I read it as a way to compare two versions, not as proof that people will like the result.
+
+The lesson was not "use more data". It was that 18,000 useful descriptions beat 1.17 million thin ones.
+
+## What the model didn't solve
+
+Some of the hardest limits had nothing to do with AI:
+
+- **Data rights.** Some research datasets I use are licensed for non-commercial use only. Untitled Tape is a free demo with no ads or paid plan, and a commercial version would need them replaced first.
+- **Freshness.** The catalog comes from archived pages that stop in 2023, so new releases are missing.
+- **Other companies' platforms.** As of December 2026, Spotify's [Personal tier](https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers), for hobby projects, allows up to 5 users. So a tape can also go to Apple Music, copied links or a CSV file.
+
+Check these before building. A better model fixes none of them.
+
+## The decision rule
+
+If you want people to search your catalog in their own words:
+
+1. **Use the language model to understand the request, and your own data to answer it.**
+2. **Write down real requests before building** and score every version against them. I used 42.
+3. **Describe your items in the words customers use.** Internal categories are rarely enough.
+4. **Check what you're allowed to use** before you depend on it.
+
+[Try Untitled Tape](https://untitledtape.com) and tell me where it gets your request wrong.
+
+I'm open to project work on search and recommendations. If your customers can't find what you already have, get in touch.
