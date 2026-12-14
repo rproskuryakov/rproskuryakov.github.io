@@ -17,7 +17,7 @@ const isActive = (href: string) =>
           <a
             href={l.href}
             aria-current={isActive(l.href) ? "page" : undefined}
-            class="py-2.5 sm:py-1 hover:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-8"
+            class="py-2.5 sm:py-1 hover:text-brand aria-[current]:underline aria-[current]:decoration-brand aria-[current]:underline-offset-8"
           >
             {l.label}
           </a>
@@ -26,3 +26,29 @@ const isActive = (href: string) =>
     </nav>
   </div>
 </header>
+
+<script>
+  // On the home page, move the underline to the nav link of the section in view.
+  const sections = ["projects", "contact"];
+  const update = () => {
+    if (location.pathname !== "/") return;
+    const line = Math.max(200, innerHeight / 3);
+    let current = sections.filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line).pop();
+    // The last section can be too short to reach that line, so the page end selects it.
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      const top = document.getElementById("projects")?.getBoundingClientRect().top ?? -1;
+      current = location.hash === "#projects" && top >= 0 ? "projects" : "contact";
+    }
+    const href = current ? `/#${current}` : "/";
+    document.querySelectorAll('nav[aria-label="Main"] a').forEach((a) => {
+      if (a.getAttribute("href") !== href) a.removeAttribute("aria-current");
+      else a.setAttribute("aria-current", current ? "location" : "page");
+    });
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  addEventListener("hashchange", update);
+  // A click that needs no scrolling changes only the hash, without a scroll or hashchange event.
+  document.addEventListener("click", () => setTimeout(update));
+  document.addEventListener("astro:page-load", update);
+</script>
