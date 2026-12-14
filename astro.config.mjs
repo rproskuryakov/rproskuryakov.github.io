@@ -18,6 +18,7 @@ export default defineConfig({
     "/about": "/experience",
     "/cv": "/experience",
     "/projects/kartuli-dzeba": "/projects/kartuli-dzieba",
+    "/projects/build-your-playlist": "/projects/untitled-tape",
   },
   markdown: {
     remarkPlugins: [remarkMath],

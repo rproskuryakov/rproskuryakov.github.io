@@ -19,7 +19,7 @@ export const PROFILE = {
     { value: "7", label: "yrs in ML / MLOps", href: "/experience" },
     { value: "28×", label: "throughput, ONNX vs Python on Triton", href: "/articles/triton-sentence-transformer" },
     { value: "94%", label: "of artist and venue searches found", href: "/projects/kartuli-dzieba" },
-    { value: "2.1M", label: "tracks in a playlist catalog", href: "/projects/build-your-playlist" },
+    { value: "2.1M", label: "tracks in a playlist catalog", href: "/projects/untitled-tape" },
   ],
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
