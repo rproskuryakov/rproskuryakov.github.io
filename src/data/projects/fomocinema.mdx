@@ -7,13 +7,17 @@ period: "2026"
 collaborators:
   - name: "Sophia Ritchie"
     url: "https://www.linkedin.com/in/sophia-ritchie/"
-technologies: ["Astro", "React", "TypeScript", "Cloudflare Workers", "Fienta API", "PostHog"]
+technologies: ["Astro", "React", "TypeScript", "Cloudflare Workers", "Fienta API", "Telegram Mini Apps", "Resend", "PostHog"]
 points:
   - "Live site at fomocinema.ge, with the programme read from the Fienta API and cached at the edge for 5 minutes."
   - "Film pages are built from the write-ups on Fienta, so the cinema edits content in one place."
+  - "A Telegram bot and Mini App open straight at a film, and tagged links show which post sold tickets."
 workedOn:
   - "Parser for event write-ups: credits line, teaser and standard notes folded under their own heading."
   - "Typed content collections and a typed client for a headless CMS."
+  - "Telegram Mini App with its own tab bar, sharing and a bot webhook."
+  - "A separate Worker for membership and programme emails to ticket buyers, still in dry run."
+  - "Structured data and separate pages for the bar, Film Club and private bookings."
   - "Deployment to Cloudflare Workers through Workers Builds on every push to main."
 learned:
   - "When the source has no structured fields, a documented writing convention plus a check script keeps the parser reliable."

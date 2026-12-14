@@ -4,21 +4,25 @@ description: "Events listing for Tbilisi with a search bar that understands phra
 kind: personal
 role: "Author"
 period: "2026"
-technologies: ["Rule-based NLP", "Gemini", "Fuzzy matching", "Scrapy", "Playwright", "Postgres", "Python", "Astro", "TypeScript", "Cloudflare Workers"]
+technologies: ["Rule-based NLP", "Gemini", "Semantic search", "Reciprocal rank fusion", "Fuzzy matching", "Scrapy", "Playwright", "Postgres", "Sanity", "Python", "Astro", "TypeScript", "Cloudflare Workers", "Workers Analytics Engine"]
 points:
-  - "Rule-based natural-language search with no AI service in the browser."
+  - "Rule-based natural-language search in the browser, with search by meaning through a Cloudflare Worker."
+  - "Fusing word matches with embedding similarity found 94% of artist and venue searches, against 87% for similarity alone."
   - "Search works across scripts, so \"hamleti\" finds ჰამლეტი and \"балет\" finds Ballet."
 workedOn:
   - "A Cloudflare Search Worker that can turn a query into structured filters with Gemini, behind the same chips as the rule-based parser."
   - "Query parser for dates, times of day, prices, districts and categories, shown as removable chips."
   - "Typo-tolerant matching of the leftover words, with suggestions as you type."
   - "Add-to-calendar links, .ics files and booking links for every event."
-  - "Scrapy crawlers that collect events from Georgian ticketing sites into Postgres."
+  - "Ingestion from more than a dozen ticket sites, calendars and cinemas with Scrapy, plus Telegram channels read into drafts for review."
+  - "Similar events, a \"picked for you\" strip and guessed categories, all from event embeddings."
+  - "Interface in English, Georgian and Russian."
+  - "A page per event with structured data, a Telegram digest bot and first-party analytics."
 learned:
   - "A parser that explains itself as chips is easier to trust and debug than an opaque ranker."
   - "Georgian, Latin and Cyrillic titles need transliteration-aware matching, not just fuzzy matching."
+  - "Embeddings alone slip on misspellings and other scripts, so word matches still have to be fused in."
 type: core
 order: 3
-sourceCode: "https://github.com/rproskuryakov/kartuli-dzeba"
 preview: "https://kartulidzeba.app"
 ---

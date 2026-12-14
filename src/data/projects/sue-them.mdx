@@ -10,7 +10,7 @@ collaborators:
   - name: "Peter Rostovsky"
     url: "https://www.linkedin.com/in/peter-rostovsky/"
     role: "author"
-technologies: ["Gemini", "RAG", "HyDE", "pgvector", "HNSW", "Cross-encoder reranking", "Tesseract OCR", "PII redaction", "Dramatiq", "Redis", "Scrapy", "Postgres", "FastAPI", "React Router v7", "Cloudflare Workers"]
+technologies: ["Gemini", "RAG", "HyDE", "pgvector", "HNSW", "Cross-encoder reranking", "Tesseract OCR", "PII redaction", "Dramatiq", "Redis", "Scrapy", "Postgres", "FastAPI", "React Router v7", "Cloudflare Workers", "PostHog"]
 points:
   - "Worker flow from guided chat intake to extracted facts, timeline, evidence, claims and estimated compensation."
   - "Lawyer leads stay anonymized until a lawyer unlocks them, and only then is the worker's identity released."
@@ -25,6 +25,7 @@ workedOn:
   - "FastAPI backend with a WebSocket intake chat, either scripted or backed by Gemini."
   - "Postgres schema with Flyway migrations, running locally in Docker or on Neon."
   - "SSR frontend deployed as a Cloudflare Worker."
+  - "Public landing, FAQ and privacy pages with search metadata, and analytics that carries no case content."
 learned:
   - "Only the sample chat messages and the sample documents are fixtures. Workers can write their own case, upload documents to the case cabinet, and get a case review backed by RAG online."
   - "Keeping personal data encrypted at rest forces key management into the design from the start."
