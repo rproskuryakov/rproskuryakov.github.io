@@ -1,0 +1,19 @@
+{
+  "name": "sue-them-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs",
+    "render": "remotion render src/index.jsx demo out/sue-them-demo-captioned.mp4 --scale=2 --crf=20 --muted",
+    "studio": "remotion studio src/index.jsx",
+    "poster": "node poster.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.550"
+  }
+}
