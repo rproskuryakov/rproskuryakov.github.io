@@ -71,7 +71,7 @@ const jsonLd = [
     {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
     {d.youtubeId && (
       <iframe
-        class="w-full aspect-[16/10] rule-b"
+        class:list={["w-full rule-b", d.videoAspect === "16/9" ? "aspect-video" : "aspect-[16/10]"]}
         src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
         title={`${d.name} demo video`}
         loading="lazy"
