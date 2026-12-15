@@ -8,7 +8,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
 const MOBILE = process.argv.includes('--mobile');
-const FPS = 60, PROMPT = 'rainy-day jazz for coding', OUT = MOBILE ? 'untitled-tape-demo-mobile.mp4' : 'untitled-tape-demo.mp4';
+const FPS = 60, PROMPT = 'late-night synthwave drive', OUT = MOBILE ? 'untitled-tape-demo-mobile.mp4' : 'untitled-tape-demo.mp4';
 const CACHE = 'api-response.json'; // delete it to fetch a fresh playlist
 
 const b = await chromium.launch();
@@ -31,18 +31,22 @@ await p.addInitScript(mobile => {
       #d-end .logo{font:900 76px/1 'Archivo Black',sans-serif}
       #d-end .logo span{background:#ffc857;padding:4px 18px;margin-left:14px}
       #d-end .url{font:700 38px 'Space Mono',monospace}
-      #d-end .stat{font:400 22px 'Space Mono',monospace;letter-spacing:2px}`;
+      #d-end .stat{font:400 22px 'Space Mono',monospace;letter-spacing:2px}
+      #d-end .cta{font:700 26px 'Space Mono',monospace;background:#ffc857;padding:8px 20px;border-radius:6px}`;
+    if (!mobile) css.textContent += `
+      /* bottom right keeps the caption off the Try: chips and the left of the list */
+      #d-cap{left:auto;right:28px;bottom:14px;transform:none}`;
     if (mobile) css.textContent += `
       #d-cap{bottom:24px;font-size:17px;white-space:normal;width:max-content;max-width:330px;text-align:center}
       #d-end{gap:24px}#d-end .logo{font-size:38px}#d-end .logo span{padding:3px 9px;margin-left:8px}
-      #d-end .url{font-size:23px}#d-end .stat{font-size:14px;letter-spacing:1px}
+      #d-end .url{font-size:23px}#d-end .stat{font-size:14px;letter-spacing:1px}#d-end .cta{font-size:16px;padding:6px 12px;text-align:center}
       /* at 390px the site's loading title wraps onto the step labels; remove once that is fixed in the app */
       .rec-overlay .st{font-size:18px!important}`;
     document.head.appendChild(css);
     // Overlays live on <html>, outside <body>, so zooming the body leaves them in place.
     const add = (id, html) => { const e = document.createElement('div'); e.id = id; e.innerHTML = html; document.documentElement.appendChild(e); return e; };
     add('d-cap', '');
-    add('d-end', '<div class="logo">UNTITLED<span>TAPE</span></div><div class="url">untitledtape.com</div><div class="stat">18K ARTISTS · 2M TRACKS</div>');
+    add('d-end', '<div class="logo">UNTITLED<span>TAPE</span></div><div class="url">untitledtape.com</div><div class="stat">18K ARTISTS · 2M TRACKS</div><div class="cta">Free. Describe a mood, get a tape.</div>');
     const c = add('d-cursor', '<svg width="22" height="30" viewBox="0 0 22 30"><path d="M2 2v23l6-6 4 9 4-2-4-8h8z" fill="#111" stroke="#fff" stroke-width="2"/></svg>');
     c.style.cssText = 'position:fixed;left:-50px;top:-50px;z-index:2147483647;pointer-events:none';
     if (mobile) { // a fingertip instead of an arrow
@@ -157,14 +161,14 @@ const centre = loc => loc.evaluate(e => { const r = e.getBoundingClientRect(); r
 const box = p.locator('textarea');
 const tape = await centre(box);
 await p.mouse.move(mx, my);
-await caption('1. Type a mood');
+await caption('Describe a mood. Get a tape.');
 await click(box, 0.5);
 await until(1.2);
 // 3–10 s: slow push-in while the prompt types
-if (MOBILE) zoom(1.08, tape.x, tape.y + 60, 5.5);
-else zoom(1.18, tape.x - 40, tape.y + 150, 5.5);
+if (MOBILE) zoom(1.08, tape.x, tape.y + 60, 3);
+else zoom(1.18, tape.x - 40, tape.y + 150, 3);
 await move(MOBILE ? 340 : 930, MOBILE ? 620 : 560, 0.4);
-for (const ch of PROMPT) { keys.push(now()); await p.keyboard.type(ch); await hold(0.2); }
+for (const ch of PROMPT) { keys.push(now()); await p.keyboard.type(ch); await hold(0.07); }
 await hold(0.5);
 zoom(1, 0, 0, 0.8);
 await hold(0.9);
@@ -183,12 +187,19 @@ for (let i = 0; !(await p.getByRole('button', { name: /save to spotify/i }).coun
 await hold(0.4);
 // 14–22 s: the playlist, then a punch-in on one track
 await caption('3. 30 tracks that match');
+if (!MOBILE) { // the theme switch: a little personality, and it suits a night-drive playlist
+  await scrollTo(0, 0.5);
+  await click(p.getByRole('button', { name: 'Night drive', exact: true }), 0.7);
+  await hold(1.4);
+}
 const save = p.getByRole('button', { name: /save to spotify/i });
 const listTop = (await centre(save)).y - (MOBILE ? 270 : 90);
 await scrollTo(listTop, 1.3);
 await hold(1.6);
-const row = p.getByText('Mystery - Reprise', { exact: false }).first();
+const row = p.getByText('Roller Mobster', { exact: false }).first();
 const track = await centre(row);
+// the whole row (title through the Spotify / Apple Music links), so the zoom never crops them
+const rowBox = await row.evaluate(e => { let r = e; while (r.parentElement && ![...r.querySelectorAll('a,button')].some(a => /apple music/i.test(a.textContent))) r = r.parentElement; const q = r.getBoundingClientRect(); return { x: q.left + q.width / 2 + scrollX, y: q.top + q.height / 2 + scrollY }; });
 if (MOBILE) { // one column: scroll to the track, then zoom only slightly so nothing is cut off
   await scrollTo(track.y - 400, 1);
   zoom(1.12, 195, track.y, 0.8);
@@ -197,9 +208,9 @@ if (MOBILE) { // one column: scroll to the track, then zoom only slightly so not
   zoom(1, 0, 0, 0.6);
   await scrollTo(listTop, 1);
 } else {
-  zoom(1.6, track.x - 60, track.y, 1);
-  await move(760, (await row.boundingBox()).y + 20, 1);
-  await hold(2.8);
+  zoom(1.35, rowBox.x, rowBox.y, 1);
+  await move(1060, (await row.boundingBox()).y + 20, 1);
+  await hold(2.4);
   zoom(1, 0, 0, 0.9);
   await hold(1);
 }
@@ -212,7 +223,7 @@ tween(0.5, t => p.evaluate(o => {
   document.getElementById('d-cap').style.opacity = 1 - o;
   document.getElementById('d-cursor').style.opacity = 1 - o;
 }, t));
-await hold(4.5);
+await hold(3);
 enc.stdin.end();
 await new Promise(r => enc.on('close', r));
 await b.close();
@@ -226,7 +237,7 @@ for (let i = 0; i < L; i++) {
   const env = Math.min(1, u / 0.4) * Math.min(1, (BAR - u) / 0.4);
   let v = 0;
   for (const f of chords[bar % 4]) v += Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t);
-  a[i] = v * 0.018 * env * Math.min(1, t / 0.8) * Math.min(1, (total - t) / 1.5);
+  a[i] = v * 0.011 * env * Math.min(1, t / 0.8) * Math.min(1, (total - t) / 1.5);
 }
 let seed = 1;
 const noise = () => (seed = (seed * 16807) % 2147483647) / 1073741823 - 1;
@@ -245,5 +256,11 @@ wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.
 for (let i = 0; i < L; i++) wav.writeInt16LE(Math.round(Math.max(-1, Math.min(1, a[i])) * 32767), 44 + i * 2);
 fs.writeFileSync('audio.wav', wav);
 execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', 'video.mp4', '-i', 'audio.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT]);
+if (!MOBILE) { // landing-page copy: 1080p wide, 30 fps, CRF 24, plus a poster frame
+  const WEB = OUT.replace('.mp4', '-web.mp4');
+  execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', OUT, '-vf', 'scale=1920:-2,fps=30', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', WEB]);
+  execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', '9', '-i', OUT, '-frames:v', '1', '-vf', 'scale=1920:-2', '-q:v', '3', OUT.replace('.mp4', '-poster.jpg')]);
+  console.log(WEB, (fs.statSync(WEB).size / 1e6).toFixed(1), 'MB');
+}
 for (const f of ['video.mp4', 'audio.wav']) fs.rmSync(f);
 console.log(total.toFixed(1), 's', (fs.statSync(OUT).size / 1e6).toFixed(1), 'MB');

@@ -1,6 +1,6 @@
 # Untitled Tape demo video
 
-28-second walkthroughs of https://untitledtape.com at 60 fps, with zooms, captions, sound and an end card:
+25-second walkthroughs of https://untitledtape.com at 60 fps, with zooms, captions, sound and an end card:
 a desktop one (2560x1600) and a phone one (1170x2532).
 
 ## Make it
@@ -9,7 +9,7 @@ Needs Node 22 or later, a few hundred MB of free disk and the live site. Run eve
 
 ```sh
 npm run setup            # once: packages and Chromium
-npm run record           # untitled-tape-demo.mp4
+npm run record           # untitled-tape-demo.mp4, plus a small -web.mp4 and a -poster.jpg
 npm run record:mobile    # untitled-tape-demo-mobile.mp4
 ```
 
@@ -21,10 +21,10 @@ The page clock is frozen and advances exactly 1/60 s per screenshot, so motion s
 the machine or the backend is. `ffmpeg` then joins the frames with a soundtrack that the script synthesizes,
 so there is nothing to license.
 
-1. Types "rainy-day jazz for coding" while the camera pushes in on the cassette.
+1. Types "late-night synthwave drive" while the camera pushes in on the cassette.
 2. Clicks "Make my playlist" and holds on the loading screen.
-3. Scrolls to the playlist and zooms in on one track.
-4. Clicks "Copy Spotify links", then fades to the logo and URL.
+3. Switches on the Night drive theme, scrolls to the playlist and zooms in on one whole track row, links included.
+4. Clicks "Copy Spotify links", then fades to the logo, URL and a one-line call to action.
 
 It never presses "Save to Spotify" (needs a login) or "Share tape" (stores a record on the server).
 
@@ -35,7 +35,7 @@ viewport, cursor, zooms and caption sizes.
 
 `api-response.json` is the saved playlist, so every take shows the same tracks. Delete it to fetch a new one,
 which the next run saves. Do that after changing the prompt, and also change the track the camera zooms on
-(`Mystery - Reprise` in `rec.mjs`).
+(`Roller Mobster` in `rec.mjs`).
 
 ## Watch out for
 
