@@ -24,8 +24,11 @@ export const lerp = (a, b, t) => a + (b - a) * t;
  * @param {string}   o.events       the events file to write, e.g. public/demo.events.json
  * @param {number}   [o.fps=60]
  * @param {string}   [o.css]        extra page CSS for the take (viewport tweaks)
- * @param {'arrow'|'finger'} [o.cursor='arrow']  finger only shows around a tap
- * @param {string[]} [o.ripple]     click ripple [border, fill]
+ * @param {'arrow'|'finger'|'touch'} [o.cursor='arrow']  finger: a fingertip that travels, shown around a tap.
+ *        touch: the dot appears at the target and the click is a real touch tap (needs context hasTouch)
+ * @param {string[]|false} [o.ripple] click ripple [border, fill], or false for none
+ * @param {boolean}  [o.instantScroll] keep scrollIntoView working, but instantly (default: it does nothing)
+ * @param {string}   [o.failShot='out/fail.png'] where waitFor() saves a screenshot when it times out
  * @param {{x,y}}    [o.mouse]      where the pointer starts
  * @param {Function} [o.beforeLoad] async (page) => void, e.g. route interception; runs before the clock and navigation
  * @param {Function} [o.beforeShot] async (page) => void, runs before every screenshot (e.g. wait for images)
@@ -37,17 +40,20 @@ export const lerp = (a, b, t) => a + (b - a) * t;
  * @param {{crf,preset}} [o.encode] x264 settings (default crf 20, preset slow)
  */
 export async function createRecorder({
-  url, context, video, events: eventsFile, fps = 60, css = '', cursor = 'arrow', ripple = ['#e8590c', 'rgba(255,200,87,.45)'],
+  url, context, video, events: eventsFile, fps = 60, css = '', cursor = 'arrow', ripple = ['#e8590c', 'rgba(255,200,87,.45)'], instantScroll = false, failShot = 'out/fail.png',
   mouse = { x: 0, y: 0 }, beforeLoad, beforeShot, clockStart, pauseAfter = 2000,
   navigation = { waitUntil: 'networkidle' }, settle = 0, quality = 95, encode = {},
 }) {
-  const finger = cursor === 'finger';
+  const finger = cursor === 'finger', touch = cursor === 'touch';
   for (const f of [video, eventsFile]) fs.mkdirSync(f.replace(/[^/]*$/, '') || '.', { recursive: true });
   const b = await chromium.launch();
   const ctx = await b.newContext(context);
   const p = await ctx.newPage();
-  await p.addInitScript(({ css, finger }) => {
-    Element.prototype.scrollIntoView = function () {}; // native smooth scroll ignores the fake clock
+  await p.addInitScript(({ css, finger, touch, instantScroll }) => {
+    if (instantScroll) { // the app still scrolls, but not smoothly, which would ignore the fake clock
+      const siv = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (a) { siv.call(this, { block: a?.block ?? 'nearest', behavior: 'instant' }); };
+    } else Element.prototype.scrollIntoView = function () {}; // native smooth scroll ignores the fake clock
     addEventListener('DOMContentLoaded', () => {
       const style = document.createElement('style');
       style.textContent = 'html{scroll-behavior:auto!important}' + css;
@@ -61,10 +67,15 @@ export async function createRecorder({
         c.innerHTML = '';
         c.style.cssText += ';width:36px;height:36px;border-radius:50%;background:rgba(27,30,58,.28);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);opacity:0;transition:none';
       }
+      if (touch) { // a dot placed at the tap target; no pointer to follow
+        c.innerHTML = '';
+        c.style.cssText = 'position:fixed;left:-99px;top:-99px;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(20,26,46,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(20,26,46,.35);z-index:2147483647;pointer-events:none;opacity:0';
+        return;
+      }
       const off = finger ? 20 : 2;
       addEventListener('mousemove', e => { c.style.left = e.clientX - off + 'px'; c.style.top = e.clientY - off + 'px'; }, true);
     });
-  }, { css, finger });
+  }, { css, finger, touch, instantScroll });
   if (beforeLoad) await beforeLoad(p);
 
   await p.clock.install(clockStart ? { time: clockStart } : undefined);
@@ -118,7 +129,7 @@ export async function createRecorder({
     const x0 = mouse.x, y0 = mouse.y, k = Math.round(s * fps);
     for (let i = 1; i <= k; i++) { mouse.x = lerp(x0, x, ease(i / k)); mouse.y = lerp(y0, y, ease(i / k)); await p.mouse.move(mouse.x, mouse.y); await frame(); }
   }
-  const showRipple = () => p.evaluate(([x, y, [border, fill]]) => {
+  const showRipple = () => ripple && p.evaluate(([x, y, [border, fill]]) => {
     const r = document.createElement('div');
     r.style.cssText = `position:fixed;left:${x - 30}px;top:${y - 30}px;width:60px;height:60px;border-radius:50%;border:5px solid ${border};background:${fill};z-index:2147483646;pointer-events:none`;
     document.documentElement.appendChild(r);
@@ -130,6 +141,17 @@ export async function createRecorder({
   async function click(loc, dur = 0.6, { name, pause = 0, maxHalfWidth = Infinity } = {}) {
     const r = await loc.boundingBox();
     if (name) mark(name);
+    if (touch) { // the dot grows in at the target, presses, taps, then fades
+      const x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const at = (o, k) => p.evaluate(([x, y, o, k]) => Object.assign(document.getElementById('d-cursor').style, { left: x + 'px', top: y + 'px', opacity: o, transform: `scale(${k})` }), [x, y, o, k]);
+      for (let i = 1; i <= 14; i++) { await at(i / 14, 1.5 - 0.5 * i / 14); await frame(); }
+      await hold(0.1);
+      await at(1, 0.75); await hold(0.1);
+      events.clicks.push({ t: now(), x: Math.round(x), y: Math.round(y), name });
+      await p.touchscreen.tap(x, y);
+      for (let i = 1; i <= 16; i++) { await at(1 - i / 16, 0.75 + 0.5 * i / 16); await frame(); }
+      return r;
+    }
     await dot(1); // on a phone the fingertip shows only around a tap
     const x = r.x + Math.min(r.width / 2, maxHalfWidth), y = r.y + r.height / 2;
     await move(x, y, dur);
@@ -146,6 +168,17 @@ export async function createRecorder({
   async function scrollTo(y, s) {
     const y0 = await p.evaluate(() => scrollY), k = Math.round(s * fps);
     for (let i = 1; i <= k; i++) { await p.evaluate(v => scrollTo(0, v), lerp(y0, y, ease(i / k))); await frame(); }
+  }
+  // Let the app and its backend catch up without recording the wait: the page clock runs, no frames are written.
+  async function waitFor(cond, label, seconds = 90) {
+    const end = Date.now() + seconds * 1000;
+    while (Date.now() < end) {
+      await p.clock.runFor(100);
+      if (await cond().catch(() => false)) { console.log('ok', label); return; }
+      await new Promise(r => setTimeout(r, 150));
+    }
+    await p.screenshot({ path: failShot });
+    throw new Error('timed out: ' + label);
   }
   // an element's centre and size in viewport coordinates (what the composition's zoom expects);
   // docY is the centre's position on the whole page, for scrolling to it
@@ -166,5 +199,5 @@ export async function createRecorder({
   }
 
   return { page: p, context: ctx, mouse, events, fps, now, mark, frame, hold, holdUntil, caption, end, zoom,
-           move, click, type, scrollTo, rect, close };
+           move, click, type, scrollTo, rect, waitFor, close };
 }

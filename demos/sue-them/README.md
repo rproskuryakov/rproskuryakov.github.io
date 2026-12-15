@@ -9,6 +9,7 @@ Needs Node 22 or later and about 1 GB of free disk for the packages and browsers
 
 ```sh
 npm ci
+npm ci --prefix ../lib   # the shared recorder and composition
 npx playwright install chromium
 npm run record   # about 10 minutes: public/suethem.mp4, the clean recording
 npm run render   # about 10 minutes: out/sue-them-demo-captioned.mp4
@@ -21,6 +22,7 @@ npm run render:mobile   # out/sue-them-mobile-captioned.mp4
 ## Change it
 
 - `record.mjs` drives the live app and captures it one frame at a time, so the video stays smooth however slow the backend is.
+  The recorder engine is the shared `../lib` (see its README); this file is the storyboard plus the app-specific waiting.
   It also writes `public/suethem.events.json`: the frame count, every click (time, position, label) and named moments
   (`intake`, `cabinet`, `add`, `claims`, `send`, `end` and so on) in seconds into the video.
 - `src/index.jsx` holds the `captions` and `zooms` lists. Their times are marks plus an offset, for example `at('claims', 1.03)`,
