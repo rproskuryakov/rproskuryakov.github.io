@@ -108,3 +108,5 @@
 .prose { --tw-prose-body: var(--foreground); --tw-prose-headings: var(--foreground); --tw-prose-bold: var(--foreground); --tw-prose-quotes: var(--foreground); --tw-prose-counters: var(--muted-foreground); --tw-prose-bullets: var(--muted-foreground); --tw-prose-hr: var(--border); --tw-prose-th-borders: var(--border); --tw-prose-td-borders: var(--border); --tw-prose-captions: var(--muted-foreground); --tw-prose-quote-borders: var(--brand); }
 .prose table { display: block; overflow-x: auto; }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; }
+/* Mermaid labels are HTML inside the SVG; keep paragraph margins out of them. */
+.mermaid-diagram p { margin: 0; }

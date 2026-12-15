@@ -2,21 +2,61 @@
 ---
 
 <script>
+  // Colours are CSS variables, so diagrams follow light and dark mode without a re-render.
+  // Lines and type mirror the site: thin borders, dashed separators, mono labels, rose only as a small accent.
+  const themeCSS = `
+    .node rect, .node circle, .node polygon, .node path, rect.actor, .actor-man circle {
+      fill: var(--background) !important; stroke: var(--border) !important; stroke-width: 1px !important;
+    }
+    .cluster rect, rect.note {
+      fill: color-mix(in srgb, var(--foreground) 4%, transparent) !important;
+      stroke: var(--border) !important; stroke-width: 1px !important; stroke-dasharray: 4 3;
+    }
+    .nodeLabel, .node text, text.actor, text.actor > tspan, .messageText, .noteText, .noteText > tspan {
+      color: var(--foreground); fill: var(--foreground) !important; stroke: none !important;
+    }
+    .edgeLabel, .cluster-label .nodeLabel, .cluster-label text {
+      color: var(--muted-foreground) !important; fill: var(--muted-foreground) !important;
+    }
+    .edgeLabel, .edgeLabel p, .labelBkg { background-color: var(--background) !important; }
+    .edgeLabel rect { fill: var(--background) !important; opacity: 1 !important; }
+    .flowchart-link, .messageLine0, .messageLine1, .actor-man line {
+      stroke: var(--muted-foreground) !important; stroke-width: 1px !important;
+    }
+    .actor-line { stroke: var(--border) !important; stroke-dasharray: 4 3; }
+    .marker, .marker path, [id$="arrowhead"] path { fill: var(--brand) !important; stroke: var(--brand) !important; }
+  `;
+
   document.addEventListener("astro:page-load", async () => {
     const blocks = document.querySelectorAll<HTMLElement>("code.language-mermaid");
     if (!blocks.length) return;
     const { default: mermaid } = await import("mermaid");
+    const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
+    // Node sizes are measured from the text, so the font has to be there before rendering.
+    await document.fonts.load(`14px ${fontFamily}`);
     mermaid.initialize({
       startOnLoad: false,
-      theme: document.documentElement.classList.contains("dark") ? "dark" : "default",
+      theme: "base",
+      look: "classic",
+      fontFamily,
+      themeVariables: { fontFamily, fontSize: "14px" },
+      themeCSS,
+      // Mono is wider than the default font; this keeps labels on the line breaks written in the diagram.
+      flowchart: { wrappingWidth: 320 },
+      sequence: { actorFontFamily: fontFamily, messageFontFamily: fontFamily, noteFontFamily: fontFamily, actorFontSize: 14, messageFontSize: 14, noteFontSize: 14 },
     });
     let i = 0;
     for (const code of blocks) {
       const pre = code.closest("pre") ?? code;
       const { svg } = await mermaid.render(`mermaid-${i++}`, code.textContent ?? "");
       const wrap = document.createElement("div");
-      wrap.className = "my-6 overflow-x-auto flex justify-center";
+      wrap.className = "mermaid-diagram not-prose my-6 overflow-x-auto flex justify-center";
       wrap.innerHTML = svg;
+      // Soft corners like the rest of the site; set as attributes because Safari ignores rx in CSS.
+      for (const rect of wrap.querySelectorAll(".node rect, .cluster rect, rect.actor, rect.note")) {
+        rect.setAttribute("rx", "6");
+        rect.setAttribute("ry", "6");
+      }
       pre.replaceWith(wrap);
     }
   });
