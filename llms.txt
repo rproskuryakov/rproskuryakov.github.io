@@ -19,10 +19,10 @@ Personal portfolio and technical blog. Open to part-time and project work.
 
 ## Projects
 
-- [Sue Them](https://rhodey.dev/projects/sue-them): Legal-tech app for Australian employment law. Workers build an evidence-backed case file, and lawyers receive anonymized leads.
-- [Untitled Tape](https://rhodey.dev/projects/untitled-tape): Builds a playlist from a natural-language prompt using semantic search over a catalog of about 18k artists and 2.1M tracks.
 - [Kartuli Dzieba](https://rhodey.dev/projects/kartuli-dzieba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
-- [FOMO Cinema](https://rhodey.dev/projects/fomocinema): Website for FOMO open-air cinema in Tbilisi, with a live programme from Fienta.
+- [Untitled Tape](https://rhodey.dev/projects/untitled-tape): Builds a playlist from a natural-language prompt using semantic search over a catalog of about 18k artists and 2.1M tracks.
+- [Sue Them](https://rhodey.dev/projects/sue-them): Australian employment-law app that helps workers build evidence-backed case files with citations to legislation, and connects lawyers with anonymized leads.
+- [FOMO Cinema](https://rhodey.dev/projects/fomocinema): Website for FOMO, an open-air cinema in Tbilisi.
 
 ## Contact
 
