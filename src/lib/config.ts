@@ -13,7 +13,7 @@ export const NAV_LINKS = [
 ];
 
 export const HOME_SECTIONS = [
-  { id: "posts", label: "posts" },
   { id: "projects", label: "projects" },
+  { id: "posts", label: "posts" },
   { id: "contact", label: "contact" },
 ];

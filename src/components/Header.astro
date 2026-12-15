@@ -29,7 +29,7 @@ const isActive = (href: string) =>
 
 <script>
   // On the home page, move the underline to the nav link of the section in view.
-  const sections = ["projects", "contact"];
+  const sections = ["projects", "posts", "contact"];
   const update = () => {
     if (location.pathname !== "/") return;
     const line = Math.max(200, innerHeight / 3);
@@ -39,7 +39,7 @@ const isActive = (href: string) =>
       const top = document.getElementById("projects")?.getBoundingClientRect().top ?? -1;
       current = location.hash === "#projects" && top >= 0 ? "projects" : "contact";
     }
-    const href = current ? `/#${current}` : "/";
+    const href = current === "posts" ? "/articles" : current ? `/#${current}` : "/";
     document.querySelectorAll('nav[aria-label="Main"] a').forEach((a) => {
       if (a.getAttribute("href") !== href) a.removeAttribute("aria-current");
       else a.setAttribute("aria-current", current ? "location" : "page");

@@ -4,8 +4,8 @@ import { PROFILE } from "@/lib/profile";
 
 <section class="p-4 rule-b reveal">
   <div>
-    <p class="label">{PROFILE.slogan}</p>
     <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">{PROFILE.name}</h1>
+    <p class="label">{PROFILE.role} · Tbilisi</p>
     <p class="mt-2 max-w-prose">{PROFILE.intro}</p>
     <ul class="mt-3 flex flex-wrap gap-1" aria-label="Stack">
       {PROFILE.stack.map((s) => <li class="tag">{s}</li>)}

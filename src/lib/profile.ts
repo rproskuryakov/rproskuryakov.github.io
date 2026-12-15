@@ -2,11 +2,10 @@ export const PROFILE = {
   email: "noisyrave@gmail.com",
   name: "Rodion Proskuriakov",
   role: "MLOps / ML Engineer",
-  slogan: "Search, recommenders and the infrastructure under them.",
   location: "Tbilisi, Georgia",
   availability: "Open to part-time and project work",
   intro:
-    "MLOps / ML engineer with seven years of experience building search, recommendation and GPU inference systems. Based in Tbilisi.",
+    "I build search and recommendation systems, and the infrastructure that runs them. Seven years of experience across NLP, model serving and GPU inference.",
   stack: ["Python", "Triton", "ONNX", "Kubernetes", "Qdrant", "MLflow"],
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
