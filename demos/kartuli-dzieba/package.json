@@ -5,6 +5,9 @@
   "scripts": {
     "setup": "npm install --prefix ../lib && npm exec --prefix ../lib playwright install chromium",
     "record:desk": "node rec.mjs desk",
-    "record:phone": "node rec.mjs phone"
+    "record:phone": "node rec.mjs phone",
+    "render:desk": "../lib/node_modules/.bin/remotion render src/index.js desk out/desktop.mp4 --scale=2 --crf=20",
+    "render:phone": "../lib/node_modules/.bin/remotion render src/phone.js phone out/vertical.mp4 --scale=2 --crf=20",
+    "studio": "../lib/node_modules/.bin/remotion studio src/index.js"
   }
 }

@@ -1,11 +1,8 @@
-// The ffmpeg steps after recording: add sound, make a small web copy, grab a poster frame.
+// The ffmpeg steps after rendering: make a small web copy, grab a poster frame.
 import { execFileSync } from 'node:child_process';
 import ffmpeg from 'ffmpeg-static';
 
 const run = args => execFileSync(ffmpeg, ['-y', '-loglevel', 'error', ...args]);
-
-export const mux = ({ video, audio, out }) =>
-  run(['-i', video, '-i', audio, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]);
 
 // Landing-page copy: 1080p wide, 30 fps, CRF 24.
 export function webCopy(out, { width = 1920, fps = 30, crf = 24 } = {}) {

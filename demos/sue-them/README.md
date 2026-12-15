@@ -25,7 +25,8 @@ npm run render:mobile   # out/sue-them-mobile-captioned.mp4
   (`intake`, `cabinet`, `add`, `claims`, `send`, `end` and so on) in seconds into the video.
 - `src/index.jsx` holds the `captions` and `zooms` lists. Their times are marks plus an offset, for example `at('claims', 1.03)`,
   and the length of the composition is the frame count in the events file, so a new recording needs no retiming.
-  `npm run studio` previews edits.
+  `npm run studio` previews edits. The window, caption strip and camera come from the shared `../lib/remotion`, the same
+  composition the Untitled Tape and Kartuli videos use (`src/mobile.jsx` still has its own).
 - `poster.mjs` is the thumbnail, written as HTML.
 - `record-mobile.mjs` and `src/mobile.jsx` do the same for the phone video (`public/suethem-mobile.events.json`).
   Its zooms are enlarged cards, given as a time range and a top and bottom on the recorded page.

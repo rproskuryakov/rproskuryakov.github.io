@@ -1,25 +1,24 @@
 # Untitled Tape demo video
 
 25-second walkthroughs of https://untitledtape.com at 60 fps, with zooms, captions, sound and an end card:
-a desktop one (2560x1600) and a phone one (1170x2532).
+a desktop one (2560x1600) and a phone one (1440x2560, 9:16).
 
 ## Make it
 
 Needs Node 22 or later, a few hundred MB of free disk and the live site. Run everything from this folder.
 
 ```sh
-npm run setup            # once: packages and Chromium
-npm run record           # untitled-tape-demo.mp4, plus a small -web.mp4 and a -poster.jpg
-npm run record:mobile    # untitled-tape-demo-mobile.mp4
+npm run setup            # once: packages and Chromium (shared engine in ../lib)
+npm run record           # public/untitled-tape.mp4: the clean recording, with its events file and sound
+npm run render           # untitled-tape-demo.mp4 (captions, zooms, end card, sound) and a small -web.mp4
+npm run poster           # untitled-tape-demo-poster.jpg, a frame at 9 s (overwrites the committed one)
+npm run record:mobile && npm run render:mobile   # untitled-tape-demo-mobile.mp4
+npm run studio           # preview and tweak the desktop composition
 ```
 
-Each take runs for several minutes. The videos are not committed.
+Each recording runs for several minutes. Videos and the `public/` files are not committed.
 
 ## What happens
-
-The page clock is frozen and advances exactly 1/60 s per screenshot, so motion stays smooth however slow
-the machine or the backend is. `ffmpeg` then joins the frames with a soundtrack that the script synthesizes,
-so there is nothing to license.
 
 1. Types "late-night synthwave drive" while the camera pushes in on the cassette.
 2. Clicks "Make my playlist" and holds on the loading screen.
@@ -30,9 +29,11 @@ It never presses "Save to Spotify" (needs a login) or "Share tape" (stores a rec
 
 ## Change it
 
-`rec.mjs` is the storyboard: prompt, captions, zooms, timing and end card. The engine (frozen clock, camera, overlays,
-sound, ffmpeg steps) is the shared `../lib`, which other demos can reuse. The `--mobile` flag switches the
-viewport, cursor, zooms and caption sizes.
+- `rec.mjs` is the storyboard: prompt, captions, zooms and timing. Captions and zooms are logged, not drawn. Phone zooms
+  are enlarged cards given as a band of the page (`y0`, `y1`).
+- `src/index.js` and `src/mobile.js` set the page size, theme and end card for the Remotion composition
+  (`src/theme.js` holds the colours, fonts and end card). The engine is the shared `../lib`; see its README.
+- The soundtrack is synthesized in `rec.mjs` (a Dm7 G7 Cmaj7 A7 pad, key ticks and button clunks at the logged times).
 
 `api-response.json` is the saved playlist, so every take shows the same tracks. Delete it to fetch a new one,
 which the next run saves. Do that after changing the prompt, and also change the track the camera zooms on

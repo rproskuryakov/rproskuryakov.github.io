@@ -1,12 +1,18 @@
 # Kartuli Dzieba demo video
 
     npm run setup         # once: packages and Chromium (shared engine in ../lib)
-    node rec.mjs desk     # out/desktop.mp4, 1920x1200, with sound
-    node rec.mjs phone    # out/vertical.mp4, 1080x1920, with sound
+    node rec.mjs desk     # public/kartuli-desk.mp4: the clean recording, with events file and sound
+    node rec.mjs phone    # public/kartuli-phone.mp4
+    npm run render:desk   # out/desktop.mp4, 2560x1600, with captions, zooms, end card and sound
+    npm run render:phone  # out/vertical.mp4, 1440x2560
+    npm run studio        # preview and tweak the desktop composition
 
-These replay the saved snapshot, so no live site is needed. The videos are not committed.
+These replay the saved snapshot, so no live site is needed. The videos and `public/` files are not committed.
 
-`rec.mjs` is the storyboard: timing, captions, camera moves and end card. Query, day, category and clock are constants at the top. The engine (frozen clock, crop camera, overlays, synthesized sound, ffmpeg steps) is the shared `../lib`; the pad is a slow Fmaj7 Em7 Dm7 Cmaj7, with key ticks and soft clunks at the logged keys and clicks.
+`rec.mjs` is the storyboard: timing, captions, zooms and the end-card moment. Query, day, category and clock are constants at the top.
+`src/index.js` and `src/phone.js` set the page size, theme and end card for the Remotion composition (`src/theme.js`).
+The engine (frozen clock, recorder, composition, sound, ffmpeg steps) is the shared `../lib`; the pad is a slow
+Fmaj7 Em7 Dm7 Cmaj7 with key ticks and soft clunks at the logged keys and clicks.
 
 ## Snapshot
 

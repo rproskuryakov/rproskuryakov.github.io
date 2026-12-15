@@ -1,8 +1,9 @@
-// Kartuli Dzieba demo: search, filters, one event, with captions, synthesized sound and an end card.
-// The engine (frozen clock, crop camera, overlays, sound, ffmpeg steps) lives in ../lib; this file is the storyboard.
+// Kartuli Dzieba demo recorder: search, filters, one event. Writes a clean video, an events file (marks, captions,
+// zooms, clicks, keys) and a synthesized soundtrack; the Remotion composition (src/index.js, src/phone.js) adds
+// captions, zooms, the end card and the sound.
 // node rec.mjs desk|phone            replay the saved snapshot (data/*.zip)
 // node rec.mjs desk|phone --fresh    record against the live site and overwrite the snapshot
-import { createRecorder, devices, synthSoundtrack, mux } from '../lib/index.mjs';
+import { createRecorder, devices, synthSoundtrack } from '../lib/index.mjs';
 import fs from 'node:fs';
 process.chdir(import.meta.dirname);
 
@@ -15,33 +16,23 @@ const CATEGORY = 'theatre';
 const phone = process.argv[2] === 'phone';
 const fresh = process.argv.includes('--fresh');
 const har = `data/${phone ? 'phone' : 'desk'}.zip`;
+const NAME = phone ? 'kartuli-phone' : 'kartuli-desk';
 if (!fresh && !fs.existsSync(har)) throw new Error(`No snapshot at ${har}; run with --fresh`);
 fs.mkdirSync('data', { recursive: true });
 fs.mkdirSync('out', { recursive: true });
 const view = phone ? { width: 390, height: 693 } : { width: 1280, height: 800 };
-const out = phone ? { w: 1080, h: 1920, file: 'out/vertical.mp4' } : { w: 1920, h: 1200, file: 'out/desktop.mp4' };
-
-const css = `html{scroll-behavior:auto!important}
-  #d-end{gap:22px}`
-  + (phone ? `
-  #d-cap{top:10px;bottom:auto;font-size:17px;white-space:normal;width:max-content;max-width:330px;text-align:center}`
-  : `
-  #d-cap{left:auto;right:28px;bottom:14px;transform:none}`);
-const star = '<svg width="96" height="96" viewBox="-12 -12 24 24" fill="none" stroke="#e8b54a" stroke-width="1.6"><path d="M0-11 2.6-6.3 7.8-7.8 6.3-2.6 11 0 6.3 2.6 7.8 7.8 2.6 6.3 0 11-2.6 6.3-7.8 7.8-6.3 2.6-11 0-6.3-2.6-7.8-7.8-2.6-6.3Z"/><circle r="2.2" fill="#e8b54a"/></svg>';
 
 const rec = await createRecorder({
   url: 'https://www.kartulidzeba.app',
-  context: { ...(phone ? devices['iPhone 13'] : {}), viewport: view, deviceScaleFactor: 3 },
-  camera: 'crop', output: out, quality: 93, encode: { preset: 'medium' },
+  video: `public/${NAME}.mp4`,
+  events: `public/${NAME}.events.json`,
+  context: { ...(phone ? devices['iPhone 13'] : {}), viewport: view, deviceScaleFactor: phone ? 3 : 2 },
+  quality: 93, encode: { preset: 'medium' },
   clockStart: new Date(NOW), pauseAfter: 60_000,
   navigation: { waitUntil: 'load', timeout: 90000 }, settle: 4000,
-  theme: { ink: '#4a0f1f', paper: '#4a0f1f', endText: '#fff', accent: '#e8b54a', captionText: '#fff6e6',
-           captionFont: "600 21px/1.2 system-ui,sans-serif", ripple: ['#e8b54a', 'rgba(232,181,74,.55)'] },
-  css,
-  endCard: `${star}<div style="font-size:34px;font-weight:600">ქართული ძიება</div><div style="font-size:24px;color:#f0d9b0">kartulidzeba.app</div>`,
+  ripple: ['#e8b54a', 'rgba(232,181,74,.55)'],
   cursor: phone ? 'finger' : 'arrow',
   mouse: { x: view.width * 0.85, y: view.height * 0.7 },
-  video: 'out/video.mp4',
   beforeLoad: async p => {
     const ctx = p.context();
     await ctx.routeFromHAR(har, fresh ? { update: true, updateContent: 'attach' } : { notFound: 'abort' });
@@ -57,76 +48,74 @@ const rec = await createRecorder({
   // wait for images in view, so a slow snapshot never shows a half-loaded card
   beforeShot: p => p.evaluate(() => Promise.all([...document.images].filter(i => { const r = i.getBoundingClientRect(); return !i.complete && r.width && r.bottom > 0 && r.top < innerHeight; }).map(i => new Promise(d => { i.onload = i.onerror = d; })))),
 });
-const { page: p, hold, focus, wide, caption, click } = rec;
+const { page: p, hold, caption, zoom, rect } = rec;
 const shot = name => p.screenshot({ path: `out/${phone ? 'phone' : 'desk'}-${name}.png`, scale: 'css' });
 const vis = sel => p.locator(sel).filter({ visible: true }).first();
 const state = async name => console.log(name, await p.evaluate(() => `${document.querySelector('#when-title').textContent} | ${document.querySelector('#when-title').parentElement.textContent.match(/\d+ events?/)?.[0]}`));
-const tap = (loc, s) => click(loc, s, { pause: 0.15, maxHalfWidth: 300 });
+const tap = (loc, s, name) => rec.click(loc, s, { pause: 0.15, maxHalfWidth: 300, name });
 
 await p.mouse.move(rec.mouse.x, rec.mouse.y);
 await hold(2.2);
 // Search
-await caption('Search in plain words');
-const q = await p.locator('#q').boundingBox();
-focus(q.x + q.width / 2, q.y + q.height / 2 + (phone ? 120 : 140), phone ? 1 : 1.6, 1);
-await tap(p.locator('#q'), 0.8);
+caption('Search in plain words', '1');
+const q = await rect(p.locator('#q'));
+const zSearch = phone ? null : zoom({ s: 1.6, x: q.x, y: q.y + 140, rampIn: 1 });
+await tap(p.locator('#q'), 0.8, 'search');
 await rec.type(QUERY, 0.08);
 await hold(0.5);
 const reply = p.waitForResponse(r => r.url().includes('/api/search'), { timeout: 15000 }).catch(() => null);
 await p.keyboard.press('Enter');
 console.log('search', (await reply)?.status());
 await p.locator('#q').blur();
-wide(1);
+zSearch?.end(1);
 await hold(3); await shot('1-search'); await state('search');
 // Clear, then narrow by day and category
-await caption('Pick a day, then a category');
+caption('Pick a day, then a category', '2');
 await tap(p.locator('#q'), 0.5);
 await p.keyboard.press('Meta+A'); await p.keyboard.press('Backspace');
 await p.keyboard.press('Escape'); await p.locator('#q').blur();
 await hold(0.8);
 const day = phone ? vis('.days button[data-v="tomorrow"]') : p.locator(`.sd[data-day="${DAY}"]`);
-let r = await day.boundingBox();
-focus(r.x + r.width / 2, r.y + 60, phone ? 1 : 1.5);
-await tap(day); await hold(1.4);
 const category = vis(`.cats button[data-v="${CATEGORY}"]`);
-r = await category.boundingBox();
-focus(r.x + (phone ? 100 : 200), r.y + 40, phone ? 1 : 1.5);
+const d = await rect(day), c = await rect(category);
+// one zoom frames the day strip and the category chips together
+const zFilter = phone ? null : zoom({ s: 1.5, x: (d.x + c.x) / 2 + 60, y: (d.y + c.y) / 2 + 30, rampIn: 0.8 });
+await tap(day); await hold(1.4);
 await tap(category); await hold(1.4); await shot('2-filtered'); await state('filtered');
-wide();
+zFilter?.end(0.8);
 if (!phone) {
+  await hold(0.8);
   // The district with the most events under the current filters.
-  await caption('Or by district');
+  caption('Or by district', '3');
   const busiest = await p.evaluate(() => [...document.querySelectorAll('.opt[data-k="district"]')].sort((a, b) => b.querySelector('i').textContent - a.querySelector('i').textContent)[0].dataset.v);
   const district = p.locator(`.opt[data-k="district"][data-v="${busiest}"]`);
   console.log('district', await district.textContent());
-  r = await district.boundingBox();
-  focus(r.x + 250, r.y, 1.6);
+  const r = await rect(district);
+  const zDistrict = zoom({ s: 1.6, x: r.x - r.w / 2 + 250, y: r.y0, rampIn: 0.8 });
   await tap(district); await hold(1.6); await shot('3-district'); await state('district');
-  wide();
+  zDistrict.end(0.8);
+  await hold(0.8);
 }
 await hold(0.6);
 console.log('sections', await p.evaluate(() => [...document.querySelectorAll('.bh')].map(h => h.textContent).join(' / ')));
 // One event
-await caption('Open any event for the details');
+caption('Open any event for the details', phone ? '3' : '4');
 const row = vis('article.row');
-await tap(row, 0.8);
+await tap(row, 0.8, 'event');
 await hold(0.5);
 const pv = vis('.preview, #preview, [class*="preview"]');
-r = await pv.boundingBox().catch(() => null);
-if (r && !phone) focus(r.x + r.width / 2, 300, 1.55, 0.9);
+const pr = await pv.boundingBox().catch(() => null);
+const zEvent = pr && !phone ? zoom({ s: 1.55, x: pr.x + pr.width / 2, y: 300, rampIn: 0.9 }) : null;
 await hold(2.6); await shot('4-event');
-wide(0.7); await hold(0.8);
-// End card
-rec.showEndCard(0.5);
+zEvent?.end(0.7); await hold(0.8);
+rec.end();
 await hold(2.5); await shot('5-end');
 const total = await rec.close();
 
 // Sound: a slow Fmaj7 Em7 Dm7 Cmaj7 pad (a descending, jazzy line), key ticks and soft clunks at the logged times.
 synthSoundtrack({
-  duration: total, bar: 4, file: 'out/audio.wav',
+  duration: total, bar: 4, file: `public/${NAME}.wav`,
   chords: [[174.61, 220, 261.63, 329.63], [164.81, 196, 246.94, 293.66], [146.83, 174.61, 220, 261.63], [130.81, 164.81, 196, 246.94]],
-  hits: [{ at: rec.events.keys, len: 0.025, gain: 0.05, freq: 1800 }, { at: rec.events.clicks, len: 0.09, gain: 0.2, freq: 190 }],
+  hits: [{ at: rec.events.keys, len: 0.025, gain: 0.05, freq: 1800 }, { at: rec.events.clicks.map(c => c.t), len: 0.09, gain: 0.2, freq: 190 }],
 });
-mux({ video: 'out/video.mp4', audio: 'out/audio.wav', out: out.file });
-for (const f of ['out/video.mp4', 'out/audio.wav']) fs.rmSync(f);
-console.log(out.file, rec.events.clicks.length, 'clicks', total.toFixed(1), 's', (fs.statSync(out.file).size / 1e6).toFixed(1), 'MB');
+console.log(`public/${NAME}.mp4`, rec.events.clicks.length, 'clicks', total.toFixed(1), 's', (fs.statSync(`public/${NAME}.mp4`).size / 1e6).toFixed(1), 'MB');
