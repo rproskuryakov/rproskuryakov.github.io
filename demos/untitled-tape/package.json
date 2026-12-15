@@ -9,6 +9,7 @@
     "render": "../lib/node_modules/.bin/remotion render src/index.js demo untitled-tape-demo.mp4 --scale=2 --crf=20 && node finish.mjs",
     "render:mobile": "../lib/node_modules/.bin/remotion render src/mobile.js mobile untitled-tape-demo-mobile.mp4 --scale=2 --crf=20",
     "studio": "../lib/node_modules/.bin/remotion studio src/index.js",
-    "poster": "node finish.mjs --poster"
+    "poster": "node finish.mjs --poster",
+    "poster:mobile": "node poster-mobile.mjs"
   }
 }

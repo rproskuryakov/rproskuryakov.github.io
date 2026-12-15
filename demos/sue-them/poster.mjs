@@ -34,10 +34,23 @@ li:last-child:before{background:#c0392b}
  <div class="sheet"><div class="who">Worker <span class="bar"></span></div><h2>What happened</h2>
   <ul><li>Emailed HR about overtime<small>Email attached</small></li><li>Shifts cut<small>Pay slips attached</small></li><li>Given a written warning<small>Letter attached</small></li><li>Dismissed<small>Contract attached</small></li></ul></div>
  <div class="stamp">ANONYMISED</div></div>`;
+// Vertical layout for the phone video: the same pieces stacked in a 720x1280 frame.
+const mobileCss = `<style>
+body{width:720px;height:1280px}
+.glow{right:-330px;top:330px}
+.brand{left:56px;top:64px;font-size:44px}
+h1{left:56px;top:190px;font-size:118px}
+.folder{left:120px;top:490px}
+p{left:56px;top:1090px;font-size:28px}
+.url{left:56px;bottom:52px;font-size:30px}
+</style>`;
 import fs from 'node:fs';
 fs.mkdirSync('out', { recursive: true });
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 });
-await p.setContent(html, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
-await p.screenshot({ path: 'out/poster.jpg', type: 'jpeg', quality: 90 });
+for (const [markup, size, file] of [[html, { width: 1280, height: 720 }, 'out/poster.jpg'], [html + mobileCss, { width: 720, height: 1280 }, 'out/poster-mobile.jpg']]) {
+  const p = await b.newPage({ viewport: size, deviceScaleFactor: 2 });
+  await p.setContent(markup, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: file, type: 'jpeg', quality: 90 });
+  console.log(file);
+}
 await b.close();
