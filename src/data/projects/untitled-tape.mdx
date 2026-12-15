@@ -30,14 +30,15 @@ youtubeId: "Qg8MoOFiSfo"
 ---
 
 ```mermaid
-flowchart TB
-  prompt["Prompt"] --> parse["Gemini parses<br/>genres, artists,<br/>mood and sound"]
-  parse --> genre["Genre and artist match"]
-  parse --> semantic["Search of artist<br/>descriptions<br/>(pgvector)"]
-  genre --> fuse["Reciprocal rank fusion"]
+%%{init: {"flowchart": {"rankSpacing": 25, "nodeSpacing": 30}}}%%
+flowchart LR
+  prompt["Prompt"] --> parse["Gemini<br/>parser"]
+  parse --> genre["Genre and<br/>artist match"]
+  parse --> semantic["Semantic<br/>search"]
+  genre --> fuse["Rank<br/>fusion"]
   semantic --> fuse
-  fuse --> tracks["Tracks of the best artists"]
-  tracks -.-> rerank["Audio rerank<br/>(TTMR++, offline<br/>test, not live)"]
+  fuse --> tracks["Artists'<br/>tracks"]
+  tracks -.-> rerank["Audio rerank<br/>(not live)"]
   rerank -.-> playlist["Playlist"]
   tracks --> playlist
 ```

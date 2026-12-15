@@ -31,15 +31,15 @@ videoAspect: "16/9"
 ---
 
 ```mermaid
-flowchart TB
-  query["Search phrase"] --> rules["Rule-based parser<br/>(in the browser)"]
-  query -- on Enter --> worker["Cloudflare Worker"]
-  worker --> filters["Gemini: filters"]
-  worker --> similar["Embedding similarity"]
-  rules -. fallback .-> apply["Filter events<br/>(in the browser)"]
-  filters --> apply
-  apply --> words["Word matches<br/>in 3 scripts"]
-  similar --> fuse["Reciprocal rank fusion"]
-  words --> fuse
-  fuse --> results["Ranked events"]
+%%{init: {"flowchart": {"rankSpacing": 25, "nodeSpacing": 30}}}%%
+flowchart LR
+  query["Search<br/>phrase"] --> rules["Rule-based<br/>parser"]
+  query -- Enter --> worker["Cloudflare<br/>Worker"]
+  worker --> filters["Gemini:<br/>filters"]
+  worker --> similar["Embedding<br/>similarity"]
+  rules -. fallback .-> match["Filters and<br/>word matches"]
+  filters --> match
+  match --> fuse["Rank<br/>fusion"]
+  similar --> fuse
+  fuse --> results["Ranked<br/>events"]
 ```
