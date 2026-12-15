@@ -3,3 +3,4 @@ dist
 .astro
 .idea
 .DS_Store
+*.mp4
