@@ -20,7 +20,7 @@ const captions = [
 const zooms = [
   { from: 5.2, to: 7.0, y0: 478, y1: 668 },    // the reply noting the facts
   { from: 20.0, to: 23.8, y0: 420, y1: 656 },  // name and email being typed
-  { from: 34.2, to: 35.8, y0: 318, y1: 650 },  // files filed on the timeline
+  { from: 34.2, to: 35.8, y0: 470, y1: 614 },  // a WhatsApp message read and filed under the dismissal
   { from: 43.6, to: 46.6, y0: 322, y1: 484 },  // claim strength
   { from: 59.2, to: 63.4, y0: 132, y1: 478 },  // what you wrote vs what lawyers see
 ];
