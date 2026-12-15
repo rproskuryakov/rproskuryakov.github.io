@@ -72,15 +72,17 @@ const jsonLd = [
     </section>
     {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
     {d.youtubeId && (
-      <iframe
-        class:list={["w-full rule-b", d.videoAspect === "16/9" ? "aspect-video" : "aspect-[16/10]"]}
-        src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
-        title={`${d.name} demo video`}
-        loading="lazy"
-        allow="encrypted-media; picture-in-picture; fullscreen"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      />
+      <div class="p-4 rule-b">
+        <iframe
+          class:list={["block w-full rounded-lg border", d.videoAspect === "16/9" ? "aspect-video" : "aspect-[16/10]"]}
+          src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
+          title={`${d.name} demo video`}
+          loading="lazy"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        />
+      </div>
     )}
     {project.body?.trim() && (
       <section class="p-4 rule-b [&_div]:justify-start [&_svg]:min-w-[640px]">
