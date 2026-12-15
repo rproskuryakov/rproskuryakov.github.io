@@ -1,0 +1,10 @@
+People rarely search the way shops and apps organise things.
+They type "rainy Sunday, slow acoustic mornings".
+I built Untitled Tape to see if a playlist could start from a sentence like that.
+On the real catalog, I started with old-fashioned word search, the kind that looks for the words you typed.
+It gets little attention now, but it was the quickest way to get something working,
+and it still steps in when the AI is unavailable or finds too little.
+Word search can't tell what you mean, though, so I added AI to read the request and short descriptions of each artist to match it against.
+My own collection of 2 million tracks still supplies the songs.
+The same approach could help anyone whose customers struggle to find what's already there,
+from furniture to flats. I wrote about what worked, what didn't, and what I learned: [article link]
