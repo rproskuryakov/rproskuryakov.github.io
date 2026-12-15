@@ -29,7 +29,7 @@ const enc = spawn(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-fra
   { stdio: ['pipe', 'inherit', 'inherit'] });
 let n = 0;
 // What happened when, for the composition: named moments (seconds into the video) and every click.
-const events = { fps: FPS, marks: {}, clicks: [] };
+const events = { fps: FPS, marks: {}, clicks: [], targets: {} };
 const mark = name => { events.marks[name] = +(n / FPS).toFixed(3); };
 async function frame() {
   await p.clock.runFor(Math.round((n + 1) * 1000 / FPS) - Math.round(n * 1000 / FPS));
@@ -81,6 +81,19 @@ async function until(cond, label, seconds = 90) {
   await p.screenshot({ path: 'out/fail-mobile.png' });
   throw new Error('timed out: ' + label);
 }
+// The filed card for the WhatsApp message: the smallest block around its label that has a remove button.
+// The app files the sample files in a different order each run, so find it rather than assume where it is.
+const waCard = () => p.getByText(/WhatsApp message ·/).first().evaluate(e => {
+  let c = e;
+  while (c.parentElement && !c.querySelector('button')) c = c.parentElement;
+  let r = c.getBoundingClientRect();
+  if (r.height < 60 || r.height > 300) {   // not card-sized: fall back to a box around the label
+    const l = e.getBoundingClientRect();
+    console.warn('card not found, using a box around its label');
+    r = { top: l.top - 24, height: 144 };
+  }
+  return { top: r.top, height: r.height, page: r.top + scrollY };
+});
 const vis = loc => () => loc.first().isVisible();
 const top = async (loc, pad) => loc.first().evaluate((e, pad) => e.getBoundingClientRect().top + scrollY - pad, pad);
 
@@ -135,7 +148,11 @@ await hold(1);
 await until(async () => (await p.getByText(/Contract ·/).count()) > 0 && (await p.getByText(/WhatsApp message ·/).count()) > 0 && (await p.getByText('Filed in your timeline').count()) > 0 && (await p.getByText(/Written warning ·/).count()) > 0, 'files read', 120);
 for (let i = 0; i < 20; i++) { await p.clock.runFor(500); await new Promise(r => setTimeout(r, 400)); }
 await hold(2.5);
-await scrollTo(await p.evaluate(() => scrollY) + 450, 1.6);
+const card = await waCard();
+await scrollTo(card.page - 470, 1.6);   // card top at 470, where the composition lifts it out
+const shown = await waCard();
+events.targets.whatsapp = { y0: Math.round(shown.top - 8), y1: Math.round(shown.top + shown.height + 8) };
+console.log('whatsapp card', events.targets.whatsapp, 'height', Math.round(shown.height));
 await hold(1);
 await scrollTo(await top(p.getByRole('heading', { name: 'Timeline' }), 80), 1.6);
 await hold(0.6);

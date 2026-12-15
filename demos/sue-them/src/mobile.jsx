@@ -20,11 +20,12 @@ const captions = [
   [at('lawText', 0.5), at('send', 0.1), '4', 'Read the sections of the law behind it'],
   [at('send', 0.1), END, '5', 'Preview what lawyers see, with names removed'],
 ];
+const wa = events.targets.whatsapp;   // where the recorder found the filed WhatsApp card
 // parts of the page lifted out and enlarged; y0/y1 are in the recording's 390x844 page coordinates
 const zooms = [
   { from: at('turn1', 0.7), to: at('turn2', 0.1), y0: 478, y1: 668 },       // the reply noting the facts
   { from: at('details', 0.7), to: at('evidence', -0.2), y0: 420, y1: 656 }, // name and email being typed
-  { from: at('add', 5.5), to: at('add', 7.1), y0: 470, y1: 614 },           // a WhatsApp message read and filed under the dismissal
+  { from: at('add', 5.5), to: at('add', 7.1), y0: wa.y0, y1: wa.y1 },       // a WhatsApp message read and filed under the dismissal
   { from: at('review', 0.7), to: at('lawRequires', 0.7), y0: 322, y1: 484 }, // claim strength
   { from: at('compare', 1.2), to: at('compare', 5.4), y0: 132, y1: 478 },   // what you wrote vs what lawyers see
 ];
