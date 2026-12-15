@@ -5,6 +5,8 @@
   "scripts": {
     "record": "node record.mjs",
     "render": "remotion render src/index.jsx demo out/sue-them-demo-captioned.mp4 --scale=2 --crf=20 --muted",
+    "record:mobile": "node record-mobile.mjs",
+    "render:mobile": "remotion render src/mobile.jsx mobile out/sue-them-mobile-captioned.mp4 --scale=2 --crf=20 --muted",
     "studio": "remotion studio src/index.jsx",
     "poster": "node poster.mjs"
   },
