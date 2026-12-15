@@ -1,7 +1,8 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Column from "@/components/Column.astro";
+import Mermaid from "@/components/Mermaid.astro";
 import { PROFILE } from "@/lib/profile";
 import { SITE_URL } from "@/lib/site-index";
 
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const d = project.data;
+const { Content } = await render(project);
 const sections = [
   { label: "highlights", items: d.points },
   { label: "what I worked on", items: d.workedOn },
@@ -80,6 +82,12 @@ const jsonLd = [
         allowfullscreen
       />
     )}
+    {project.body?.trim() && (
+      <section class="p-4 rule-b">
+        <h2 class="label mb-2">how it works</h2>
+        <Content />
+      </section>
+    )}
     {
       sections.map((s) => (
         <section class="p-4 rule-b">
@@ -93,4 +101,5 @@ const jsonLd = [
       ))
     }
   </Column>
+  <Mermaid />
 </Base>

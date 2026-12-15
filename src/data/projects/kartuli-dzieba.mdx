@@ -1,14 +1,14 @@
 ---
 name: "Kartuli Dzieba"
 description: "Events listing for Tbilisi with a search bar that understands phrases like \"jazz tonight in Vera\"."
-outcome: "On a small test of artist and venue searches, 94% of matching events reached the top 8, against 87% with embeddings alone."
+outcome: "On 20 artist, venue and title searches, fusing word matches with embeddings put 94% of matching events in the top 8, against 87% with embeddings alone."
 kind: personal
 role: "Author"
 period: "2026"
 technologies: ["Rule-based NLP", "Gemini", "Semantic search", "Reciprocal rank fusion", "Fuzzy matching", "Scrapy", "Playwright", "Postgres", "Sanity", "Python", "Astro", "TypeScript", "Cloudflare Workers", "Workers Analytics Engine"]
 points:
   - "Rule-based natural-language search in the browser, with search by meaning through a Cloudflare Worker."
-  - "Fusing word matches with embedding similarity found 94% of artist and venue searches, against 87% for similarity alone."
+  - "Fusing word matches with embedding similarity put 94% of matching events in the top 8 for artist, venue and title searches, against 87% for similarity alone."
   - "Search works across scripts, so \"hamleti\" finds ჰამლეტი and \"балет\" finds Ballet."
 workedOn:
   - "A Cloudflare Search Worker that can turn a query into structured filters with Gemini, behind the same chips as the rule-based parser."
@@ -29,3 +29,17 @@ preview: "https://kartulidzeba.app"
 youtubeId: "LkZkVBf3w5g"
 videoAspect: "16/9"
 ---
+
+```mermaid
+flowchart TB
+  query["Search phrase"] --> rules["Rule-based parser<br/>(in the browser)"]
+  query -- on Enter --> worker["Cloudflare Worker"]
+  worker --> filters["Gemini: filters"]
+  worker --> similar["Embedding similarity"]
+  rules -. fallback .-> apply["Filter events<br/>(in the browser)"]
+  filters --> apply
+  apply --> words["Word matches<br/>in 3 scripts"]
+  similar --> fuse["Reciprocal rank fusion"]
+  words --> fuse
+  fuse --> results["Ranked events"]
+```

@@ -5,7 +5,7 @@ export const PROFILE = {
   location: "Tbilisi, Georgia",
   availability: "Open to part-time and project work",
   intro:
-    "I build search and recommendation systems, and the infrastructure that runs them. Seven years of experience across NLP, model serving and GPU inference.",
+    "I build search and recommendation systems, and the infrastructure that runs them. Seven years of experience across NLP, model serving and GPU inference. Shipped results include a recommender's p90 latency cut from 100 ms to 50 ms and BERT inference made 4× faster with ONNX.",
   stack: ["Python", "Triton", "ONNX", "Kubernetes", "Qdrant", "MLflow"],
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
