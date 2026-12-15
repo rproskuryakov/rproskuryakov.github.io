@@ -30,7 +30,8 @@ It never presses "Save to Spotify" (needs a login) or "Share tape" (stores a rec
 
 ## Change it
 
-`rec.mjs` holds everything: prompt, captions, zooms, timing and end card. The `--mobile` flag switches the
+`rec.mjs` is the storyboard: prompt, captions, zooms, timing and end card. The engine (frozen clock, camera, overlays,
+sound, ffmpeg steps) is the shared `../lib`, which other demos can reuse. The `--mobile` flag switches the
 viewport, cursor, zooms and caption sizes.
 
 `api-response.json` is the saved playlist, so every take shows the same tracks. Delete it to fetch a new one,
