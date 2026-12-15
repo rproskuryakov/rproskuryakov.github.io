@@ -2,9 +2,9 @@
   "name": "kartuli-dzieba-demo",
   "private": true,
   "type": "module",
-  "dependencies": {
-    "ffmpeg-static": "^5.3.0",
-    "playwright": "^1.66.0",
-    "sharp": "^0.35.6"
+  "scripts": {
+    "setup": "npm install --prefix ../lib && npm exec --prefix ../lib playwright install chromium",
+    "record:desk": "node rec.mjs desk",
+    "record:phone": "node rec.mjs phone"
   }
 }

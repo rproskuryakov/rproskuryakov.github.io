@@ -9,6 +9,10 @@ await rec.caption('…'); await rec.click(locator); await rec.type('text'); rec.
 const seconds = await rec.close();   // rec.events has every click, key and mark, for sound or compositions
 ```
 
-See `untitled-tape/rec.mjs` for a full example. Install once with `npm install` here, then
-`npm exec playwright install chromium`. The page clock advances 1/60 s per screenshot, so takes are smooth on any
+Two cameras: `camera: 'css'` (default) scales the page with `zoom()`; `camera: 'crop'` crops a larger screenshot with
+`focus()` / `wide()`, which is sharper and what `kartuli-dzieba/rec.mjs` uses. Replaying a saved snapshot, a fixed
+fake clock and image waits are options too (`beforeLoad`, `clockStart`, `beforeShot`).
+
+See `untitled-tape/rec.mjs` and `kartuli-dzieba/rec.mjs` for full examples. Install once with `npm install` here, then
+`npm exec playwright install chromium` (each demo's `npm run setup` does both). The page clock advances 1/60 s per screenshot, so takes are smooth on any
 machine (pixels still vary a little between takes: CSS animation phase).

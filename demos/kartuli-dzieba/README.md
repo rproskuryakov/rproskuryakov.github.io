@@ -1,12 +1,12 @@
 # Kartuli Dzieba demo video
 
-    npm install && npx playwright install chromium
-    node rec.mjs desk     # out/desktop.mp4, 1920x1200
-    node rec.mjs phone    # out/vertical.mp4, 1080x1920
+    npm run setup         # once: packages and Chromium (shared engine in ../lib)
+    node rec.mjs desk     # out/desktop.mp4, 1920x1200, with sound
+    node rec.mjs phone    # out/vertical.mp4, 1080x1920, with sound
 
 These replay the saved snapshot, so no live site is needed. The videos are not committed.
 
-`rec.mjs` holds the whole shot list: timing, camera zooms, cursor and end card. Query, day, category and clock are constants at the top.
+`rec.mjs` is the storyboard: timing, captions, camera moves and end card. Query, day, category and clock are constants at the top. The engine (frozen clock, crop camera, overlays, synthesized sound, ffmpeg steps) is the shared `../lib`; the pad is a slow Fmaj7 Em7 Dm7 Cmaj7, with key ticks and soft clunks at the logged keys and clicks.
 
 ## Snapshot
 

@@ -25,17 +25,32 @@ export const lerp = (a, b, t) => a + (b - a) * t;
  * @param {'arrow'|'finger'} [o.cursor='arrow']  finger only shows around a tap
  * @param {{x,y}}    [o.mouse]      where the pointer starts
  * @param {Function} [o.beforeLoad] async (page) => void, e.g. route interception; runs before the clock and navigation
+ * @param {Function} [o.beforeShot] async (page) => void, runs before every screenshot (e.g. wait for images)
+ * @param {Date}     [o.clockStart] the time the page believes it is (default: now)
+ * @param {number}   [o.pauseAfter=2000] ms of page time after clockStart at which the clock freezes
+ * @param {object}   [o.navigation] page.goto options (default: waitUntil networkidle)
+ * @param {number}   [o.settle=0]   real ms to wait after loading, for pages that keep fetching
+ * @param {number}   [o.quality=95] JPEG quality of each frame
+ * @param {{crf,preset}} [o.encode] x264 settings (default crf 20, preset slow)
+ * @param {'css'|'crop'} [o.camera='css'] css: zoom() scales the page (overlays stay put).
+ *        crop: focus()/wide() crop a larger screenshot, sharper; needs context.viewport and deviceScaleFactor
+ * @param {{w,h}}    [o.output]     crop camera only: output size (default: the screenshot size)
  */
 export async function createRecorder({
   url, context, fps = 60, video = 'video.mp4', theme = {}, css = '', endCard = '',
-  cursor = 'arrow', mouse = { x: 0, y: 0 }, beforeLoad,
+  cursor = 'arrow', mouse = { x: 0, y: 0 }, beforeLoad, beforeShot, clockStart, pauseAfter = 2000,
+  navigation = { waitUntil: 'networkidle' }, settle = 0, quality = 95, encode = {}, camera = 'css', output,
 }) {
+  const crop = camera === 'crop';
+  const view = context?.viewport, dsf = context?.deviceScaleFactor ?? 1;
+  if (crop && !view) throw new Error('camera "crop" needs context.viewport');
+  const sharp = crop ? (await import('sharp')).default : null;
   const th = { ...defaultTheme, ...theme };
   const finger = cursor === 'finger';
   const b = await chromium.launch();
   const ctx = await b.newContext(context);
   const p = await ctx.newPage();
-  await p.addInitScript(({ css, endCard, finger }) => {
+  await p.addInitScript(({ css, endCard, finger, crop }) => {
     Element.prototype.scrollIntoView = function () {}; // native smooth scroll ignores the fake clock
     addEventListener('DOMContentLoaded', () => {
       const style = document.createElement('style');
@@ -44,6 +59,11 @@ export async function createRecorder({
       const add = (id, html) => { const e = document.createElement('div'); e.id = id; e.innerHTML = html; document.documentElement.appendChild(e); return e; };
       add('d-cap', '');
       add('d-end', endCard);
+      if (crop) { // the camera crops the screenshot, so the caption and end card ride a counter-transformed layer
+        const ui = add('d-ui', '');
+        ui.style.cssText = 'position:fixed;inset:0;z-index:2147483645;pointer-events:none;transform-origin:0 0';
+        ui.append(document.getElementById('d-cap'), document.getElementById('d-end'));
+      }
       const c = add('d-cursor', '<svg width="22" height="30" viewBox="0 0 22 30"><path d="M2 2v23l6-6 4 9 4-2-4-8h8z" fill="#111" stroke="#fff" stroke-width="2"/></svg>');
       c.style.cssText = 'position:fixed;left:-50px;top:-50px;z-index:2147483647;pointer-events:none';
       if (finger) { // a fingertip instead of an arrow
@@ -53,16 +73,17 @@ export async function createRecorder({
       const off = finger ? 20 : 2;
       addEventListener('mousemove', e => { c.style.left = e.clientX - off + 'px'; c.style.top = e.clientY - off + 'px'; }, true);
     });
-  }, { css: overlayCss(th) + css, endCard, finger });
+  }, { css: overlayCss(th) + css, endCard, finger, crop });
   if (beforeLoad) await beforeLoad(p);
 
-  await p.clock.install();
-  await p.goto(url, { waitUntil: 'networkidle' });
+  await p.clock.install(clockStart ? { time: clockStart } : undefined);
+  await p.goto(url, navigation);
+  if (settle) await p.waitForTimeout(settle);
   await p.evaluate(() => document.fonts.ready);
-  await p.clock.pauseAt(Date.now() + 2000);
+  await p.clock.pauseAt((clockStart ? clockStart.getTime() : Date.now()) + pauseAfter);
 
   const enc = spawn(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
-    '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-an', video],
+    '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', String(encode.crf ?? 20), '-preset', encode.preset ?? 'slow', '-an', video],
     { stdio: ['pipe', 'inherit', 'inherit'] });
 
   let n = 0;
@@ -86,7 +107,12 @@ export async function createRecorder({
         a.pause(); a.currentTime = t - starts.get(a);
       }
     }, n * 1000 / fps);
-    const img = await p.screenshot({ type: 'jpeg', quality: 95 });
+    if (beforeShot) await beforeShot(p);
+    let img = await p.screenshot({ type: 'jpeg', quality });
+    if (crop) {
+      const r = cropRect();
+      img = await sharp(img).extract(r).resize(output?.w ?? view.width * dsf, output?.h ?? view.height * dsf).jpeg({ quality }).toBuffer();
+    }
     if (!enc.stdin.write(img)) await new Promise(r => enc.stdin.once('drain', r));
     n++;
   }
@@ -96,6 +122,7 @@ export async function createRecorder({
   // Camera: scale the body toward a document point. Overlays sit outside <body>, so they stay put.
   let cam = { s: 1, x: 0, y: 0 };
   const zoom = (s, x, y, dur) => { // x, y = document point to push toward
+    if (crop) throw new Error('zoom() is for the css camera; use focus()/wide()');
     const from = { ...cam }, to = { s, x: s === 1 ? from.x : x, y: s === 1 ? from.y : y };
     tween(dur, async t => {
       const e = ease(t);
@@ -107,6 +134,23 @@ export async function createRecorder({
       }, cam);
     });
   };
+  // Crop camera: centre the view on a viewport point (x, y) at magnification z; wide() goes back to the whole page.
+  let look = { x: view ? view.width / 2 : 0, y: view ? view.height / 2 : 0, z: 1 };
+  function cropRect() { // in screenshot pixels, kept inside the page
+    const W = view.width * dsf, H = view.height * dsf, w = Math.round(W / look.z), h = Math.round(H / look.z);
+    return { left: Math.round(Math.min(Math.max(look.x * dsf - w / 2, 0), W - w)), top: Math.round(Math.min(Math.max(look.y * dsf - h / 2, 0), H - h)), width: w, height: h };
+  }
+  const focus = (x, y, z, dur = 0.8) => {
+    if (!crop) throw new Error('focus() is for the crop camera; use zoom()');
+    const from = { ...look }, to = { x, y, z };
+    tween(dur, async t => {
+      const e = ease(t);
+      look = { x: lerp(from.x, to.x, e), y: lerp(from.y, to.y, e), z: lerp(from.z, to.z, e) };
+      const r = cropRect();
+      await p.evaluate(([l, t, s]) => { document.getElementById('d-ui').style.transform = `translate(${l}px,${t}px) scale(${s})`; }, [r.left / dsf, r.top / dsf, 1 / look.z]);
+    });
+  };
+  const wide = (dur = 0.8) => focus(view.width / 2, view.height / 2, 1, dur);
   const caption = async text => {
     await p.evaluate(t => { document.getElementById('d-cap').textContent = t; }, text);
     tween(0.3, t => p.evaluate(o => (document.getElementById('d-cap').style.opacity = o), t));
@@ -130,13 +174,17 @@ export async function createRecorder({
     r.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1.3)', opacity: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
   }, [mouse.x, mouse.y, th.ripple]);
   const dot = o => finger && p.evaluate(v => (document.getElementById('d-cursor').style.opacity = v), o);
-  async function click(loc, dur = 0.6) {
+  // pause: seconds to rest on the target before pressing; maxHalfWidth: aim no further right than this
+  // from the element's left edge (so a wide row is clicked near its start).
+  async function click(loc, dur = 0.6, { pause = 0, maxHalfWidth = Infinity } = {}) {
     const r = await loc.boundingBox();
     await dot(1); // on a phone the fingertip shows only around a tap
-    await move(r.x + r.width / 2, r.y + r.height / 2, dur);
+    await move(r.x + Math.min(r.width / 2, maxHalfWidth), r.y + r.height / 2, dur);
+    if (pause) await hold(pause);
     events.clicks.push(now()); await ripple();
     await p.mouse.down(); await frame(); await p.mouse.up();
     if (finger) { await hold(0.25); await dot(0); await p.mouse.move(1, 1); } // no lingering hover
+    return r;
   }
   async function type(text, perKey = 0.07) {
     for (const ch of text) { events.keys.push(now()); await p.keyboard.type(ch); await hold(perKey); }
@@ -151,10 +199,11 @@ export async function createRecorder({
   async function close() {
     enc.stdin.end();
     await new Promise(r => enc.on('close', r));
+    await ctx.close(); // also writes a HAR snapshot when one is being recorded
     await b.close();
     return now();
   }
 
-  return { page: p, mouse, events, fps, now, mark, frame, hold, holdUntil, tween, zoom, caption, showEndCard,
+  return { page: p, context: ctx, mouse, events, fps, now, mark, frame, hold, holdUntil, tween, zoom, focus, wide, caption, showEndCard,
            move, click, type, scrollTo, centre, close };
 }
