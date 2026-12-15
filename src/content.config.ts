@@ -34,6 +34,7 @@ const projects = defineCollection({
     order: z.number(),
     image: z.string().optional(),
     youtubeId: z.string().optional(),
+    mobileYoutubeId: z.string().optional(),
     videoAspect: z.enum(["16/10", "16/9"]).default("16/10"),
     sourceCode: z.string().url().optional(),
     preview: z.string().url().optional(),

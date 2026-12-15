@@ -71,17 +71,30 @@ const jsonLd = [
       </p>
     </section>
     {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
-    {d.youtubeId && (
+    {(d.youtubeId || d.mobileYoutubeId) && (
       <div class="p-4 rule-b">
-        <iframe
-          class:list={["block w-full rounded-lg border", d.videoAspect === "16/9" ? "aspect-video" : "aspect-[16/10]"]}
-          src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
-          title={`${d.name} demo video`}
-          loading="lazy"
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        />
+        {d.youtubeId && (
+          <iframe
+            class:list={["w-full rounded-lg border", d.mobileYoutubeId ? "hidden sm:block" : "block", d.videoAspect === "16/9" ? "aspect-video" : "aspect-[16/10]"]}
+            src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
+            title={`${d.name} demo video`}
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        )}
+        {d.mobileYoutubeId && (
+          <iframe
+            class:list={["mx-auto aspect-[9/16] w-full max-w-[360px] rounded-lg border", d.youtubeId ? "block sm:hidden" : "block"]}
+            src={`https://www.youtube-nocookie.com/embed/${d.mobileYoutubeId}`}
+            title={`${d.name} mobile demo video`}
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        )}
       </div>
     )}
     {project.body?.trim() && (
