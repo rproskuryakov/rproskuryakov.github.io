@@ -1,0 +1,22 @@
+var e=(function(){let e=typeof document<`u`&&document.createElement(`link`).relList;return e&&e.supports&&e.supports(`modulepreload`)?`modulepreload`:`preload`})(),t=function(e){return`/`+e},n={},r={},i=function(e){return e.pathname.endsWith(`.css`)},a=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i},o=function(o,s,c){let l=Promise.resolve();if(s&&s.length>0){let o,u=document.querySelector(`meta[property=csp-nonce]`),d=u?.nonce||u?.getAttribute(`nonce`);function f(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}function p(e){return import.meta.resolve?new URL(import.meta.resolve(e)):new URL(e,import.meta.url)}l=f(s.map(s=>{s=t(s,c);let l=p(s),u=i(l);return a(n,l.href,()=>{if(o===void 0){o={all:new Set,styles:new Set};let e=document.getElementsByTagName(`link`);for(let t=e.length-1;t>=0;t--){let n=e[t];o.all.add(n.href),n.rel===`stylesheet`&&o.styles.add(n.href)}}let t=u?o.styles:o.all,n=u?r[l.href]:void 0;if(!n&&t.has(l.href))return;let i=document.createElement(`link`);if(i.rel=u?`stylesheet`:e,u||(i.as=`script`),i.crossOrigin=``,i.href=l.href,d&&i.setAttribute(`nonce`,d),n&&delete r[l.href],n?.isConnected?n.replaceWith(i):document.head.appendChild(i),u)return new Promise((e,t)=>{let n=a=>{i.removeEventListener(`load`,n),i.removeEventListener(`error`,n),a.type===`error`?(r[l.href]=i,t(Error(`Unable to preload CSS for ${l}`))):e(a)};i.addEventListener(`load`,n),i.addEventListener(`error`,n)})})}).filter(e=>e!==void 0))}function u(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return l.then(e=>{for(let t of e||[])t.status===`rejected`&&u(t.reason);return o().catch(u)})},s=`
+    .node rect, .node circle, .node polygon, .node path, rect.actor, .actor-man circle {
+      fill: var(--background) !important; stroke: var(--border) !important; stroke-width: 1px !important;
+    }
+    .cluster rect, rect.note {
+      fill: color-mix(in srgb, var(--foreground) 4%, transparent) !important;
+      stroke: var(--border) !important; stroke-width: 1px !important; stroke-dasharray: 4 3;
+    }
+    .nodeLabel, .node text, text.actor, text.actor > tspan, .messageText, .noteText, .noteText > tspan {
+      color: var(--foreground); fill: var(--foreground) !important; stroke: none !important;
+    }
+    .edgeLabel, .cluster-label .nodeLabel, .cluster-label text {
+      color: var(--muted-foreground) !important; fill: var(--muted-foreground) !important;
+    }
+    .edgeLabel, .edgeLabel p, .labelBkg { background-color: var(--background) !important; }
+    .edgeLabel rect { fill: var(--background) !important; opacity: 1 !important; }
+    .flowchart-link, .messageLine0, .messageLine1, .actor-man line {
+      stroke: var(--muted-foreground) !important; stroke-width: 1px !important;
+    }
+    .actor-line { stroke: var(--border) !important; stroke-dasharray: 4 3; }
+    .marker, .marker path, [id$="arrowhead"] path { fill: var(--brand) !important; stroke: var(--brand) !important; }
+  `;document.addEventListener(`astro:page-load`,async()=>{let e=document.querySelectorAll(`code.language-mermaid`);if(!e.length)return;let{default:t}=await o(async()=>{let{default:e}=await import(`./mermaid.core.Dqk79NzQ.js`);return{default:e}},[]),n=getComputedStyle(document.documentElement).getPropertyValue(`--font-mono`).trim();await document.fonts.load(`14px ${n}`),t.initialize({startOnLoad:!1,theme:`base`,look:`classic`,fontFamily:n,themeVariables:{fontFamily:n,fontSize:`14px`},themeCSS:s,flowchart:{wrappingWidth:320},sequence:{actorFontFamily:n,messageFontFamily:n,noteFontFamily:n,actorFontSize:14,messageFontSize:14,noteFontSize:14}});let r=0;for(let n of e){let e=n.closest(`pre`)??n,{svg:i}=await t.render(`mermaid-${r++}`,n.textContent??``),a=document.createElement(`div`);a.className=`mermaid-diagram not-prose my-6 overflow-x-auto flex justify-center`,a.innerHTML=i;for(let e of a.querySelectorAll(`.node rect, .cluster rect, rect.actor, rect.note`))e.setAttribute(`rx`,`6`),e.setAttribute(`ry`,`6`);e.replaceWith(a)}});export{o as t};
