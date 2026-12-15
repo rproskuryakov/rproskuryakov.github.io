@@ -28,6 +28,9 @@ const enc = spawn(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-fra
   '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', 'public/suethem-mobile.mp4'],
   { stdio: ['pipe', 'inherit', 'inherit'] });
 let n = 0;
+// What happened when, for the composition: named moments (seconds into the video) and every click.
+const events = { fps: FPS, marks: {}, clicks: [] };
+const mark = name => { events.marks[name] = +(n / FPS).toFixed(3); };
 async function frame() {
   await p.clock.runFor(Math.round((n + 1) * 1000 / FPS) - Math.round(n * 1000 / FPS));
   await p.evaluate(t => {
@@ -50,16 +53,18 @@ async function scrollTo(y, s) {
   for (let i = 1; i <= k; i++) { await p.evaluate(v => scrollTo(0, v), y0 + (y - y0) * ease(i / k)); await frame(); }
 }
 const dot = (x, y, o, k) => p.evaluate(([x, y, o, k]) => { const c = document.getElementById('demo-cursor'); document.body.appendChild(c); Object.assign(c.style, { left: x + 'px', top: y + 'px', opacity: o, transform: `scale(${k})` }); }, [x, y, o, k]);
-async function click(loc) {
+async function click(loc, name) {
   let r = await loc.boundingBox();
   if (r.y < 90 && r.y > 56 || r.y + r.height > 790 || r.y + r.height < 0 || r.y < 0) {
     await scrollTo(await loc.evaluate(e => e.getBoundingClientRect().top + scrollY - innerHeight * 0.55), 0.9);
     r = await loc.boundingBox();
   }
   const x = r.x + r.width / 2, y = r.y + r.height / 2;
+  if (name) mark(name);
   for (let i = 1; i <= 14; i++) { await dot(x, y, i / 14, 1.5 - 0.5 * i / 14); await frame(); }
   await hold(0.1);
   await dot(x, y, 1, 0.75); await hold(0.1);
+  events.clicks.push({ t: +(n / FPS).toFixed(3), x: Math.round(x), y: Math.round(y), name });
   await p.touchscreen.tap(x, y);
   for (let i = 1; i <= 16; i++) { await dot(x, y, 1 - i / 16, 0.75 + 0.5 * i / 16); await frame(); }
 }
@@ -80,7 +85,7 @@ const vis = loc => () => loc.first().isVisible();
 const top = async (loc, pad) => loc.first().evaluate((e, pad) => e.getBoundingClientRect().top + scrollY - pad, pad);
 
 await hold(2);
-await click(p.getByRole('link', { name: 'Tell us what happened' }).first());
+await click(p.getByRole('link', { name: 'Tell us what happened' }).first(), 'intake');
 const sample = p.getByRole('button', { name: /use sample answer/i });
 const box = p.locator('textarea');
 await until(vis(sample), 'intake');
@@ -99,7 +104,7 @@ for (let i = 1; i <= 5; i++) {
   await hold(0.6);
   await until(settled, 'ready ' + i);
   last = await sample.innerText();
-  await click(sample);
+  await click(sample, 'turn' + i);
   await hold(0.5);
   if (await box.inputValue().catch(() => '')) await click(p.getByRole('button', { name: 'Send', exact: true }));
   await hold(0.6);
@@ -107,10 +112,11 @@ for (let i = 1; i <= 5; i++) {
 const cab = p.getByRole('link', { name: /open my cabinet/i }).or(p.getByRole('button', { name: /open my cabinet/i }));
 await until(vis(cab), 'chat done');
 await hold(1.2);
-await click(p.getByRole('link', { name: /^2/ }).first());
+await click(p.getByRole('link', { name: /^2/ }).first(), 'cabinet');
 await until(vis(p.getByRole('button', { name: /add the sample files/i })), 'cabinet');
 await until(async () => (await p.locator('input').evaluateAll(a => a.map(i => i.value))).includes('Southern Cross Logistics Pty Ltd'), 'facts');
 await hold(1.5);
+mark('details');
 for (const [label, text] of [['Your name', 'Amelia Tran'], ['Email', 'amelia.tran@example.com']]) {
   await click(p.getByLabel(label, { exact: true }));
   for (const ch of text) { await p.keyboard.type(ch); await hold(0.05); }
@@ -119,11 +125,12 @@ for (const [label, text] of [['Your name', 'Amelia Tran'], ['Email', 'amelia.tra
 }
 await hold(0.8);
 const add = p.getByRole('button', { name: /add the sample files/i });
+mark('evidence');
 await scrollTo(await top(p.getByRole('heading', { name: 'Timeline' }), 80), 1.4);
 await hold(1);
 await scrollTo(await top(add, 420), 1.8);
 await hold(0.5);
-await click(add);
+await click(add, 'add');
 await hold(1);
 await until(async () => (await p.getByText(/Contract ·/).count()) > 0 && (await p.getByText(/WhatsApp message ·/).count()) > 0 && (await p.getByText('Filed in your timeline').count()) > 0 && (await p.getByText(/Written warning ·/).count()) > 0, 'files read', 120);
 for (let i = 0; i < 20; i++) { await p.clock.runFor(500); await new Promise(r => setTimeout(r, 400)); }
@@ -134,29 +141,35 @@ await scrollTo(await top(p.getByRole('heading', { name: 'Timeline' }), 80), 1.6)
 await hold(0.6);
 await scrollTo(await p.evaluate(() => scrollY) + 900, 3);
 await hold(0.6);
-await click(p.getByRole('link', { name: /check my claims/i }).first());
+await click(p.getByRole('link', { name: /check my claims/i }).first(), 'claims');
 await until(vis(p.getByText('Overall claim strength')), 'review', 120);
 await p.evaluate(() => scrollTo(0, 0));
+mark('review');
 await hold(3);
 await p.screenshot({ path: 'out/review-mobile.png' });
+mark('lawRequires');
 await scrollTo(await top(p.getByText('What the law requires'), 130), 2);
 await hold(2.2);
+mark('lawText');
 await scrollTo(await top(p.getByText('What the law says'), 90), 1.6);
 await hold(2);
-await click(p.getByRole('link', { name: /^4/ }).first());
+await click(p.getByRole('link', { name: /^4/ }).first(), 'send');
 await until(vis(p.getByText('What lawyers see')), 'send page');
 await until(async () => (await p.getByText('<PERSON_', { exact: false }).count()) > 0, 'preview');
 await p.evaluate(() => scrollTo(0, 0));
 await hold(0.8);
 await scrollTo(await top(p.getByText('What lawyers see', { exact: true }), 140), 1.8);
 await hold(1);
-await click(p.getByText('What you wrote', { exact: true }));
+await click(p.getByText('What you wrote', { exact: true }), 'compare');
 await hold(2);
 await click(p.getByText('What lawyers see', { exact: true }));
 await hold(1.5);
 await scrollTo(await p.evaluate(() => scrollY) + 320, 2);
 await hold(2);
 await p.screenshot({ path: 'out/send-mobile.png' });
+mark('end');
+events.frames = n;
+fs.writeFileSync('public/suethem-mobile.events.json', JSON.stringify(events, null, 1));
 enc.stdin.end();
 await new Promise(r => enc.on('close', r));
 console.log(n, 'frames', (n / FPS).toFixed(1), 's', (fs.statSync('public/suethem-mobile.mp4').size / 1e6).toFixed(1), 'MB');

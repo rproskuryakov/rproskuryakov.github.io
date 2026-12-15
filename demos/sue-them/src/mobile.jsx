@@ -1,28 +1,32 @@
 import React from 'react';
 import { AbsoluteFill, Composition, OffthreadVideo, registerRoot, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
 
-const FPS = 60, FRAMES = 4014;
+import events from '../public/suethem-mobile.events.json';   // written by record-mobile.mjs
+
+const FPS = 60, FRAMES = events.frames;
+const at = (name, d = 0) => events.marks[name] + d;   // seconds into the recording
 const CW = 720, CH = 1280;                                  // 9:16, rendered at 2x
 const H = 1124, W = H * 390 / 844, L = (CW - W) / 2, T = 18; // phone screen
 const K = W / 390;                                          // page px -> canvas px
 
-// seconds
+// Times come from the marks record-mobile.mjs logged, so they follow the recording.
+const END = at('end');
 const captions = [
-  [0.2, 2.2, null, 'Sacked? Turn what happened into a case file'],
-  [2.2, 18.0, '1', 'Tell your story in your own words. AI picks out the facts'],
-  [18.0, 24.3, '2', 'Check the details and correct anything'],
-  [24.3, 43.0, '3', 'Add your evidence. Each file is read and matched to your timeline'],
-  [43.0, 50.6, '4', 'See how your facts compare with the Fair Work Act'],
-  [50.6, 53.8, '4', 'Read the sections of the law behind it'],
-  [53.8, 66.9, '5', 'Preview what lawyers see, with names removed'],
+  [0.2, at('intake', 0.2), null, 'Sacked? Turn what happened into a case file'],
+  [at('intake', 0.2), at('cabinet', 0.9), '1', 'Tell your story in your own words. AI picks out the facts'],
+  [at('cabinet', 0.9), at('evidence', 0.3), '2', 'Check the details and correct anything'],
+  [at('evidence', 0.3), at('claims', 0.8), '3', 'Add your evidence. Each file is read and matched to your timeline'],
+  [at('claims', 0.8), at('lawText', 0.5), '4', 'See how your facts compare with the Fair Work Act'],
+  [at('lawText', 0.5), at('send', 0.1), '4', 'Read the sections of the law behind it'],
+  [at('send', 0.1), END, '5', 'Preview what lawyers see, with names removed'],
 ];
 // parts of the page lifted out and enlarged; y0/y1 are in the recording's 390x844 page coordinates
 const zooms = [
-  { from: 5.2, to: 7.0, y0: 478, y1: 668 },    // the reply noting the facts
-  { from: 20.0, to: 23.8, y0: 420, y1: 656 },  // name and email being typed
-  { from: 34.2, to: 35.8, y0: 470, y1: 614 },  // a WhatsApp message read and filed under the dismissal
-  { from: 43.6, to: 46.6, y0: 322, y1: 484 },  // claim strength
-  { from: 59.2, to: 63.4, y0: 132, y1: 478 },  // what you wrote vs what lawyers see
+  { from: at('turn1', 0.7), to: at('turn2', 0.1), y0: 478, y1: 668 },       // the reply noting the facts
+  { from: at('details', 0.7), to: at('evidence', -0.2), y0: 420, y1: 656 }, // name and email being typed
+  { from: at('add', 5.5), to: at('add', 7.1), y0: 470, y1: 614 },           // a WhatsApp message read and filed under the dismissal
+  { from: at('review', 0.7), to: at('lawRequires', 0.7), y0: 322, y1: 484 }, // claim strength
+  { from: at('compare', 1.2), to: at('compare', 5.4), y0: 132, y1: 478 },   // what you wrote vs what lawyers see
 ];
 
 const RAMP = 0.5, BIG = 704;
@@ -56,7 +60,7 @@ function Demo() {
       {captions.map(([from, to, step, text]) => t >= from && t < to && (
         <div key={from} style={{ position: 'absolute', left: 36, right: 36, top: T + H, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16,
           color: '#fbfaf7', fontSize: 30, lineHeight: 1.25, fontWeight: 500,
-          opacity: interpolate(t, [from, from + 0.3, to - 0.2, to], [0, 1, 1, to >= 66 ? 1 : 0], { extrapolateRight: 'clamp' }) }}>
+          opacity: interpolate(t, [from, from + 0.3, to - 0.2, to], [0, 1, 1, to >= END ? 1 : 0], { extrapolateRight: 'clamp' }) }}>
           {step && <span style={{ flex: 'none', width: 42, height: 42, borderRadius: 21, background: '#2f4ac8', display: 'grid', placeItems: 'center', fontSize: 23, fontWeight: 700 }}>{step}</span>}
           <span style={{ textWrap: 'balance' }}>{text}</span>
         </div>

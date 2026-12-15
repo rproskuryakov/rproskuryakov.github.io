@@ -21,14 +21,20 @@ npm run render:mobile   # out/sue-them-mobile-captioned.mp4
 ## Change it
 
 - `record.mjs` drives the live app and captures it one frame at a time, so the video stays smooth however slow the backend is.
-- `src/index.jsx` holds the `captions` and `zooms` lists (times in seconds) and the caption strip. `npm run studio` previews edits.
+  It also writes `public/suethem.events.json`: the frame count, every click (time, position, label) and named moments
+  (`intake`, `cabinet`, `add`, `claims`, `send`, `end` and so on) in seconds into the video.
+- `src/index.jsx` holds the `captions` and `zooms` lists. Their times are marks plus an offset, for example `at('claims', 1.03)`,
+  and the length of the composition is the frame count in the events file, so a new recording needs no retiming.
+  `npm run studio` previews edits.
 - `poster.mjs` is the thumbnail, written as HTML.
-- `record-mobile.mjs` and `src/mobile.jsx` do the same for the phone video. Its zooms are enlarged
-  cards, given as a time range and a top and bottom on the recorded page.
+- `record-mobile.mjs` and `src/mobile.jsx` do the same for the phone video (`public/suethem-mobile.events.json`).
+  Its zooms are enlarged cards, given as a time range and a top and bottom on the recorded page.
 
-After a new recording, check the caption and zoom times still match, and set `durationInFrames` in
-`src/index.jsx` to the frame count that `record.mjs` prints (`FRAMES` in `src/mobile.jsx` for the
-phone video). The app's AI wording and file filing vary a little between runs, so watch the result.
+To add a moment, call `mark('name')` in the recorder, or pass a name as the second argument to `click(...)`, then use
+`at('name', seconds)` in the composition. Render needs the video and its events file, so record first.
+
+After a new recording, watch the result. Times follow the marks, but a zoom's position on the page does not: the app's AI
+wording and the order it files the sample files in vary between runs, so check that each zoom still frames the right thing.
 
 ## Before recording
 
