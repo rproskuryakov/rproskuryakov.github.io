@@ -2,6 +2,9 @@
 name: "Untitled Tape"
 description: "A music discovery product: describe a mood, scene or reference in plain words and get a playlist of artists and tracks you did not know, found by semantic search over about 18k artists and 2.1M tracks."
 outcome: "In an offline test on 42 prompts, audio reranking raised an LLM judge's playlist rating from 1.13 to 1.37 out of 2."
+why: "Music takes up a big part of my life, and I wanted a way to discover it by describing what I feel or what I am doing, instead of searching for names I already know."
+what: "You describe a mood, scene or reference in plain words and it builds a playlist of artists and tracks, found by semantic search and reranked by audio embeddings."
+next: "Marketplace development: applying the same prompt-to-catalog discovery approach to e-commerce catalogs."
 kind: personal
 role: "Author"
 period: "2026"
@@ -11,7 +14,6 @@ points:
   - "Semantic search raised an LLM judge's mean rating from 1.36 to 1.59 out of 2 on the evaluation prompts."
   - "In experiments, reranking tracks by audio embeddings raised a listening judge's mean playlist rating from 1.13 to 1.37 out of 2 on 42 prompts."
   - "A prompt that names a film, show, game, song or songwriter opens the playlist with the songs tied to it."
-  - "Next direction: marketplace development, applying the same prompt-to-catalog discovery approach to e-commerce catalogs."
 workedOn:
   - "Vector search over Gemini embeddings of LLM-written artist descriptions, stored in Postgres with pgvector and an HNSW index."
   - "Scrapy crawler that copies genre and artist pages from the Wayback Machine into R2."
