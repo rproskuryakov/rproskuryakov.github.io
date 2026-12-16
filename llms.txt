@@ -1,6 +1,6 @@
 # Rodion Proskuriakov
 
-> MLOps / ML Engineer in Tbilisi, Georgia. Works on search, recommender systems and ML infrastructure. Writes about ranking evaluation (interleaving, A/B-testing) and model serving (Triton Inference Server, ONNX).
+> ML Engineer, Search and Recommendations in Tbilisi, Georgia. Works on search, recommender systems and ML infrastructure. Writes about ranking evaluation (interleaving, A/B-testing) and model serving (Triton Inference Server, ONNX).
 
 Personal portfolio and technical blog. Open to part-time and project work.
 
@@ -19,8 +19,8 @@ Personal portfolio and technical blog. Open to part-time and project work.
 
 ## Projects
 
+- [Untitled Tape](https://rhodey.dev/projects/untitled-tape): A music discovery product: describe a mood, scene or reference in plain words and get a playlist of artists and tracks you did not know, found by semantic search over about 18k artists and 2.1M tracks.
 - [Kartuli Dzieba](https://rhodey.dev/projects/kartuli-dzieba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
-- [Untitled Tape](https://rhodey.dev/projects/untitled-tape): Builds a playlist from a natural-language prompt using semantic search over a catalog of about 18k artists and 2.1M tracks.
 - [Sue Them](https://rhodey.dev/projects/sue-them): Australian employment-law app that helps workers build evidence-backed case files with citations to legislation, and connects lawyers with anonymized leads.
 - [FOMO Cinema](https://rhodey.dev/projects/fomocinema): Website for FOMO, an open-air cinema in Tbilisi.
 
