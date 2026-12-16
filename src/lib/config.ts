@@ -1,7 +1,7 @@
 export const SITE = {
   title: "Rodion Proskuriakov",
   description:
-    "MLOps and ML engineer in Tbilisi. Search, recommender systems and ML infrastructure. Notes on ranking evaluation and model serving.",
+    "ML engineer in Tbilisi building music and e-commerce recommendation and search systems, and Untitled Tape, a music discovery product. Notes on ranking evaluation and model serving.",
 };
 
 export const NAV_LINKS = [

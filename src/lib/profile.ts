@@ -1,11 +1,30 @@
 export const PROFILE = {
   email: "noisyrave@gmail.com",
   name: "Rodion Proskuriakov",
-  role: "MLOps / ML Engineer",
+  role: "ML Engineer, Search and Recommendations",
   location: "Tbilisi, Georgia",
   availability: "Open to part-time and project work",
   intro:
-    "I build search and recommendation systems, and the infrastructure that runs them. Seven years of experience across NLP, model serving and GPU inference. Shipped results include a recommender's p90 latency cut from 100 ms to 50 ms and BERT inference made 4× faster with ONNX.",
+    "I build music and e-commerce recommendation and search systems. Seven years in ML, the last four on discovery products at Zvuk, X5 and Constructor.io, and I'm now building my own music discovery product, Untitled Tape. Shipped results include a 1% lift in average order value from personalized search and a recommender's p90 latency cut from 100 ms to 50 ms.",
+  personal:
+    "Outside of engineering, music takes up a big part of my life. I play piano and guitar, have spent a year singing in a choir and am learning more about composition. Untitled Tape brings together my professional experience and my personal interest in music.",
+  highlights: [
+    {
+      company: "Zvuk",
+      detail: "Audio streaming",
+      text: "Recommender radio: artist-based and audio-embedding-based recommendations, p90 latency cut from 100 ms to 50 ms.",
+    },
+    {
+      company: "X5 Tech",
+      detail: "E-commerce",
+      text: "Personalized search with a GBDT model served on Triton: +1% average order value in an A/B test.",
+    },
+    {
+      company: "Constructor.io",
+      detail: "E-commerce search and discovery",
+      text: "Deployment infrastructure for a search platform: deploy time cut from 2 hours to 30 minutes.",
+    },
+  ],
   stack: ["Python", "Triton", "ONNX", "Kubernetes", "Qdrant", "MLflow"],
   links: [
     { label: "GitHub", href: "https://github.com/rproskuryakov" },
@@ -35,7 +54,7 @@ export const EXPERIENCE = [
     points: [
       "Trained a GBDT model for personalized search and deployed it with Triton Inference Server. A one-month A/B test (users with at least 5 purchases in the prior two weeks) showed a 1% increase in average order value.",
       "Gathered requirements with stakeholders, built the data model and the training and test data pipeline (Airflow, Spark), and fixed many mobile app event-tracking inconsistencies. Also worked on category item ranking.",
-      "Set up ML infrastructure on NVIDIA V100 GPUs with MIG partitioning, and served LLM, recsys and search models in production with vLLM, TensorRT, ONNX and Triton on Kubernetes.",
+      "Set up ML infrastructure on NVIDIA GPUs (V100 and H100), using MIG partitioning on the H100s, and served LLM, recsys and search models in production with vLLM, TensorRT, ONNX and Triton on Kubernetes.",
       "Built GPU observability with DCGM exporter and Grafana.",
       "Built and ran RAG systems with Haystack and LlamaIndex, using Langfuse for LLM tracing to evaluate and iterate on quality.",
     ],
@@ -59,6 +78,7 @@ export const EXPERIENCE = [
     period: "Sep 2022 – Sep 2023",
     points: [
       "Optimized the high-load recommender radio service and cut p90 response time from 100 ms to 50 ms.",
+      "Worked on the recommendation algorithms behind the radio: artist-based recommendations and recommendations based on audio embeddings.",
       "Built a crawler that collects Spotify metadata (artists, songs, releases) from everynoise.com to enrich the internal database.",
       "Introduced best practices for ETL pipelines in Airflow.",
     ],
