@@ -49,7 +49,7 @@ const { page: p, hold, holdUntil, frame, move, click, scrollTo, rect, caption, z
 const box = p.locator('textarea');
 const tape = await rect(box);
 await p.mouse.move(rec.mouse.x, rec.mouse.y);
-caption('Describe a mood. Get a tape.');
+caption('Good music is hiding everywhere.');
 await click(box, 0.5, { name: 'prompt' });
 await holdUntil(1.2);
 // 3–10 s: slow push-in while the prompt types
@@ -60,55 +60,60 @@ await hold(1.3);
 push.end();
 await hold(0.1);
 // 10–14 s: generate, reels spin
-caption('Make my playlist', '1');
-await click(p.getByRole('button', { name: /make my playlist/i }), 0.7, { name: 'make' });
+caption('Start digging', '1');
+await click(p.getByRole('button', { name: /start digging/i }), 0.7, { name: 'make' });
 await frame();
 if ((await answered) !== 200) throw new Error('playlist API failed');
 await hold(3);
 release();
 // keep frames (and the page clock) running until the list is on screen
-for (let i = 0; !(await p.getByRole('button', { name: /save to spotify/i }).count()); i++) {
+for (let i = 0; !(await p.getByRole('button', { name: /copy spotify links/i }).count()); i++) {
   if (i > 10 * rec.fps) throw new Error('playlist never rendered');
   await frame();
 }
 await hold(0.4);
-// 14–22 s: the playlist, then a punch-in on one track
-caption('30 tracks that match', '2');
+// 14–19 s: the playlist, then a punch-in on one track row
+caption('30 tracks from a real catalog', '2');
 if (!MOBILE) { // the theme switch: a little personality, and it suits a night-drive playlist
   await scrollTo(0, 0.5);
   await click(p.getByRole('button', { name: 'Night drive', exact: true }), 0.7);
   await hold(1.4);
 }
-const save = p.getByRole('button', { name: /save to spotify/i });
+const save = p.getByRole('button', { name: /copy spotify links/i });
 const listTop = (await rect(save)).docY - (MOBILE ? 270 : 90);
 await scrollTo(listTop, 1.3);
+await hold(1.2);
+// the first artist with a neighbourhood; its whole row is what the camera frames
+const artist = p.locator('a.ar-link').first();
+if (!(await artist.count())) throw new Error('no explorable artist in the playlist');
+const wholeRow = () => artist.evaluate(e => { const q = e.closest('li').getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, y0: q.top, y1: q.bottom }; });
+await scrollTo((await rect(artist)).docY - (MOBILE ? 400 : 360), 1);
+const r = await wholeRow();
+const punch = MOBILE ? zoom({ y0: r.y0 - 10, y1: r.y1 + 10 }) : zoom({ s: 1.35, x: r.x, y: r.y, rampIn: 1, rampOut: 0.9 });
+await move(MOBILE ? 300 : 700, (await artist.boundingBox()).y + 10, 0.8);
+await hold(1.8);
+// 19–27 s: open the artist, see who sits around them, keep two songs
+caption('Open any artist. See who sits around them', '3');
+await click(artist, 0.7, { name: 'explore' });
+punch.end();
+await p.waitForURL(/\/explore\//);
+await p.locator('.dig-dirs li').first().waitFor();
+await frame();
 await hold(1.6);
-const row = p.getByText('Roller Mobster', { exact: false }).first();
-// the whole row (title through the Spotify / Apple Music links), so the zoom never crops it
-const wholeRow = () => row.evaluate(e => { let r = e; while (r.parentElement && ![...r.querySelectorAll('a,button')].some(a => /apple music/i.test(a.textContent))) r = r.parentElement; const q = r.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, y0: q.top, y1: q.bottom }; });
-if (MOBILE) { // one column: scroll the track to the middle, then lift its row out as a card
-  await scrollTo((await rect(row)).docY - 400, 1);
-  const r = await wholeRow();
-  const card = zoom({ y0: r.y0 - 10, y1: r.y1 + 10 });
-  await move(300, (await row.boundingBox()).y + 30, 0.8);
-  await hold(1.5);
-  await hold(0.5);
-  card.end();
-  await scrollTo(listTop, 1);
-} else { // bring the row into view first, so the zoom frames it
-  await scrollTo((await rect(row)).docY - 360, 1);
-  const r = await wholeRow();
-  const punch = zoom({ s: 1.35, x: r.x, y: r.y, rampIn: 1, rampOut: 0.9 });
-  await move(1060, (await row.boundingBox()).y + 20, 1);
-  await hold(2.4);
-  await hold(0.9);
-  punch.end();
-  await hold(0.1);
-}
-// 22–28 s: export, then logo and URL
-caption('Export it. No login to copy or download', '3');
+await scrollTo(MOBILE ? 360 : 240, 1.4);
+await hold(0.8);
+const keeps = p.locator('.dig-dirs button.keep');
+await click(keeps.nth(0), 0.7);
+await hold(0.7);
+await click(keeps.nth(2), 0.7);
+await hold(0.9);
+// 27–33 s: the tape, and export. Copying needs no login.
+caption('Keep what you like. Export it. No login to copy', '4');
+await scrollTo(0, 0.8);
+await click(p.locator('button.tape-pill'), 0.8);
+await hold(0.8);
 await click(p.getByRole('button', { name: /copy spotify links/i }), 0.9, { name: 'export' });
-await hold(2.6);
+await hold(2.4);
 rec.end();
 await hold(3);
 const total = await rec.close();

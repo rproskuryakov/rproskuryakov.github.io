@@ -1,6 +1,6 @@
 # Untitled Tape demo video
 
-25-second walkthroughs of https://untitledtape.com at 60 fps, with zooms, captions, sound and an end card:
+33-second walkthroughs of https://untitledtape.com at 60 fps, with zooms, captions, sound and an end card:
 a desktop one (2560x1600) and a phone one (1440x2560, 9:16).
 
 ## Make it
@@ -21,9 +21,10 @@ Each recording runs for several minutes. Videos and the `public/` files are not 
 ## What happens
 
 1. Types "late-night synthwave drive" while the camera pushes in on the cassette.
-2. Clicks "Make my playlist" and holds on the loading screen.
-3. Switches on the Night drive theme, scrolls to the playlist and zooms in on one whole track row, links included.
-4. Clicks "Copy Spotify links", then fades to the logo, URL and a one-line call to action.
+2. Clicks "Start digging" and holds on the loading screen.
+3. Switches on the Night drive theme (desktop), scrolls to the playlist and zooms in on the first artist's row.
+4. Opens that artist on `/explore/` to show the artists around them, then keeps two songs on the tape.
+5. Opens the tape, clicks "Copy Spotify links", then fades to the logo, URL and a one-line call to action.
 
 It never presses "Save to Spotify" (needs a login) or "Share tape" (stores a record on the server).
 
@@ -36,8 +37,7 @@ It never presses "Save to Spotify" (needs a login) or "Share tape" (stores a rec
 - The soundtrack is synthesized in `rec.mjs` (a Dm7 G7 Cmaj7 A7 pad, key ticks and button clunks at the logged times).
 
 `api-response.json` is the saved playlist, so every take shows the same tracks. Delete it to fetch a new one,
-which the next run saves. Do that after changing the prompt, and also change the track the camera zooms on
-(`Roller Mobster` in `rec.mjs`).
+which the next run saves. The camera zooms on the first artist with an Explore link, so nothing else needs changing.
 
 ## Watch out for
 

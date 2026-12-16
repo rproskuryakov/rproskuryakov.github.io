@@ -15,4 +15,4 @@ export const endCard = ([logo, pad, url, stat, cta, gap]) => `
 .end .stat{font:400 ${stat}px 'Space Mono',monospace;letter-spacing:${stat / 11}px}
 .end .cta{font:700 ${cta}px 'Space Mono',monospace;background:#ffc857;padding:${cta * 0.3}px ${cta * 0.75}px;border-radius:6px}
 </style>
-<div class="logo">UNTITLED<span>TAPE</span></div><div class="url">untitledtape.com</div><div class="stat">18K ARTISTS · 2M TRACKS</div><div class="cta">Free. Describe a mood, get a tape.</div>`;
+<div class="logo">UNTITLED<span>TAPE</span></div><div class="url">untitledtape.com</div><div class="stat">18K ARTISTS · 2M TRACKS</div><div class="cta">Free. Describe a mood. Keep digging.</div>`;
