@@ -1,31 +1,32 @@
 ---
 name: "Untitled Tape"
-description: "A music discovery product: describe a mood, scene or reference in plain words and get a playlist of artists and tracks you did not know, found by semantic search over about 18k artists and 2.1M tracks."
-outcome: "In an offline test on 42 prompts, audio reranking raised an LLM judge's playlist rating from 1.13 to 1.37 out of 2."
+description: "A music discovery website: describe what you want to hear in your own words, get a tape of songs to preview, and keep digging from there through neighbouring artists."
+outcome: "Adding semantic search raised an LLM judge's mean playlist rating from 1.36 to 1.59 out of 2 on 42 test prompts."
 why: "Music takes up a big part of my life, and I wanted a way to discover it by describing what I feel or what I am doing, instead of searching for names I already know."
-what: "You describe a mood, scene or reference in plain words and it builds a playlist of artists and tracks, found by semantic search and reranked by audio embeddings."
-next: "Marketplace development: applying the same prompt-to-catalog discovery approach to e-commerce catalogs."
+what: "You describe a sound, a mood or a scene and get a tape: a short list of songs to preview, keep and share. Every result is a starting point, so you can carry on into the artists around any artist on it. No account needed."
+next: "Turning discovery into a reason to return: deeper exploration, ranking weights learned from data instead of chosen by hand, and more artists described well enough to be discoverable."
 kind: personal
 role: "Author"
 period: "2026"
-technologies: ["Gemini", "Semantic search", "pgvector", "HNSW", "TTMR++", "PyTorch", "Transformers", "Essentia", "LLM-as-judge", "Spotify API", "Apple Music API", "Discogs", "Scrapy", "MongoDB", "Postgres", "FastAPI", "Astro", "Cloudflare Workers"]
+technologies: ["Gemini", "Semantic search", "pgvector", "HNSW", "TTMR++", "PyTorch", "Transformers", "Essentia", "LLM-as-judge", "Spotify API", "Apple Music API", "Last.fm", "Discogs", "Wikidata", "Scrapy", "MongoDB", "Postgres", "Neon", "FastAPI", "Docker", "Fly.io", "Astro", "React", "TypeScript", "Cloudflare Workers"]
 points:
-  - "Gemini parses a prompt into genres, mood and a caption of the sound, then semantic search finds artists."
-  - "Semantic search raised an LLM judge's mean rating from 1.36 to 1.59 out of 2 on the evaluation prompts."
-  - "In experiments, reranking tracks by audio embeddings raised a listening judge's mean playlist rating from 1.13 to 1.37 out of 2 on 42 prompts."
-  - "A prompt that names a film, show, game, song or songwriter opens the playlist with the songs tied to it."
+  - "Prompts can mix genres, places, moods, activities and artists you like, or name a film or game whose music you are after."
+  - "Explore shows the artists around any artist, grouped into a few directions that read like scenes, with a toggle that favours lesser-known ones."
+  - "The tape stays in your browser and goes with you by share link, Spotify or Apple Music links, CSV or Soundiiz."
+  - "In a separate experiment on 42 prompts, reranking tracks by audio embeddings raised a listening judge's mean playlist rating from 1.13 to 1.37 out of 2."
 workedOn:
-  - "Vector search over Gemini embeddings of LLM-written artist descriptions, stored in Postgres with pgvector and an HNSW index."
-  - "Scrapy crawler that copies genre and artist pages from the Wayback Machine into R2."
-  - "ETL of about 2.1M tracks from 18.4k artist profiles into Postgres, enriched with Million Song Dataset tags and Essentia audio features."
-  - "Evaluation harness that scores playlists on genre fit, artist recall and an LLM judge's rating."
-  - "Track reranking with TTMR++ text-audio embeddings, fused with the artist rank by reciprocal rank fusion."
-  - "Matching the catalog to the Discogs data dumps for styles, release years and soundtracks."
-  - "Saving to Spotify or Apple Music, CSV export and share links that expire after a week."
-  - "Rate limiting at the Cloudflare Worker and in the backend."
+  - "Hybrid artist ranking that fuses weighted genre overlap with vector similarity to LLM-written descriptions of how each artist sounds, in Postgres with pgvector and an HNSW index."
+  - "Artist exploration without a language model call, combining sound similarity, fans also like, Last.fm similar artists and shared genres, then diversifying and clustering the results."
+  - "Catalog pipeline: archived everynoise.com pages crawled with Scrapy, then enriched with Discogs, Wikidata, the Million Song Dataset and Last.fm."
+  - "Evaluation suite of 317 prompts scoring genre fit, expected artists and songs, variety and an AI judge's rating, so ranking changes are tested before they ship."
+  - "Track reranking with TTMR++ text-audio embeddings."
+  - "Full-text search fallback for when the AI model is unavailable or too few tracks match."
+  - "Prompt caching, per-visitor and global rate limits, and throttling of third-party API requests to keep a public demo affordable."
+  - "Privacy by design: no accounts, anonymous usage counts and respect for Do Not Track."
 learned:
   - "Embedding 1.17M tracks from title, artist and genres took hours and gave a model little to use, so the index moved to artist descriptions."
   - "Genre lists are a weak proxy for mood and activity prompts, so an LLM judge measures them better."
+  - "Ideas that sound good can score worse, such as boosting popular artists."
 type: core
 order: 1
 preview: "https://untitledtape.com"
