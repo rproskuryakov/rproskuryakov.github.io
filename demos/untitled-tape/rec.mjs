@@ -67,7 +67,7 @@ if ((await answered) !== 200) throw new Error('playlist API failed');
 await hold(3);
 release();
 // keep frames (and the page clock) running until the list is on screen
-for (let i = 0; !(await p.getByRole('button', { name: /copy spotify links/i }).count()); i++) {
+for (let i = 0; !(await p.getByRole('button', { name: /copy (spotify )?links/i }).count()); i++) {
   if (i > 10 * rec.fps) throw new Error('playlist never rendered');
   await frame();
 }
@@ -79,7 +79,7 @@ if (!MOBILE) { // the theme switch: a little personality, and it suits a night-d
   await click(p.getByRole('button', { name: 'Night drive', exact: true }), 0.7);
   await hold(1.4);
 }
-const save = p.getByRole('button', { name: /copy spotify links/i });
+const save = p.getByRole('button', { name: /copy (spotify )?links/i });
 const listTop = (await rect(save)).docY - (MOBILE ? 270 : 90);
 await scrollTo(listTop, 1.3);
 await hold(1.2);
@@ -112,7 +112,7 @@ caption('Keep what you like. Export it. No login to copy', '4');
 await scrollTo(0, 0.8);
 await click(p.locator('button.tape-pill'), 0.8);
 await hold(0.8);
-await click(p.getByRole('button', { name: /copy spotify links/i }), 0.9, { name: 'export' });
+await click(p.getByRole('button', { name: /copy (spotify )?links/i }), 0.9, { name: 'export' });
 await hold(2.4);
 rec.end();
 await hold(3);
