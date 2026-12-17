@@ -19,7 +19,7 @@ Personal portfolio and technical blog. Open to part-time and project work.
 
 ## Projects
 
-- [Untitled Tape](https://rhodey.dev/projects/untitled-tape): A music discovery product: describe a mood, scene or reference in plain words and get a playlist of artists and tracks you did not know, found by semantic search over about 18k artists and 2.1M tracks.
+- [Untitled Tape](https://rhodey.dev/projects/untitled-tape): A music discovery website: describe what you want to hear in your own words, get a tape of songs to preview, and keep digging from there through neighbouring artists.
 - [Kartuli Dzieba](https://rhodey.dev/projects/kartuli-dzieba): Events listing for Tbilisi with a search bar that understands phrases like "jazz tonight in Vera".
 - [Sue Them](https://rhodey.dev/projects/sue-them): Australian employment-law app that helps workers build evidence-backed case files with citations to legislation, and connects lawyers with anonymized leads.
 - [FOMO Cinema](https://rhodey.dev/projects/fomocinema): Website for FOMO, an open-air cinema in Tbilisi.
