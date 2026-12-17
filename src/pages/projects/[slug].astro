@@ -75,15 +75,6 @@ const jsonLd = [
         {d.preview && <a class="underline decoration-brand" href={d.preview} rel="noopener">live ↗</a>}
       </p>
     </section>
-    {
-      story.map((s) => (
-        <section class="p-4 rule-b">
-          <h2 class="label mb-2">{s.label}</h2>
-          <p class="max-w-prose">{s.text}</p>
-        </section>
-      ))
-    }
-    {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
     {(d.youtubeId || d.mobileYoutubeId) && (
       <div class="p-4 rule-b">
         {d.youtubeId && (
@@ -110,6 +101,15 @@ const jsonLd = [
         )}
       </div>
     )}
+    {
+      story.map((s) => (
+        <section class="p-4 rule-b">
+          <h2 class="label mb-2">{s.label}</h2>
+          <p class="max-w-prose">{s.text}</p>
+        </section>
+      ))
+    }
+    {d.image && <img src={d.image} alt="" class="w-full rule-b" />}
     {project.body?.trim() && (
       <section class="p-4 rule-b [&_div]:justify-start [&_svg]:min-w-[640px]">
         <h2 class="label mb-2">how it works</h2>
